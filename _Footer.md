@@ -1,0 +1,3 @@
+<p align="center">UltimateAdvancementAPI Wiki © 2021 <a href="https://github.com/frengor">fren_gor</a>, <a href="https://github.com/EscanorTargaryen">EscanorTargaryen</a> is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.<br>
+Except where otherwise noted, code snippets inside the wiki are licensed under <a href="https://unlicense.org/" target="_blank">The Unlicense</a>.<br>
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"><img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0"></a></p>
