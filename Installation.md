@@ -2,7 +2,7 @@
 
 ##- Maven
 
-`<repositories>
+<repositories>
     <repository>
         <id>fren_gor</id>
         <url>https://nexus.frengor.com/repository/public/</url>
@@ -14,7 +14,7 @@
     <artifactId>ultimateadvancementapi</artifactId>
     <version>1.0-SNAPSHOT</version>
     <scope>provided</scope>
-</dependency>`
+</dependency>
 
 ##- Gradle
 
