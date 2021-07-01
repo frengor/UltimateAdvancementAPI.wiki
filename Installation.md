@@ -2,19 +2,19 @@
 
 ##- Maven
 
-`<repositories>`
-    `<repository>`
-        `<id>fren_gor</id>`
-        `<url>https://nexus.frengor.com/repository/public/</url>`
-    `</repository>`
-`</repositories>`
+`<repositories>
+    <repository>
+        <id>fren_gor</id>
+        <url>https://nexus.frengor.com/repository/public/</url>
+    </repository>
+</repositories>
 
-`<dependency>`
-    `<groupId>com.frengor</groupId>`
-    `<artifactId>ultimateadvancementapi</artifactId>`
-    `<version>1.0-SNAPSHOT</version>`
-    `<scope>provided</scope>`
-`</dependency>`
+<dependency>
+    <groupId>com.frengor</groupId>
+    <artifactId>ultimateadvancementapi</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <scope>provided</scope>
+</dependency>`
 
 ##- Gradle
 
