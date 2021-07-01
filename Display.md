@@ -12,7 +12,7 @@ The display consists of:
 |y                 |          y coordinate                                                              |         positive int                              |       
 |description       |        all text lines that describes the advancement                               |       list of string                              |  
 
-constructors:<br/>
+Constructors:<br/>
 `AdvancementDisplay(ItemStack icon,  String title,  AdvancementFrameType frame, boolean showToast, boolean announceChat, float x, float y,  List<String> description)`<br/>
 `AdvancementDisplay(Material icon,  String title,  AdvancementFrameType frame, boolean showToast, boolean announceChat, float x, float y,  String... description)`<br/>
 `AdvancementDisplay(Material icon,  String title,  AdvancementFrameType frame, boolean showToast, boolean announceChat, float x, float y,  List<String> description) `<br/>
