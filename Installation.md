@@ -1,30 +1,29 @@
-### Plugin as dependency
+# Plugin as dependency
+Add this api as dependency and that just drop the jar in your plugins folder.
 
-##- Maven
+## - Maven
 
-<repositories>
-    <repository>
-        <id>fren_gor</id>
-        <url>https://nexus.frengor.com/repository/public/</url>
-    </repository>
-</repositories>
+	<repositories>
+		<repository>
+			<id>fren_gor</id>
+			<url>https://nexus.frengor.com/repository/public/</url>
+		</repository>
+	</repositories>
 
-<dependency>
-    <groupId>com.frengor</groupId>
-    <artifactId>ultimateadvancementapi</artifactId>
-    <version>1.0-SNAPSHOT</version>
-    <scope>provided</scope>
-</dependency>
+	<dependency>
+		<groupId>com.frengor</groupId>
+		<artifactId>ultimateadvancementapi</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<scope>provided</scope>
+	</dependency>
 
-##- Gradle
+## - Gradle
 
 ...
 
-## - or add plugin direct dependency (like eclipse)
+## - Direct dependency (like eclipse)
 
-Plugin version: just drop the jar in your plugins folder
-
-Shadeable version: 
+# Shadeable version
 
 		<plugins>
                 <plugin>
@@ -57,27 +56,28 @@ Shadeable version:
 		
 Your MainClass might be similar:
 
-public class MainClass extends JavaPlugin {
+	public class MainClass extends JavaPlugin {
 
-    private AdvancementMain main;
+		private AdvancementMain main;
 
-    @Override
-    public void onLoad() {
+		@Override
+		public void onLoad() {
 
-        main = new AdvancementMain(this);
-        main.load();
-      
-    }
+			main = new AdvancementMain(this);
+			main.load();
+		  
+		}
 
-    @Override
-    public void onEnable() {
-	  /*database configuration goes here*/
-    }
+		@Override
+		public void onEnable() {
+		  /*database configuration goes here*/
+		}
 
-    @Override
-    public void onDisable() {
-        main.disable();
-        main = null;
-    }
+		@Override
+		public void onDisable() {
+			main.disable();
+			main = null;
+		}
 
-}
+	}
+
