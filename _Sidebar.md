@@ -1,4 +1,4 @@
-## UltimateAdvancementAPI Wiki
+![UltimateAdvancementAPI Wiki](https://i.imgur.com/10yVu9s.png)
 
 * [**Home Page**](./Home)
 
