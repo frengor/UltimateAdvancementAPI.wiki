@@ -11,7 +11,7 @@ create a root:
 
         advancementTab = UltimateAdvancementAPI.getInstance(this).createAdvancementTab("a_tab");
 
-        AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS, "Example root", AdvancementFrameType.TASK, false, false, 0, 0, "prova");
+        AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS, "Example root", AdvancementFrameType.TASK, false, false, 0, 0, "description");
 
         root = new RootAdvancement(advancementTab, "root", rootDisplay, "textures/block/stone.png");
 
