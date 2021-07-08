@@ -1,6 +1,7 @@
 create a root:
 
-```@Override
+```java
+    @Override
     public void onEnable() {
 
         Bukkit.getPluginManager().registerEvents(this, this);
