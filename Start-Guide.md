@@ -1,19 +1,14 @@
 create a root:
 
-```java
-private AdvancementTab advancementTab;
-    private RootAdvancement root;
-
-    @Override
+```@Override
     public void onEnable() {
 
         Bukkit.getPluginManager().registerEvents(this, this);
 
         //if you want to the enable SqlLite
-        main.enableSQLite(new Fil`e(AdvancementPlugin.getInstance().getDataFolder(), "sqlLiteDbName"));
+        main.enableSQLite(new File(getDataFolder(), "sqlLiteDbName"));
 
-
-        advancementTab = UltimateAdvancementAPI.getInstance(this).createAdvancementTab("A_tab");
+        advancementTab = UltimateAdvancementAPI.getInstance(this).createAdvancementTab("a_tab");
 
         AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS, "Example root", AdvancementFrameType.TASK, false, false, 0, 0, "prova");
 
@@ -24,7 +19,7 @@ private AdvancementTab advancementTab;
     }
 
     @EventHandler
-    public void onJoin(PlayerJoinEvent e) {
+    public void onJoin(PlayerLoadingCompletedEvent e) {
 
         Player p = e.getPlayer();
         advancementTab.showTab(p);
