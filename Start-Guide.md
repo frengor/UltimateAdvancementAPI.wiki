@@ -1,6 +1,9 @@
 create a root:
 
 ```java
+    private AdvancementTab advancementTab;
+    private RootAdvancement root;
+
     @Override
     public void onEnable() {
 
@@ -25,9 +28,7 @@ create a root:
         Player p = e.getPlayer();
         advancementTab.showTab(p);
 
-        root.grant(p);
-
     }
 ```
 
-![root](https://i.imgur.com/r27kcWW.png)
+![root](https://i.imgur.com/OuWHeUS.png)
