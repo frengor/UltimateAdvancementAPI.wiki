@@ -32,3 +32,71 @@ create a root:
 ```
 
 ![root](https://i.imgur.com/OuWHeUS.png)
+
+step 2 root con reward e notifiche
+
+in the main class:
+
+```java
+private AdvancementTab advancementTab;
+    private RootAdv root;
+
+    @Override
+    public void onEnable() {
+
+        Bukkit.getPluginManager().registerEvents(this, this);
+
+        //if you want to the enable SqlLite
+        main.enableSQLite(new File(getDataFolder(), "sqlLiteDbName"));
+
+        advancementTab = UltimateAdvancementAPI.getInstance(this).createAdvancementTab("a_tab");
+
+        AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS_BLOCK, "Root         §c", AdvancementFrameType.TASK, true, true, 0, 0, "Break a grass block", "you will recived a gift!");
+
+        root = new RootAdv(advancementTab, "root", rootDisplay, "textures/block/stone.png");
+
+        advancementTab.registerAdvancements(root);
+
+    }
+
+    @EventHandler
+    public void onJoin(PlayerLoadingCompletedEvent e) {
+
+        Player p = e.getPlayer();
+        advancementTab.showTab(p);
+
+    }
+```
+
+in RootAdv class:
+
+```java
+public class RootAdv extends RootAdvancement {
+    public RootAdv(@NotNull AdvancementTab advancementTab, @NotNull String key, @NotNull AdvancementDisplay display, @NotNull String backgroundTexture) {
+        super(advancementTab, key, display, backgroundTexture);
+
+        registerEvent(BlockBreakEvent.class, e -> {
+            if (e.getBlock().getType() == display.getIcon().getType()) {
+                incrementTeamCriteria(e.getPlayer());
+            }
+        });
+    }
+
+    @Override
+    public void giveReward(@NotNull Player player) {
+        player.sendMessage("You recived a diamond shovel");
+        player.getInventory().addItem(new ItemStack(Material.DIAMOND_SHOVEL));
+
+    }
+
+    @Override
+    public BaseComponent[] getAnnounceMessage(@NotNull Player player) {
+        ChatColor color = display.getFrame().getColor();
+        return new ComponentBuilder(player.getName() + " has completed the " + display.getFrame().getChatText() + ' ').color(ChatColor.WHITE).append(new ComponentBuilder("[").color(color).event(new HoverEvent(Action.SHOW_TEXT, display.getChatDescription())).append(display.getChatTitle()).append(new ComponentBuilder("]").reset().color(color).create()).create()).create();
+    }
+
+}
+```
+
+![root](https://i.imgur.com/AgmnWJJ.mp4)
+
