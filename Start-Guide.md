@@ -98,5 +98,5 @@ public class RootAdv extends RootAdvancement {
 }
 ```
 
-![Imgur](https://i.imgur.com/esamN2z.gif)
+![Imgur](https://i.imgur.com/Toc2D7Y.gif)
 
