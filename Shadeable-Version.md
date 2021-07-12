@@ -19,7 +19,7 @@
                         <relocation>
                             <pattern>com.fren_gor.ultimateAdvancementAPI</pattern>
                             <shadedPattern>
-                                api.example.libs.com.fren_gor.ultimateAdvancementAPI
+                                *your package*.libs.com.fren_gor.ultimateAdvancementAPI
                             </shadedPattern>
                         </relocation>
                     </relocations>
