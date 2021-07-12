@@ -104,27 +104,7 @@ public class RootAdv extends RootAdvancement {
 
 Third step:
 
-
-package api.example;
-
-import api.example.versions.v3.Pickaxe;
-import api.example.versions.v3.Root;
-import api.example.versions.v3.Stone;
-import com.fren_gor.ultimateAdvancementAPI.AdvancementDisplay;
-import com.fren_gor.ultimateAdvancementAPI.AdvancementFrameType;
-import com.fren_gor.ultimateAdvancementAPI.AdvancementMain;
-import com.fren_gor.ultimateAdvancementAPI.AdvancementTab;
-import com.fren_gor.ultimateAdvancementAPI.UltimateAdvancementAPI;
-import com.fren_gor.ultimateAdvancementAPI.events.PlayerLoadingCompletedEvent;
-import org.bukkit.Bukkit;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.bukkit.plugin.java.JavaPlugin;
-
-import java.io.File;
-
+```java
 public class MainClazz extends JavaPlugin implements Listener {
 
     private AdvancementMain main;
@@ -182,36 +162,19 @@ public class MainClazz extends JavaPlugin implements Listener {
     }
 
 }
+```
 
 
-
-package api.example.versions.v3;
-
-import com.fren_gor.ultimateAdvancementAPI.AdvancementDisplay;
-import com.fren_gor.ultimateAdvancementAPI.AdvancementTab;
-import com.fren_gor.ultimateAdvancementAPI.advancement.RootAdvancement;
-import org.jetbrains.annotations.NotNull;
-
+```java
 public class Root extends RootAdvancement {
     public Root(@NotNull AdvancementTab advancementTab, @NotNull String key, @NotNull AdvancementDisplay display, @NotNull String backgroundTexture) {
         super(advancementTab, key, display, backgroundTexture);
     }
 }
+```
 
 
-
-
-package api.example.versions.v3;
-
-import com.fren_gor.ultimateAdvancementAPI.AdvancementDisplay;
-import com.fren_gor.ultimateAdvancementAPI.AdvancementTab;
-import com.fren_gor.ultimateAdvancementAPI.advancement.Advancement;
-import com.fren_gor.ultimateAdvancementAPI.advancement.BaseAdvancement;
-import org.bukkit.entity.Player;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Range;
-
+```java
 public class Stone extends BaseAdvancement {
     public Stone(@NotNull AdvancementTab advancementTab, @NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent, @Range(from = 1L, to = 2147483647L) int maxCriteria) {
         super(advancementTab, key, display, parent, maxCriteria);
@@ -229,7 +192,7 @@ public class Stone extends BaseAdvancement {
 
     }
 }
-
+```
 
 
 
