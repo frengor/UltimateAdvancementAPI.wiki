@@ -1,5 +1,5 @@
 ```xml
-<!-- UltimateAdvancementAPI -->
+        <!-- UltimateAdvancementAPI -->
         <dependency>
             <groupId>com.frengor</groupId>
             <artifactId>ultimateadvancementapi-shadeable</artifactId>
@@ -8,7 +8,7 @@
         </dependency>
 ```
 ```xml
-<plugin>
+              <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
                 <version>3.1.0</version>
