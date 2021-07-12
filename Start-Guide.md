@@ -195,7 +195,22 @@ public class Stone extends BaseAdvancement {
 ```
 
 
+```java
+public class Pickaxe extends BaseAdvancement implements ParentGrantedVisibility {
+    public Pickaxe(@NotNull AdvancementTab advancementTab, @NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent) {
+        super(advancementTab, key, display, parent);
 
+        registerEvent(CraftItemEvent.class, e -> {
+            if (e.getRecipe().getResult().getType() == Material.STONE_PICKAXE) {
+                incrementTeamCriteria((Player) e.getWhoClicked());
+            }
+        });
 
+    }
 
+    @Override
+    public void giveReward(@NotNull Player player) {
 
+    }
+}
+```
