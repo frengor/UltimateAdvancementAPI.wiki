@@ -214,3 +214,4 @@ public class Pickaxe extends BaseAdvancement implements ParentGrantedVisibility 
     }
 }
 ```
+[[/images/esempio3.gif|gif]]
