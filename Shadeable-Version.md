@@ -28,7 +28,7 @@ Firstly, you'll need to add the following artifact as dependency instead of the 
 ```
 > Note that scope is set to `compile`.  
 
-Then you'll need to use the maven-shade-plugin to shade the API correctly. You'll need to re-map the `com.fren_gor.ultimateAdvancementAPI` package to something like `*your-package*.libs.com.fren_gor.ultimateAdvancementAPI`. This avoids having duplicate classes in different jars.
+Then you'll need to use the maven-shade-plugin to shade the API correctly. You'll need to re-map the `com.fren_gor.ultimateAdvancementAPI` package to something like `*your*ackage*.libs.com.fren_gor.ultimateAdvancementAPI`. This avoids having duplicate classes in different jars.
 
 ```xml
 <plugin>
