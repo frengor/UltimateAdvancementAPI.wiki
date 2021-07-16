@@ -1,42 +1,97 @@
-UltimateAdvancementAPI comes with a shadeable version. Thus, you can import it with your project classes and not install it as a plugin. However, this is not always the best solution. **You may use the shadeable version when**:  
+UltimateAdvancementAPI comes with a shadeable version. The shadeable version is a special version of the API that can be included in your project jar (usually this is done using a build tool like maven). Thus, you can package it alongside your project classes in a single jar and not install it as a separate plugin. However, this is not always the best solution. **You may use the shadeable version when**:  
 * _You know which server version your plugin will be run on._ UltimateAdvancementAPI uses NMS code, so it is preferable to use the plugin version when dealing with multiple versions.
 * _You don't need the commands present in the plugin version._ Commands are not bounded in the shadeable version.
 * _Other plugins don't need to use UltimateAdvancementAPI as well._ It is preferable to use the plugin version if multiple plugins will need the API. It is useless to have the same code repeated over and over.
 * _Dependencies to your plugin will not need to use the shaded API._ Since the API will be shaded, the packages will become unclear due to relocation and someone could use the not-relocated ones instead. So it is prefereable to use the plugin version in this cases for cleareness.
 
+***
+
+# How to Shade UltimateAdvancementAPI using Maven
+
+To shade UltimateAdvancementAPI you'll need maven or gradle. This guide will use maven, but the same can be done using gradle.  
+Firstly, you'll need to add the following artifact as dependency instead of the standard `ultimateadvancementapi`. Remember to add the public repository.
 ```xml
-        <!-- UltimateAdvancementAPI -->
-        <dependency>
-            <groupId>com.frengor</groupId>
-            <artifactId>ultimateadvancementapi-shadeable</artifactId>
-            <version>1.0-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
+<repositories>
+    <repository>
+        <id>fren_gor</id>
+        <url>https://nexus.frengor.com/repository/public/</url>
+    </repository>
+</repositories>
 ```
 ```xml
-              <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-shade-plugin</artifactId>
-                <version>3.1.0</version>
-                <configuration>
-                    <createDependencyReducedPom>false</createDependencyReducedPom>
-                    <minimizeJar>false</minimizeJar>
-                    <relocations>
-                        <relocation>
-                            <pattern>com.fren_gor.ultimateAdvancementAPI</pattern>
-                            <shadedPattern>
-                                *your package*.libs.com.fren_gor.ultimateAdvancementAPI
-                            </shadedPattern>
-                        </relocation>
-                    </relocations>
-                </configuration>
-                <executions>
-                    <execution>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>shade</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
+<dependency>
+    <groupId>com.frengor</groupId>
+    <artifactId>ultimateadvancementapi-shadeable</artifactId>
+    <version>1.15.2-1.0.0</version>
+    <scope>compile</scope>
+</dependency>
+```
+> Note that scope is set to `compile`.  
+
+Then you'll need to use the maven-shade-plugin to shade the API correctly. You'll need to re-map the `com.fren_gor.ultimateAdvancementAPI` package to something like `*your package*.libs.com.fren_gor.ultimateAdvancementAPI`. This avoids having duplicate classes in different jars.
+
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-shade-plugin</artifactId>
+    <version>3.2.4</version>
+    <configuration>
+        <createDependencyReducedPom>false</createDependencyReducedPom>
+        <minimizeJar>false</minimizeJar>
+        <relocations>
+            <relocation>
+                <pattern>com.fren_gor.ultimateAdvancementAPI</pattern>
+                <shadedPattern>*your package*.libs.com.fren_gor.ultimateAdvancementAPI</shadedPattern>
+            </relocation>
+        </relocations>
+    </configuration>
+    <executions>
+        <execution>
+            <phase>package</phase>
+            <goals>
+                <goal>shade</goal>
+            </goals>
+        </execution>
+    </executions>
+</plugin>
+```
+> **Note:** This automatically adds to your jar the folder `META-INF/.libs` with the licenses of UltimateAdvancementAPI's libraries. This is necessary to follow the licenses terms. Don't remove it.
+
+> Remember to include the files `LICENSE`, `LGPL`, and `NOTICE` from UltimateAdvancementAPI in your final jar to follow the [LGPL license terms](https://www.gnu.org/licenses/lgpl-3.0.html). UltimateAdvancementAPI is licensed under LGPL. This means that you can use whatever license you want for your project, but you must include a copy of the LGPL, GPL, and NOTICE files in your final jar.  
+> A tip is to add those files into the `META-INF` directory, so they don't get mixed with the real license of the project.
+
+Finally, you have to call the `load()`, `enable()` and `disable()` methods.
+```java
+public class MainClass extends JavaPlugin {
+
+    private AdvancementMain main;
+    private UltimateAdvancementAPI api;
+
+    @Override
+    public void onLoad() {
+        main = new AdvancementMain(this);
+        main.load();
+
+        // Rest of your code
+    }
+
+    @Override
+    public void onEnable() {
+        // Enable UltimateAdvancementAPI using file based database (SQLite)
+        // You can use other enable<DatabaseMode>() methods, like enableMySQL(), instead of the next line.
+        main.enableSQLite("database.db");
+        // After the initialisation of AdvancementMain you can get an instance of the UltimateAdvancementAPI class
+        api = UltimateAdvancementAPI.getInstance(this);
+
+        // Rest of your code
+    }
+
+    @Override
+    public void onDisable() {
+        main.disable();
+
+        // Rest of your code
+    }
+
+}
 ```
