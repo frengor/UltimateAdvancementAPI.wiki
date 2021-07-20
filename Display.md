@@ -12,14 +12,19 @@ The display consists of:
 |y                 |          y coordinate                                                              |         positive int                              |       
 |description       |        all text lines that describes the advancement                               |       list of string                              |  
 
-Constructors:<br/>
-`AdvancementDisplay(ItemStack icon,  String title,  AdvancementFrameType frame, boolean showToast, boolean announceChat, float x, float y,  List<String> description)`<br/>
-`AdvancementDisplay(Material icon,  String title,  AdvancementFrameType frame, boolean showToast, boolean announceChat, float x, float y,  String... description)`<br/>
-`AdvancementDisplay(Material icon,  String title,  AdvancementFrameType frame, boolean showToast, boolean announceChat, float x, float y,  List<String> description) `<br/>
-`AdvancementDisplay(ItemStack icon,  String title,  AdvancementFrameType frame, boolean showToast, boolean announceChat, float x, float y,  String... description) `<br/>
-
-
 How to work with the Cartesian advancement plan:
 A Cartesian plane with both positive axes and the y axis pointing down is used to accommodate the advancements. If there are few advancements, they are centered.
 
 ![plan](https://i.ibb.co/C1xJq3t/con-sfondo.png)
+
+Frame Types
+
+Task:
+[[/images/task.png|png]]
+
+Goal:
+[[/images/goal.png|png]]
+
+Challange:
+[[/images/challange.png|png]]
+
