@@ -4,6 +4,12 @@ Ogni advancement ha una advancement key univoca, formata da "nome_tab:id_advance
 La parte visibile dell' advancement viene descritta nella classe dell' AdvancementDisplay; per saperne di più visita questa pagina.
 Il maxCriteria indica quante volte deve esser fatta un'azione o una quantità di qualcosa. Di solito viene mostrato dopo il titolo dell' andvancement, se visibile, perchè quando questo valore è settato su 1, non viene mostrato nulla.
 
+maxCriteria at 1:
+[[/images/1.png|png]]
+
+maxCriteria at 3:
+[[/images/3.png|png]]
+
 
 rootadvancement:
 
