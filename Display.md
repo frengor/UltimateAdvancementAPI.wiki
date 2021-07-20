@@ -28,3 +28,17 @@ Goal:
 Challange:
 [[/images/challenge.png|png]]
 
+Toast:
+il toast è quella notifica che esce in alto a destra quando completi un advancement.
+Un esempio è:
+[[/images/toast.png|png]]
+
+attraverso l'api è possibile anche mandare toast custom.
+UltimateAdvancementAPI#displayCustomToast()
+
+AnnounceChat:
+Questo messaggio viene mandato a tutti i player online nel server quando qualcuno completa un advancement.
+Esiste un messaggio di default che è simile a quello vanilla:
+[[/images/annouce.png|png]]
+
+per metterne uno custom sovrascrivere il metodo Advancement#getAnnounceMessage() e ritornare un BaseComponent[]
