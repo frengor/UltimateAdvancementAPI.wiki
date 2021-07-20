@@ -39,6 +39,6 @@ UltimateAdvancementAPI#displayCustomToast()
 AnnounceChat:
 Questo messaggio viene mandato a tutti i player online nel server quando qualcuno completa un advancement.
 Esiste un messaggio di default che è simile a quello vanilla:
-[[/images/annouce.png|png]]
+[[/images/announce.png|png]]
 
 per metterne uno custom sovrascrivere il metodo Advancement#getAnnounceMessage() e ritornare un BaseComponent[]
