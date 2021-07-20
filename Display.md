@@ -26,5 +26,5 @@ Goal:
 [[/images/goal.png|png]]
 
 Challange:
-[[/images/challange.png|png]]
+[[/images/challenge.png|png]]
 
