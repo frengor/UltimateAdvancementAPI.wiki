@@ -25,5 +25,6 @@ un piccolo esempio di come usare i rootadvancement
 ```java
 AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS, "Example root", AdvancementFrameType.TASK, false, false, 0, 0, "description");
 
-        root = new RootAdvancement(advancementTab, "root", rootDisplay, "textures/block/stone.png");
+root = new RootAdvancement(advancementTab, "root", rootDisplay, "textures/block/stone.png");
 ```
+
