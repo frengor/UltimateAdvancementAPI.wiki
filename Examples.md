@@ -76,7 +76,7 @@ public class RootAdv extends RootAdvancement {
         super(advancementTab, key, display, backgroundTexture);
 
         registerEvent(BlockBreakEvent.class, e -> {
-            if (e.getBlock().getType() == display.getIcon().getType()) {
+            if (isVisible(e.getPlayer()) && e.getBlock().getType() == display.getIcon().getType()) {
                 incrementTeamCriteria(e.getPlayer());
             }
         });
@@ -180,7 +180,7 @@ public class Stone extends BaseAdvancement {
         super(advancementTab, key, display, parent, maxCriteria);
 
         registerEvent(BlockBreakEvent.class, e -> {
-            if (e.getBlock().getType() == display.getIcon().getType()) {
+            if (isVisible(e.getPlayer()) && e.getBlock().getType() == display.getIcon().getType()) {
                 incrementTeamCriteria(e.getPlayer());
             }
         });
@@ -201,7 +201,7 @@ public class Pickaxe extends BaseAdvancement implements ParentGrantedVisibility 
         super(advancementTab, key, display, parent);
 
         registerEvent(CraftItemEvent.class, e -> {
-            if (e.getRecipe().getResult().getType() == Material.STONE_PICKAXE) {
+            if (isVisible((Player) e.getWhoClicked()) && e.getRecipe().getResult().getType() == Material.STONE_PICKAXE) {
                 incrementTeamCriteria((Player) e.getWhoClicked());
             }
         });
