@@ -20,3 +20,7 @@ Ad esempio per settare la texture del blocco di stone:
 
 La texture può variare in base alle texture pack del player.
 
+un piccolo esempio di come usare i rootadvancement
+        AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS, "Example root", AdvancementFrameType.TASK, false, false, 0, 0, "description");
+
+        root = new RootAdvancement(advancementTab, "root", rootDisplay, "textures/block/stone.png");
