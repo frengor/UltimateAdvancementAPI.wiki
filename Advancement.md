@@ -14,3 +14,9 @@ maxCriteria at 3:
 rootadvancement:
 
 the rootadvancement is the main advancement, where all the others gradually connect. it is present only once for each tab
+Al suo interno si trova il path per il backgound del tab.
+Ad esempio per settare la texture del blocco di stone:
+"textures/block/stone.png"
+
+La texture può variare in base alle texture pack del player.
+
