@@ -67,9 +67,6 @@ public class Pickaxe extends BaseAdvancement implements ParentGrantedVisibility 
 }
 ```
 
-FakeAdvancement  
-I FakeAdvancement sono degli advancement che vengono creati ed utilizzati solo per ricreare linee visibili e collegare più advancement. Vengono usati nell'api per la gestione dei multiparent. Questi non vengono salvati sul database
-
 TaskAdvancement
 I TaskAdvancement sono degli avancement che vengono salvati su database ma non possono essere mostrati ai player nei tab. Servono a tenere traccia di task o obiettivi e questi non vogliono essere mostrati ai player; ma utili nello sviluppo del codice. Richiedono come parametro un' istanza del multitask
 
@@ -78,6 +75,8 @@ Il completamento di questo advancement richiede il completamento di alcuni task 
 
 [Esempio Task e MultiTask]
 
+FakeAdvancement  
+I FakeAdvancement sono degli advancement che vengono creati ed utilizzati solo per ricreare linee visibili e collegare più advancement. Vengono usati nell'api per la gestione dei multiparent. Questi non vengono salvati sul database
 
 Multiparent
 Sono advancement che hanno più parent, ovvero quando hanno più advancement che convergono nel multiparent. Vengono utilizzati dei FakeAdvancement per mostrare le linee mancanti. 
