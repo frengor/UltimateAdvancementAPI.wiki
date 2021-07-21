@@ -71,7 +71,7 @@ TaskAdvancement
 I TaskAdvancement sono degli avancement che vengono salvati su database ma non possono essere mostrati ai player nei tab. Servono a tenere traccia di task o obiettivi e questi non vogliono essere mostrati ai player; ma utili nello sviluppo del codice. Richiedono come parametro un' istanza del multitask
 
 MultiTask
-Il completamento di questo advancement richiede il completamento di alcuni task (taskadvancement). Il maxCriteria mostrato è la somma dei maxCriteria dei task e la progression mostrata è la somma delle progressione dei task.
+Il completamento di questo advancement richiede il completamento di alcuni task (taskadvancement). Il maxCriteria mostrato è la somma dei maxCriteria dei task e la progression mostrata è la somma delle progressione dei task. I task non devono essere registrati nel tab ma nel multitask
 
 [Esempio Task e MultiTask]
 
@@ -79,7 +79,7 @@ FakeAdvancement
 I FakeAdvancement sono degli advancement che vengono creati ed utilizzati solo per ricreare linee visibili e collegare più advancement. Vengono usati nell'api per la gestione dei multiparent. Questi non vengono salvati sul database
 
 Multiparent
-Sono advancement che hanno più parent, ovvero quando hanno più advancement che convergono nel multiparent. Vengono utilizzati dei FakeAdvancement per mostrare le linee mancanti. Il root non può essere uno dei genitori
+Sono advancement che hanno più parent, ovvero quando hanno più advancement che convergono nel multiparent. Vengono utilizzati dei FakeAdvancement per mostrare le linee mancanti. Il root non può essere uno dei genitori. I parent devono essere registrati nel tab.
 
 [esempio e immagini]
 
