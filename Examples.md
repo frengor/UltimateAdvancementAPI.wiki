@@ -136,11 +136,11 @@ public class MainClazz extends JavaPlugin implements Listener {
 
         AdvancementDisplay stoneD = new AdvancementDisplay(Material.STONE, "Stone", AdvancementFrameType.GOAL, true, true, 1, 0, "Break 3 blocks of stone");
 
-        Stone stone = new Stone(advancementTab, "stone", stoneD, root, 3);
+        Stone stone = new Stone("stone", stoneD, root, 3);
 
         AdvancementDisplay pickaxeD = new AdvancementDisplay(Material.STONE_PICKAXE, "Stone Pickaxe", AdvancementFrameType.CHALLENGE, true, true, 2, 1, "Craft a stone pickaxe");
 
-        Pickaxe pickaxe = new Pickaxe(advancementTab, "pickaxe", pickaxeD, stone);
+        Pickaxe pickaxe = new Pickaxe( "pickaxe", pickaxeD, stone);
 
         advancementTab.registerAdvancements(root, stone, pickaxe);
 
@@ -176,8 +176,8 @@ public class Root extends RootAdvancement {
 
 ```java
 public class Stone extends BaseAdvancement {
-    public Stone(@NotNull AdvancementTab advancementTab, @NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent, @Range(from = 1L, to = 2147483647L) int maxCriteria) {
-        super(advancementTab, key, display, parent, maxCriteria);
+    public Stone( @NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent, @Range(from = 1L, to = 2147483647L) int maxCriteria) {
+        super( key, display, parent, maxCriteria);
 
         registerEvent(BlockBreakEvent.class, e -> {
             if (isVisible(e.getPlayer()) && e.getBlock().getType() == display.getIcon().getType()) {
@@ -197,12 +197,13 @@ public class Stone extends BaseAdvancement {
 
 ```java
 public class Pickaxe extends BaseAdvancement implements ParentGrantedVisibility {
-    public Pickaxe(@NotNull AdvancementTab advancementTab, @NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent) {
-        super(advancementTab, key, display, parent);
+    public Pickaxe( @NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent) {
+        super(key, display, parent);
 
         registerEvent(CraftItemEvent.class, e -> {
-            if (isVisible((Player) e.getWhoClicked()) && e.getRecipe().getResult().getType() == Material.STONE_PICKAXE) {
-                incrementTeamCriteria((Player) e.getWhoClicked());
+            Player p = (Player) e.getWhoClicked();
+            if (isVisible(p) && !isGranted(p) && e.getRecipe().getResult().getType() == Material.STONE_PICKAXE) {
+                incrementTeamCriteria(p);
             }
         });
 
@@ -210,7 +211,7 @@ public class Pickaxe extends BaseAdvancement implements ParentGrantedVisibility 
 
     @Override
     public void giveReward(@NotNull Player player) {
-
+        //things
     }
 }
 ```
