@@ -14,7 +14,7 @@ disable-vanilla-advancements: false
 ```
 
 ## Database type
-Set the storage used by the api.
+Set the storage used by the api.  
 Values:  
 * SQLite
 * MySQL
@@ -25,7 +25,7 @@ storage-type: SQLite
 ```
 
 ## SQLite database file
-Used when storage-type is "SQLite"
+Used when storage-type is "SQLite"  
 Values: "filename.db"
 
 example:
