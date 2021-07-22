@@ -81,5 +81,68 @@ I FakeAdvancement sono degli advancement che vengono creati ed utilizzati solo p
 Multiparent
 Sono advancement che hanno più parent, ovvero quando hanno più advancement che convergono nel multiparent. Vengono utilizzati dei FakeAdvancement per mostrare le linee mancanti. Il root non può essere uno dei genitori. I parent devono essere registrati nel tab prima del multiparent.
 
-[esempio e immagini]
+esempio:
+[[/images/multiparent.png|png]]
+
+
+```java
+	private AdvancementTab advancementTab;
+    private Root root;
+
+    @Override
+    public void onEnable() {
+
+        Bukkit.getPluginManager().registerEvents(this, this);
+
+        //if you want to the enable SqlLite
+        main.enableSQLite(new File(getDataFolder(), "sqlLiteDbName"));
+
+        advancementTab = UltimateAdvancementAPI.getInstance(this).createAdvancementTab("atab");
+
+        AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS_BLOCK, "Root         §c", AdvancementFrameType.TASK, false, false, 0, 1, "Your adventure start here");
+
+        root = new Root(advancementTab, "root", rootDisplay, "textures/block/stone.png");
+
+        AdvancementDisplay ad = new AdvancementDisplay(Material.ACACIA_LOG, "MultiParent!", AdvancementFrameType.TASK, true, true, 2, 1);
+
+        AdvancementDisplay base = new AdvancementDisplay(Material.LAVA_BUCKET, "Advancement", AdvancementFrameType.TASK, true, true, 1, 0);
+        AdvancementDisplay base2 = new AdvancementDisplay(Material.WATER_BUCKET, "Advancement", AdvancementFrameType.TASK, true, true, 1, 2);
+
+        Adv adv1 = new Adv(advancementTab, "adv1", base, root);
+        Adv adv2 = new Adv(advancementTab, "adv2", base2, root);
+
+        MultiparentExample multiParentsAdvancement = new MultiparentExample(advancementTab, "multipare", ad, adv1, adv2);
+
+        advancementTab.registerAdvancements(root, adv1 , adv2,multiParentsAdvancement);
+
+    }
+
+    @EventHandler
+    public void onJoin(PlayerLoadingCompletedEvent e) {
+
+        Player p = e.getPlayer();
+        advancementTab.showTab(p);
+        root.grant(p);
+
+    }
+```
+
+```java
+public class Adv extends BaseAdvancement {
+    public Adv(@NotNull AdvancementTab advancementTab, @NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent) {
+        super(advancementTab, key, display, parent);
+    }
+	//todo
+}
+```
+
+```java
+public class MultiparentExample extends MultiParentsAdvancement {
+    public MultiparentExample(@NotNull AdvancementTab advancementTab, @NotNull String key, @NotNull AdvancementDisplay display, @NotNull BaseAdvancement... parents) {
+        super(advancementTab, key, display, parents);
+    }
+
+    //todo
+}
+```
 
