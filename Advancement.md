@@ -79,7 +79,7 @@ FakeAdvancement
 I FakeAdvancement sono degli advancement che vengono creati ed utilizzati solo per ricreare linee visibili e collegare più advancement. Vengono usati nell'api per la gestione dei multiparent. Questi non vengono salvati sul database
 
 Multiparent
-Sono advancement che hanno più parent, ovvero quando hanno più advancement che convergono nel multiparent. Vengono utilizzati dei FakeAdvancement per mostrare le linee mancanti. Il root non può essere uno dei genitori. I parent devono essere registrati nel tab.
+Sono advancement che hanno più parent, ovvero quando hanno più advancement che convergono nel multiparent. Vengono utilizzati dei FakeAdvancement per mostrare le linee mancanti. Il root non può essere uno dei genitori. I parent devono essere registrati nel tab prima del multiparent.
 
 [esempio e immagini]
 
