@@ -1,10 +1,10 @@
 
 # UltimateAdvancementAPI config - config.yml
 
-* [Disable vanilla advancements](./Start-Guide#disable-vanilla-advancements)
-* [Database type](./Start-Guide#database-type)
-* [SQLite database file](./Start-Guide#sqlite-database-file)
-* [MySQL settings](./Start-Guide#mysql-settings)
+* [Disable vanilla advancements](./Configuration#disable-vanilla-advancements)
+* [Database type](./Configuration#database-type)
+* [SQLite database file](./Configuration#sqlite-database-file)
+* [MySQL settings](./Configuration#mysql-settings)
 
 
 
