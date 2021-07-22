@@ -73,7 +73,7 @@ I TaskAdvancement sono degli avancement che vengono salvati su database ma non p
 MultiTask
 Il completamento di questo advancement richiede il completamento di alcuni task (taskadvancement). Il maxCriteria mostrato è la somma dei maxCriteria dei task e la progression mostrata è la somma delle progressione dei task. I task non devono essere registrati nel tab ma nel multitask
 
-[video]
+[[/images/multitask.gif|png]]
 
 code:
 ```java
