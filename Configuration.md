@@ -5,7 +5,7 @@
 * [Database type](./Configuration#database-type)
 * [SQLite database file](./Configuration#sqlite-database-file)
 * [MySQL settings](./Configuration#mysql-settings)
-
+* [Database](./Configuration#mysql-settings)
 
 
 ***
