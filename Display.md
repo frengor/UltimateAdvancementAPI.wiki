@@ -41,4 +41,6 @@ Questo messaggio viene mandato a tutti i player online nel server quando qualcun
 Esiste un messaggio di default che è simile a quello vanilla:
 [[/images/announce.png|png]]
 
+[hover]
+
 per metterne uno custom sovrascrivere il metodo Advancement#getAnnounceMessage() e ritornare un BaseComponent[]
