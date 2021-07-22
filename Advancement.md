@@ -48,8 +48,8 @@ Un esempio:
 
 ```java
 public class Pickaxe extends BaseAdvancement implements ParentGrantedVisibility {
-    public Pickaxe(@NotNull AdvancementTab advancementTab, @NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent) {
-        super(advancementTab, key, display, parent);
+    public Pickaxe( @NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent) {
+        super(key, display, parent);
 
         registerEvent(CraftItemEvent.class, e -> {
             Player p = (Player) e.getWhoClicked();
@@ -174,7 +174,7 @@ esempio:
 
 
 ```java
-	private AdvancementTab advancementTab;
+private AdvancementTab advancementTab;
     private Root root;
 
     @Override
@@ -196,10 +196,10 @@ esempio:
         AdvancementDisplay base = new AdvancementDisplay(Material.LAVA_BUCKET, "Advancement", AdvancementFrameType.TASK, true, true, 1, 0);
         AdvancementDisplay base2 = new AdvancementDisplay(Material.WATER_BUCKET, "Advancement", AdvancementFrameType.TASK, true, true, 1, 2);
 
-        Adv adv1 = new Adv(advancementTab, "adv1", base, root);
-        Adv adv2 = new Adv(advancementTab, "adv2", base2, root);
+        Adv adv1 = new Adv( "adv1", base, root);
+        Adv adv2 = new Adv("adv2", base2, root);
 
-        MultiparentExample multiParentsAdvancement = new MultiparentExample(advancementTab, "multipare", ad, adv1, adv2);
+        MultiparentExample multiParentsAdvancement = new MultiparentExample( "multipare", ad, adv1, adv2);
 
         advancementTab.registerAdvancements(root, adv1 , adv2,multiParentsAdvancement);
 
@@ -217,17 +217,17 @@ esempio:
 
 ```java
 public class Adv extends BaseAdvancement {
-    public Adv(@NotNull AdvancementTab advancementTab, @NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent) {
-        super(advancementTab, key, display, parent);
+    public Adv( @NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent) {
+        super( key, display, parent);
     }
-	//todo
+    //todo
 }
 ```
 
 ```java
 public class MultiparentExample extends MultiParentsAdvancement {
-    public MultiparentExample(@NotNull AdvancementTab advancementTab, @NotNull String key, @NotNull AdvancementDisplay display, @NotNull BaseAdvancement... parents) {
-        super(advancementTab, key, display, parents);
+    public MultiparentExample(@NotNull String key, @NotNull AdvancementDisplay display, @NotNull BaseAdvancement... parents) {
+        super(key, display, parents);
     }
 
     //todo
