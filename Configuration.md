@@ -1,5 +1,14 @@
+
 # UltimateAdvancementAPI config - config.yml
 
+* [Disable vanilla advancements](./Start-Guide#disable-vanilla-advancements)
+* [Database type](./Start-Guide#database-type)
+* [SQLite database file](./Start-Guide#sqlite-database-file)
+* [MySQL settings](./Start-Guide#mysql-settings)
+
+
+
+***
 ## Disable vanilla advancements
 Whether to disable every vanilla advancement.
 NB: This will make players lose their progress on vanilla advancements (because their are being disabled).
@@ -12,7 +21,7 @@ example:
 ```yaml
 disable-vanilla-advancements: false
 ```
-
+***
 ## Database type
 Set the storage used by the api.  
 Values:  
@@ -23,7 +32,7 @@ example:
 ```yaml
 storage-type: SQLite
 ```
-
+***
 ## SQLite database file
 Used when storage-type is "SQLite"  
 Values: "filename.db"
@@ -33,7 +42,7 @@ example:
 sqlite:
     file: "database.db"
 ```
-
+***
 ## MySQL settings
 Used when storage-type is "MySQL"
 * username - the username to be used
@@ -58,7 +67,6 @@ mysql:
     poolSize: 5
     connectionTimeout: 6000
 ```
-
 
 
 ## Database Configuration
