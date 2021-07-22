@@ -73,7 +73,95 @@ I TaskAdvancement sono degli avancement che vengono salvati su database ma non p
 MultiTask
 Il completamento di questo advancement richiede il completamento di alcuni task (taskadvancement). Il maxCriteria mostrato è la somma dei maxCriteria dei task e la progression mostrata è la somma delle progressione dei task. I task non devono essere registrati nel tab ma nel multitask
 
-[Esempio Task e MultiTask]
+[video]
+
+code:
+```java
+ private AdvancementTab advancementTab;
+    private Root root;
+
+    @Override
+    public void onEnable() {
+
+        Bukkit.getPluginManager().registerEvents(this, this);
+
+        //if you want to the enable SqlLite
+        main.enableSQLite(new File(getDataFolder(), "sqlLiteDbName"));
+
+        advancementTab = UltimateAdvancementAPI.getInstance(this).createAdvancementTab("a_tab");
+
+        AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS_BLOCK, "Root         §c", AdvancementFrameType.TASK, false, false, 0, 0, "Your adventure start here");
+
+        root = new Root(advancementTab, "root", rootDisplay, "textures/block/stone.png");
+
+        AdvancementDisplay ad = new AdvancementDisplay(Material.ACACIA_LOG, "Dig!", AdvancementFrameType.TASK, true, true, 1, 0, "-Break 2 of Dirt", "-Break 4 of stone");
+
+        MultiTasksExample multiTasksExample = new MultiTasksExample("eg", ad, root, 6);
+
+      
+        DirtTask dirtTask = new DirtTask("dirt", multiTasksExample, 2);
+        StoneTask stoneTask = new StoneTask("stone", multiTasksExample, 4);
+
+        multiTasksExample.registerTasks(dirtTask, stoneTask);
+
+        advancementTab.registerAdvancements(root, multiTasksExample);
+
+    }
+
+    @EventHandler
+    public void onJoin(PlayerLoadingCompletedEvent e) {
+
+        Player p = e.getPlayer();
+        advancementTab.showTab(p);
+        root.grant(p);
+
+    }
+```
+```java
+public class DirtTask extends TaskAdvancement {
+
+    public DirtTask(@NotNull String key, @NotNull AbstractMultiTasksAdvancement multitask, @Range(from = 1L, to = 2147483647L) int maxCriteria) {
+        super(key, multitask, maxCriteria);
+
+        registerEvent(BlockBreakEvent.class, e -> {
+            Player p = e.getPlayer();
+            if (isVisible(p) && !isGranted(p) && e.getBlock().getType() == Material.DIRT) {
+                incrementTeamCriteria(p);
+            }
+        });
+    }
+}
+```
+```java
+public class MultiTasksExample extends MultiTasksAdvancement {
+    public MultiTasksExample(@NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent, @Range(from = 1L, to = 2147483647L) int maxCriteria) {
+        super(key, display, parent, maxCriteria);
+
+    }
+
+    @Override
+    public void giveReward(@NotNull Player player) {
+
+        player.sendMessage("You did it! You won nothing");
+    }
+}
+```
+
+```java
+public class StoneTask extends TaskAdvancement {
+
+    public StoneTask(@NotNull String key, @NotNull AbstractMultiTasksAdvancement multitask, @Range(from = 1L, to = 2147483647L) int maxCriteria) {
+        super(key, multitask, maxCriteria);
+
+        registerEvent(BlockBreakEvent.class, e -> {
+            Player p = e.getPlayer();
+            if (isVisible(p) && !isGranted(p) && e.getBlock().getType() == Material.STONE) {
+                incrementTeamCriteria(p);
+            }
+        });
+    }
+}
+```
 
 FakeAdvancement  
 I FakeAdvancement sono degli advancement che vengono creati ed utilizzati solo per ricreare linee visibili e collegare più advancement. Vengono usati nell'api per la gestione dei multiparent. Questi non vengono salvati sul database
