@@ -67,19 +67,3 @@ mysql:
     poolSize: 5
     connectionTimeout: 6000
 ```
-
-
-## Database Configuration
-If you are using the plugin version, you have to select the type of db in the config.
-Instead if you are using the shedeable version:
-
-	        @Override
-		public void onEnable() {
-
-			//if you want to the enable SqlLite
-			main.enableSQLite(new File(AdvancementPlugin.getInstance().getDataFolder(), "sqlLiteDbName.db"));
-
-			//if you want to the enable MySql
-			main.enableMySQL("username", "password", "databaseName", "host", port, poolSize, connectionTimeout);
-			
-		}
