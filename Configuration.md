@@ -50,9 +50,9 @@ Used when storage-type is "MySQL"
 * databaseName - the database which should be used by the plugin
 * host - the host to be used for the database
 * port - the port to be used with the host 
-* poolSize - Sets the maximum size of the MySQL connection pool. Basically this value will determine the maximum number of actual connections to the database backend. More information about determining the size of connection pools can be found here:
+  * poolSize - Sets the maximum size of the MySQL connection pool. Basically this value will determine the maximum number of actual connections to the database backend. More information about determining the size of connection pools can be found here:
 https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing
-* connectionTimeout -
+  * connectionTimeout -
 
 example:
 ```yaml
