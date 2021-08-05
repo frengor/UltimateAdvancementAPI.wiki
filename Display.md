@@ -35,14 +35,11 @@ If there are few advancements, they are centered.
 [[/images/challenge.png|png]]
 
 ## Toast
-The toast is the notification that comes out at the top right when you complete an advancement.
-An example:
+The toast is the notification that comes out at the top right when you complete an advancement.  
+An example:  
 [[/images/toast.png|png]]
 
-Through the API it is also possible to send custom toast.
-```java
-UltimateAdvancementAPI#displayCustomToast()
-```
+Through the API it is also possible to send custom toast. Use the method UltimateAdvancementAPI#displayCustomToast()
 
 ***
 
