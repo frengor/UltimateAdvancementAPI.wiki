@@ -16,5 +16,6 @@
 
 ### Content
 
-* [**Advancement**](./Advancements)
+* [**Standard Advancement**](./Standard-Advancement)
+* [**Special Advancement**](./Special-Advancement)
 * [**Display**](./Display)
