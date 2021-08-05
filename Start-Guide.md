@@ -116,4 +116,4 @@ public class MainClass extends JavaPlugin implements Listener {
 **Result:**  
 ![result](https://i.imgur.com/OuWHeUS.png)
 
-More on how to create an Advancement on [Your First Advancement](./Your-First-Advancement) page.
+More on how to create an Advancement on [Your First Advancement](./Examples) page.
