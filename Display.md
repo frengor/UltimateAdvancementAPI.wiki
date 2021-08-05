@@ -1,4 +1,4 @@
-The display groups all the graphic components into one object
+The display groups all the graphic components into one object.
 The display consists of:
 
 |Name              |           Description                                                              |       Values                                      |  
