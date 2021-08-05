@@ -13,13 +13,11 @@
 
 * [**Start Guide**](./Start-Guide)
 * [**Shadeable Version**](./Shadeable-Version)
-
-### Contents
-
-* [**Standard Advancement**](./Standard-Advancement)
-  * [**Advancement**](./Standard-Advancement#advancement)
-  * [**RootAdvancement**](./Standard-Advancement#root-advancement)
-  * [**BaseAdvancement**](./Standard-Advancement#base-advancement)
+* [**AdvancementTab**](./AdvancementTab)
+* [**Advancements**](./Advancements)
+  * [**Advancement**](./Advancements#advancement)
+  * [**RootAdvancement**](./Advancements#root-advancement)
+  * [**BaseAdvancement**](./Advancements#base-advancement)
 * [**Special Advancement**](./Special-Advancement)
   * [**TaskAdvancement**](./Special-Advancement#taskadvancement)
   * [**MultiTask Advancement**](./Special-Advancement#multitask)
