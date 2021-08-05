@@ -7,6 +7,7 @@
 * [**Installation**](./Installation)
 * [**Configuration**](./Configuration)
   * [**Desable vanilla advancements**](./Configuration#disable-vanilla-advancements)
+  * [**Database**](./Configuration#database-type)
 
 ### For developers
 
