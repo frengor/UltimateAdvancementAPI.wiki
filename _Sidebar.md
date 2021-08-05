@@ -14,7 +14,7 @@
 * [**Start Guide**](./Start-Guide)
 * [**Shadeable Version**](./Shadeable-Version)
 
-### Content
+### Contents
 
 * [**Standard Advancement**](./Standard-Advancement)
   * [**Advancement**](./Standard-Advancement#advancement)
