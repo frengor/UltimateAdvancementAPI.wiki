@@ -15,3 +15,4 @@
 ### Content
 
 * [**Advancement**](./Advancements)
+* [**Display**](./Display)
