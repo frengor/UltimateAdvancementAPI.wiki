@@ -2,11 +2,11 @@
 ## Advancement
 Advancement is an abstract class, it can't be extended but is it is important to undestand how this API works
 
-Ogni advancement ha una advancement key univoca, formata da "nome_tab:id_advancement".
+Each advancement has a unique advancement key, consisting of "tab_name:id_advancement".
 
-La parte visibile dell' advancement viene descritta nella classe dell' AdvancementDisplay; per saperne di più visita questa pagina.
+The visible part of the advancement is described in the [AdvancementDisplay](https://github.com/frengor/UltimateAdvancementAPI/wiki/Display).
 
-Il maxCriteria indica quante volte deve esser fatta un'azione o una quantità di qualcosa. Di solito viene mostrato dopo il titolo dell' andvancement, se visibile, perchè quando questo valore è settato su 1, non viene mostrato nulla.
+The maxCriteria indicates how many times an action or a quantity of something must be done. It is usually shown after the title of the andvancement, if visible. When this value is set to 1, nothing is shown.
 
 maxCriteria at 1:
 [[/images/1.png|png]]
@@ -14,15 +14,15 @@ maxCriteria at 1:
 maxCriteria at 3:
 [[/images/3.png|png]]
 
-Per la gestione degli eventi e per gestire l' avanzamento dell' advancement si utilizza l'api degli eventi EventAPI (link alla pagina)
+The EventAPI event API is used to manage events and to manage advancement progress (link alla pagina)
 
-Visibility
-Ogni advancement può essere mostrato o nascosto ad un player, questo viene deciso nel metodo isVisible() che può essere sovrascritto e di conseguenza modificato. Oppure è possibile creare un' interfaccia che estende IVisibility per creare uno standard di visibilità  
-Alcune interfacce sono messe a disposizione e possono facilitare la gestione della visibilità:  
-HiddenVisibility - l' advancement è visibile Se la progressione dell' advancement è maggiore di 0 o è stato completato  
-ParentGrantedVisibility - l' advancement è visibile Se il Parent o i Parents dell' advancement sono mostrati  
-VanillaVisibility - l' advancement è visibile se il parent o il grandparent sono visibili  
-Se non si estende nulla o non viene sovrascritto il metodo, l' advancement risuliterà sempre visibile
+### Visibility
+Each advancement can be shown or hidden to a player, this is decided in the isVisible () method. It can be overwritten and edited. Or you can create an interface that extends IVisibility to create your own visibility behavior
+Some interfaces are available and can facilitate visibility management:
+* HiddenVisibility - the advancement is visible If the advancement progression is greater than 0 or has been completed
+* ParentGrantedVisibility - the advancement is visible If the Parent or Parents of the advancement are shown
+* VanillaVisibility - the advancement is visible if the parent or grandparent is visible
+If nothing is extended or the method is not overridden, the advancement will always be visible
 
 
 rootadvancement:
