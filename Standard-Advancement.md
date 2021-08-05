@@ -13,7 +13,7 @@ maxCriteria at 1:
 maxCriteria at 3:
 [[/images/3.png|png]]
 
-The [EventManagerAPI](https://github.com/frengor/EventManagerAPI) is used to manage events and to manage advancement progress. (link alla pagina)
+The [EventManagerAPI](https://github.com/frengor/EventManagerAPI) is used to manage events and to manage advancement progress.
 
 ### Visibility
 Each advancement can be shown or hidden to a player, this is decided in the isVisible () method. It can be overwritten and edited. Or you can create an interface that extends IVisibility to create your own visibility behavior.
