@@ -30,8 +30,8 @@ Every AdvancementTab is **not** shown to any player by default. There are two wa
 
 It is always prefereable to show every tab to every player as soon as possible, that is when the API has finished loading its information from the database.
 The API provides two events to handle that: `PlayerLoadingCompletedEvent` and `PlayerLoadingFailedEvent`.  
-The first runs when a player has been successfully loaded and they is ready to receive advancements (some other libraries suggest to wait for some ticks before sending the advancements, this event already considers this minecraft problem and you shouldn't wait those ticks).
-The second is executed in case the loading was unsuccessful, and it is useful to handle this occasion (no advancement can be sent to they).
+The first runs when a player has been successfully loaded and they is ready to receive advancements (some other libraries suggest to wait for some ticks before sending the advancements, this event already considers this minecraft problem and you shouldn't wait those ticks).  
+The second is executed in case the loading was unsuccessful, and it is useful to handle this occasion (no advancement can be sent to they).  
 
 The API always keeps a reference to registered AdvancementTabs, so any tab can be retrieved using the `UltimateAdvancementAPI#getAdvancementTab(String namespace)` method.
 
