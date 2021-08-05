@@ -6,6 +6,7 @@
 
 * [**Installation**](./Installation)
 * [**Configuration**](./Configuration)
+ * [**Desable vanilla advancements**](./disable-vanilla-advancements)
 
 ### For developers
 
