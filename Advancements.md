@@ -1,6 +1,6 @@
 # Standard Advancement
 ## Advancement
-Advancement is an abstract class, it can't be extended but is it is important to undestand how this API works
+Advancement is an abstract class, it can't be extended but is it is important to undestand how this API works.
 
 Each advancement has a unique advancement key, consisting of "tab_name:id_advancement".
 
@@ -14,27 +14,28 @@ maxCriteria at 1:
 maxCriteria at 3:
 [[/images/3.png|png]]
 
-The EventAPI event API is used to manage events and to manage advancement progress (link alla pagina)
+The EventAPI event API is used to manage events and to manage advancement progress. (link alla pagina)
 
 ### Visibility
-Each advancement can be shown or hidden to a player, this is decided in the isVisible () method. It can be overwritten and edited. Or you can create an interface that extends IVisibility to create your own visibility behavior
+Each advancement can be shown or hidden to a player, this is decided in the isVisible () method. It can be overwritten and edited. Or you can create an interface that extends IVisibility to create your own visibility behavior.
 Some interfaces are available and can facilitate visibility management:
-* HiddenVisibility - the advancement is visible If the advancement progression is greater than 0 or has been completed
-* ParentGrantedVisibility - the advancement is visible If the Parent or Parents of the advancement are shown
-* VanillaVisibility - the advancement is visible if the parent or grandparent is visible
-If nothing is extended or the method is not overridden, the advancement will always be visible
+* HiddenVisibility - the advancement is visible If the advancement progression is greater than 0 or has been completed.
+* ParentGrantedVisibility - the advancement is visible If the Parent or Parents of the advancement are shown.
+* VanillaVisibility - the advancement is visible if the parent or grandparent is visible.
+If nothing is extended or the method is not overridden, the advancement will always be visible.
 
+***
 
-rootadvancement:
+## Root Advancement
 
-the rootadvancement is the main advancement, where all the others gradually connect. it is present only once for each tab
-Al suo interno si trova il path per il backgound del tab.
-Ad esempio per settare la texture del blocco di stone:
+The rootadvancement is the main advancement, where all the others gradually connect. Tt is present only once for each tab
+Inside it there is the path for the backgound of the tab.
+For example to set the texture of the stone blocks:
 "textures/block/stone.png"
 
-La texture può variare in base alle texture pack del player.
+The texture may vary depending on the player's texture pack.
 
-un piccolo esempio di come usare i rootadvancement
+Example:
 
 ```java
 AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS, "Example root", AdvancementFrameType.TASK, false, false, 0, 0, "description");
@@ -42,10 +43,12 @@ AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS, "Example
 root = new RootAdvancement(advancementTab, "root", rootDisplay, "textures/block/stone.png");
 ```
 
-BaseAdvancement  
-Il base advancement definisce un classico advancement con tutte le sue funzionalità
+***
 
-Un esempio:
+## Base Advancement  
+The base advancement defines a classic advancement with all its features.
+
+Example:
 
 ```java
 public class Pickaxe extends BaseAdvancement implements ParentGrantedVisibility {
@@ -59,11 +62,6 @@ public class Pickaxe extends BaseAdvancement implements ParentGrantedVisibility 
             }
         });
 
-    }
-
-    @Override
-    public void giveReward(@NotNull Player player) {
-        //things
     }
 }
 ```
