@@ -1,3 +1,4 @@
+## Components
 The display groups all the graphic components into one object.
 The display consists of:
 
@@ -5,44 +6,53 @@ The display consists of:
 |:---:|:---:|:---:|                                                                                                                                         
 |icon              |      the itemstack that will be shown                                              | ItemStack/Material                                |     
 |title             |      the title of the advancement                                                  |   string                                          | 
-|frame             |        the shape of advancement                                                    |  TASK (sqare), GOAL(rounded), CHALLENGE(spikes)   |   
+|frame             |        the shape of advancement                                                    |  TASK, GOAL, CHALLENGE   |   
 |showToast         |       when the advancement is done show the toast message                          |    boolean                                        |   
 |announceChat      |     when the advancement is done show the text message in chat to online players   |     boolean                                       |      
 |x                 |         x coordinate                                                               |       positive int                                |           
 |y                 |          y coordinate                                                              |         positive int                              |       
 |description       |        all text lines that describes the advancement                               |       list of string                              |  
 
-How to work with the Cartesian advancement plan:
-A Cartesian plane with both positive axes and the y axis pointing down is used to accommodate the advancements. If there are few advancements, they are centered.
+***
+
+## How to work with the Advancement plan
+Advancement plan work as a Cartesian plane with both positive axes. The y-axis point down. 
+If there are few advancements, they are centered.
 
 ![plan](https://i.ibb.co/C1xJq3t/con-sfondo.png)
 
-Frame Types
+***
 
-Task:
+## Frame Types
+
+### Task
 [[/images/task.png|png]]
 
-Goal:
+### Goal
 [[/images/goal.png|png]]
 
-Challange:
+### Challange
 [[/images/challenge.png|png]]
 
-Toast:
-il toast è quella notifica che esce in alto a destra quando completi un advancement.
-Un esempio è:
+## Toast
+The toast is the notification that comes out at the top right when you complete an advancement.
+An example:
 [[/images/toast.png|png]]
 
-attraverso l'api è possibile anche mandare toast custom.
+Through the API it is also possible to send custom toast.
+```java
 UltimateAdvancementAPI#displayCustomToast()
+```
 
-AnnounceChat:
-Questo messaggio viene mandato a tutti i player online nel server quando qualcuno completa un advancement.
-Esiste un messaggio di default che è simile a quello vanilla:
+***
+
+## AnnounceChat
+This message is sent to all online players on the server when someone completes an advancement.
+There is a default message which is similar to the vanilla one:
 [[/images/announce.png|png]]
 
-se si va sopra il nome dell' advancement verra visualizzato come hover il titolo e la descrizione dello stesso
+If you go over the name of the advancement, the title and description of the advancement will be displayed:
 [[/images/hover.png|png]]
 
 
-per metterne uno custom sovrascrivere il metodo Advancement#getAnnounceMessage() e ritornare un BaseComponent[]
+To customize the hover message  override Advancement#getAnnounceMessage() method and return a BaseComponent[]
