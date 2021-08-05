@@ -1,13 +1,16 @@
 
-TaskAdvancement
-I TaskAdvancement sono degli avancement che vengono salvati su database ma non possono essere mostrati ai player nei tab. Servono a tenere traccia di task o obiettivi e questi non vogliono essere mostrati ai player; ma utili nello sviluppo del codice. Richiedono come parametro un' istanza del multitask
+## TaskAdvancement
+TaskAdvancements are advances that are saved on the database but cannot be shown to the players in the tabs. They are used to keep track of tasks or quests and these do not want to be shown to players; but useful in code development. They require an instance of the multitask as a parameter.
 
-MultiTask
-Il completamento di questo advancement richiede il completamento di alcuni task (taskadvancement). Il maxCriteria mostrato è la somma dei maxCriteria dei task e la progression mostrata è la somma delle progressione dei task. I task non devono essere registrati nel tab ma nel multitask
+***
+
+## MultiTask
+The completion of this advancement requires the completion of some tasks (TaskadvAncement). The shown maxCriteria is the sum of the maxCriteria of the tasks. The shown progression is the sum of the task progressions. 
+The tasks must not be registered in the tab but in the multitask.
 
 [[/images/multitask.gif|png]]
 
-code:
+Example:
 ```java
  private AdvancementTab advancementTab;
     private Root root;
@@ -78,7 +81,6 @@ public class MultiTasksExample extends MultiTasksAdvancement {
     }
 }
 ```
-
 ```java
 public class StoneTask extends TaskAdvancement {
 
@@ -95,16 +97,16 @@ public class StoneTask extends TaskAdvancement {
 }
 ```
 
-FakeAdvancement  
-I FakeAdvancement sono degli advancement che vengono creati ed utilizzati solo per ricreare linee visibili e collegare più advancement. Vengono usati nell'api per la gestione dei multiparent. Questi non vengono salvati sul database
+***
 
-Multiparent
-Sono advancement che hanno più parent, ovvero quando hanno più advancement che convergono nel multiparent. Vengono utilizzati dei FakeAdvancement per mostrare le linee mancanti. Il root non può essere uno dei genitori. I parent devono essere registrati nel tab prima del multiparent.
+## FakeAdvancement  
+FakeAdvancements are advancements that are created and used only to recreate visible lines and connect multiple advancements. They are used in the API for multiparent management. These are not saved to the database.
 
-esempio:
+## Multiparent
+They are advancements that have multiple parents, i.e. when they have multiple advancements that converge into multiparent. FakeAdvancements are used to show missing lines. The root cannot be one of the parents. Parents must be registered in the tab.
+
+Example:
 [[/images/multiparent.png|png]]
-
-
 ```java
 private AdvancementTab advancementTab;
     private Root root;
@@ -146,7 +148,6 @@ private AdvancementTab advancementTab;
 
     }
 ```
-
 ```java
 public class Adv extends BaseAdvancement {
     public Adv( @NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent) {
@@ -155,7 +156,6 @@ public class Adv extends BaseAdvancement {
     //todo
 }
 ```
-
 ```java
 public class MultiparentExample extends MultiParentsAdvancement {
     public MultiparentExample(@NotNull String key, @NotNull AdvancementDisplay display, @NotNull BaseAdvancement... parents) {
