@@ -6,7 +6,7 @@ AdvancementTab tab = api.createAdvancementTab("tabnamespace")`.
 ```
 > Every tab must have a different namespace (it can be thought as an identifier, so it must be unique).  
 
-As can be noticed, no advancement is required to create an AdvancementTab. This is because Advancements require an AdvancementTab in their constructor, so they cannot be already present in the tab.  
+As can be noticed, no advancement is required to create an AdvancementTab. This is because Advancements require an AdvancementTab in their constructor, so they cannot be already present in the tab.
 Thus, a newly created tab cannot be shown to any player, since it doesn't contain any advancement yet.  
 The AdvancementTab in this state is `not initialised` and almost every method cannot be called without resulting in an `IllegalStateException`.  
 It is `initialised` by calling the `AdvancementTab#registerAdvancements(RootAdvancement root, BaseAdvancement... advancements)` method, providing the advancements of the tab.
