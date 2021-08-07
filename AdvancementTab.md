@@ -1,5 +1,5 @@
 AdvancementTab objects represent a tab in the minecraft advancement GUI. They are used to register advancements in order to be sent to the players.  
-An instance can be obtained using
+An instance can be obtained using:
 ```java
 UltimateAdvancementAPI api = UltimateAdvancementAPI.getInstance(plugin);
 AdvancementTab tab = api.createAdvancementTab("tabnamespace")`.
@@ -48,9 +48,58 @@ The API always keeps a reference to registered AdvancementTabs, so any tab can b
 
 An AdvancementTab can be unregistered and disposed using the `UltimateAdvancementAPI#unregisterAdvancementTab(String namespace)` method.  
 After being unregistered, the tab and its advancements will be removed from the players, but they will not be removed from the database.
+The majority of the methods of a disposed tab will throw a `DisposedException` when called.  
 Furthermore, events registered inside the [AdvancementTab's EventManager](./AdvancementTab#eventmanager) will be unregistered too, avoiding calls to disposed tabs.
 More on this in the next section.
 
-### EventManager
+## EventManager
 
-[](https://github.com/frengor/EventManagerAPI)
+EventManager is a class from the project [EventManagerAPI](https://github.com/frengor/EventManagerAPI). It is used to facilitate the handle of events.
+The EventManager class is located under the `com.fren_gor.ultimateAdvancementAPI.events` package.
+
+In advancement tabs and advancements, it is used to provides an efficient way of registering several events which will be unregistered automatically on tab dispose.
+So, it can be used to register events related to advancements.
+
+An example usage is the `PlayerLoadingCompletedEvent` event. Since AdvancementTab can be disposed, it is safer to register events like `PlayerLoadingCompletedEvent` inside of the 
+tab's EventManager:
+
+```java
+tab.getEventManager().register(listener, PlayerLoadingCompletedEvent.class, event -> tab.showTab(event.getPlayer()));
+```
+
+### Why EventManager
+
+The key feature provided by the EventManager class is the possibility to register many events with the minimum amount of listener.
+This is useful when dealing with advancements, since usually their criteria is updated by events.  
+For example, the following code
+
+```java
+@EventHandler
+public void anEvent(PlayerJoinEvent event) {
+    event.setJoinMessage("Hello there!");
+}
+
+@EventHandler
+public void anotherJoinEvent(PlayerJoinEvent event) {
+    event.getPlayer().sendTitle("Welcome", "To our server!", 30, 100, 15);
+}
+
+@EventHandler
+public void aBreakEvent(BlockBreakEvent event) { 
+    event.setCancelled(true); 
+}
+```
+
+is the same as
+
+```java
+EventManager manager = new EventManager(plugin);
+Object listener = new Object();
+manager.register(listener, PlayerJoinEvent.class, event -> event.setJoinMessage("Hello there!"));
+manager.register(listener, PlayerJoinEvent.class, event -> event.getPlayer().sendTitle("Welcome", "To our server!", 30, 100, 15));
+manager.register(listener, BlockBreakEvent.class, event -> event.setCancelled(true));
+```
+
+There are two main differences between these snippets:
+* The first difference is that any object can be used as the listener, even the EventManager itself (this is not suggested, though).
+* The second difference is in how EventManager handles the two `PlayerJoinEvent` events. Where in the first code Bukkit will call `anEvent` and `anotherJoinEvent` using expensive reflections, EventManager tries to minimize those expensive calls. In this case, only one `PlayerJoinEvent` will be registered, which will call the two Consumers provided in the `register` method. In this way, the expensive reflection call is done only one time!
