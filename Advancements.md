@@ -1,18 +1,27 @@
-## Advancements
-
-* [Advancement Classes](./Start-Guide#adding-ultimateadvancementapi-to-your-project)
-  * [Advancement](./Start-Guide#maven)
-  * [RootAdvancement](./Start-Guide#gradle)
-  * [BaseAdvancement](./Start-Guide#manually)
-  * [Abstract Classes](./Start-Guide#shadeable-version)
-* [Getting an instance of the API](./Start-Guide#getting-an-instance-of-the-api)
-* [Example Usage](./Start-Guide#example-usage)
+* [Advancement Classes](./Advancements#advancement-classes)
+* [Fundamental Classes](./Advancements#adding-ultimateadvancementapi-to-your-project)
+  * [Advancement](./Advancements#advancement)
+  * [RootAdvancement](./Advancements#rootadvancement)
+  * [BaseAdvancement](./Advancements#baseadvancement)
+* [Abstract Classes](./Advancements#abstract-classes)
+    * [AbstractMultiParentsAdvancement](./Advancements#abstractmultiparentsadvancement)
+    * [AbstractMultiTasksAdvancement](./Advancements#abstractmultitasksadvancement)
+* [Implementation Classes](./Advancements#implementation-classes)
 ***
 
 ### Advancement Classes
+UltimateAdvancementAPI provides various classes to work with advancements. There are four types of classes:
+* _Fundamental Classes_, which are used throughout the API, as the Advancement class.
+* _Abstract Classes_, which are used to define a standard to work with the API, as the AbstractMultiTasksAdvancement class.
+* _Implementation Classes_, which are an implementation of an abstract class, as the MultiTasksAdvancement class. These classes only provide a default implementation, so any user can make their own.
+* _Utility Classes_, which are used by other advancement classes, as the TaskAdvancement class that is used by MultiTasksAdvancement to represent a task.
 
+Let's see them in detail.
 
-#### Advancement
+## Fundamental Classes
+There are five fundamental classes: `Advancement`, `RootAdvancement`, `BaseAdvancement`, `AbstractMultiParentsAdvancement`, and `AbstractMultiTasksAdvancement`.
+
+### Advancement
 Advancement is an abstract class, it can't be extended but is it is important to undestand how this API works
 
 Ogni advancement ha una advancement key univoca, formata da "nome_tab:id_advancement".
