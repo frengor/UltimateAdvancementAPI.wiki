@@ -1,5 +1,3 @@
-## Start guide
-
 * [Adding UltimateAdvancementAPI to your project](./Start-Guide#adding-ultimateadvancementapi-to-your-project)
   * [Maven](./Start-Guide#maven)
   * [Gradle](./Start-Guide#gradle)
