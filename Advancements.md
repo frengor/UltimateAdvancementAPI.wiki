@@ -19,9 +19,27 @@ UltimateAdvancementAPI provides various classes to work with advancements. There
 Let's see them in detail.
 
 ## Fundamental Classes
-There are five fundamental classes: `Advancement`, `RootAdvancement`, `BaseAdvancement`, `AbstractMultiParentsAdvancement`, and `AbstractMultiTasksAdvancement`.
+There are five fundamental classes: `Advancement`, `RootAdvancement`, and `BaseAdvancement`.
 
 ### Advancement
+`Advancement` class is the super class of every advancement. It is extended **only** by `RootAdvancement` and `BaseAdvancement`, which will be explained later.
+Thus, to make a custom Advancement, it is only possible to extend one of `RootAdvancement`, `BaseAdvancement`, or every sub-class of them. It is not possible to extend the Advancement class directly.
+Since advancements are 
+
+
+The `Advancement` class is the parent class of every advancement. It provides the basic methods and fields to work with advancements. It is extended **only** by `RootAdvancement` and `BaseAdvancement` (which will be explained in the next paragraphs),
+and no other class can extend it. This makes sure the only possible types of `Advancement`s are those two. Every other advancement child class extends `RootAdvancement` or `BaseAdvancement`.
+
+<div style="width: 50%; display: inline-block;">[[/images/1.png|png]]
+[[/images/3.png|png]]</div>
+> Two advancements
+
+Let's go over what information `Advancement` class stores/provides (or, which properties every advancement has):
+* Every advancement is represented by a unique namespaced key (i.e. "advtab1:myadvancement"), which is stored into an `AdvancementKey` instance. It is composed by a namespace (the part before colon `:`), which is the namespace of their advancement tab, and a key (the part after colon `:`). So, for example, an advancement with key "mytab:myadv" is an advancement inside "mytab" tab and with key "myadv". Also, every advancement inside a tab must have a unique key.
+
+
+
+
 Advancement is an abstract class, it can't be extended but is it is important to undestand how this API works
 
 Ogni advancement ha una advancement key univoca, formata da "nome_tab:id_advancement".
