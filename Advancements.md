@@ -30,12 +30,12 @@ Since advancements are
 The `Advancement` class is the parent class of every advancement. It provides the basic methods and fields to work with advancements. It is extended **only** by `RootAdvancement` and `BaseAdvancement` (which will be explained in the next paragraphs),
 and no other class can extend it. This makes sure the only possible types of `Advancement`s are those two. Every other advancement child class extends `RootAdvancement` or `BaseAdvancement`.
 
-<div style="width: 50%; display: inline-block;">[[/images/1.png|png]]
-[[/images/3.png|png]]</div>
-> Two advancements
+[[/images/1.png|png]] [[/images/3.png|png]]
+
+> Two example advancements
 
 Let's go over what information `Advancement` class stores/provides (or, which properties every advancement has):
-* Every advancement is represented by a unique namespaced key (i.e. "advtab1:myadvancement"), which is stored into an `AdvancementKey` instance. It is composed by a namespace (the part before colon `:`), which is the namespace of their advancement tab, and a key (the part after colon `:`). So, for example, an advancement with key "mytab:myadv" is an advancement inside "mytab" tab and with key "myadv". Also, every advancement inside a tab must have a unique key.
+* Every advancement is represented by a unique namespaced key (i.e. "advtab1:myadvancement"), which is stored into an `AdvancementKey` instance. It is composed by a namespace (the part before colon `:`), which is the namespace of their advancement tab, and a key (the part after colon `:`). So, for example, an advancement with key "mytab:myadv" is an advancement inside "mytab" tab and with key "myadv". Also, every advancement inside a tab must have a unique key. Note that the namespaced key is not visible to the players in the advancement GUI.
 
 
 
