@@ -41,8 +41,12 @@ Let's go over what information `Advancement` class stores/provides (so, which pr
   [[/images/3.png|png]] (TODO: fix image)
 
 Advancement class provides some useful methods:
-* [`isVisible`](https://www.frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#isVisible-com.fren_gor.ultimateAdvancementAPI.database.TeamProgression-) 
-* [`registerEvent`](https://www.frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#registerEvent-java.lang.Class-org.bukkit.event.EventPriority-java.util.function.Consumer-) 
+* [`isVisible`](https://www.frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#isVisible-com.fren_gor.ultimateAdvancementAPI.database.TeamProgression-) handles whether the advancement is visible to a player or not. It is the core of the [Advancement Visibility System](./Advancement-Visibility-System). 
+* [`registerEvent`](https://www.frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#registerEvent-java.lang.Class-org.bukkit.event.EventPriority-java.util.function.Consumer-) is a shortcut for `advancementTab.getEventManager().register(...)`. So it is useful to register advancement-related events.
+
+### RootAdvancement
+`RootAdvancement` is one of the two classes that directly extends `Advancement`. It represents the first advancement of a tab, so it's called "root". Therefore, there must be only one `RootAdvancement` per tab.
+
 
 
 Advancement is an abstract class, it can't be extended but is it is important to undestand how this API works
