@@ -40,7 +40,7 @@ Let's go over what information `Advancement` class stores/provides (so, which pr
 * The maximum criteria. The criteria is a positive integer which describes how many times the advancement action should be done. For example, in order to have granted an advancement that requires to mine some stone and has a maximum criteria of 10, the players have to mine 10 stone blocks. Visually, it is the white number in the image after the slash `/` (the number before it is the player progression):  
   [[/images/3.png|png]] (TODO: fix image)
 
-Also, Advancement class provides some useful methods:
+Also, `Advancement` class provides some useful methods:
 * [`isVisible`](https://www.frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#isVisible-com.fren_gor.ultimateAdvancementAPI.database.TeamProgression-) handles whether the advancement is visible to a player or not. It is the core of the [Advancement Visibility System](./Advancement-Visibility-System). 
 * [`registerEvent`](https://www.frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#registerEvent-java.lang.Class-org.bukkit.event.EventPriority-java.util.function.Consumer-) is a shortcut for `advancementTab.getEventManager().register(...)`. So it is useful to register advancement-related events.
 
