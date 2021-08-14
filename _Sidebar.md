@@ -23,4 +23,4 @@
   * [**MultiTask Advancement**](./Special-Advancement#multitask)
   * [**FakeAdvancement**](./Special-Advancement#fakeadvancement)
   * [**MultiParent Advancement**](./Standard-Advancement#multiparent)
-* [**Display**](./Display)
+* [**AdvancementDisplay**](./AdvancementDisplay)
