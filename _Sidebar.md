@@ -18,9 +18,8 @@
   * [**Advancement**](./Advancements#advancement)
   * [**RootAdvancement**](./Advancements#rootadvancement)
   * [**BaseAdvancement**](./Advancements#baseadvancement)
-* [**Special Advancement**](./Special-Advancement)
-  * [**TaskAdvancement**](./Special-Advancement#taskadvancement)
-  * [**MultiTask Advancement**](./Special-Advancement#multitask)
-  * [**FakeAdvancement**](./Special-Advancement#fakeadvancement)
-  * [**MultiParent Advancement**](./Standard-Advancement#multiparent)
 * [**AdvancementDisplay**](./AdvancementDisplay)
+* [**Teams**](./Teams)
+* Advanced Advancements
+  * [**Multi Parents**](./Multi-Parents)
+  * [**Multi Tasks**](./Multi-Tasks)
