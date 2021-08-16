@@ -11,7 +11,7 @@ UltimateAdvancementAPI provides various classes to work with advancements. The c
 The `Advancement` class is the parent class of every advancement. It provides the basic methods and fields to work with advancements. It is extended **only** by `RootAdvancement` and `BaseAdvancement` (which will be explained in the next paragraphs),
 no other class can extend it. This makes sure the only possible types of `Advancement`s are those two. Every other advancement child class extends `RootAdvancement` or `BaseAdvancement`.
 
-![An advancement.](../images/1.png) ![An advancement.](../images/3.png)
+![An advancement.](./images/1.png) ![An advancement.](./images/3.png)
 
 > Two example advancements
 
@@ -31,7 +31,7 @@ Also, `Advancement` class provides some useful methods:
 Also, `RootAdvancement` must be always visible and it contains the background texture path (i.e. "textures/block/stone.png" is the stone texture).
 The background texture is used to determine what image should be placed as background in the advancement GUI:
 
-<img src="../images/multiparent.png" alt="A tab with a stone background." height="200px">
+<img src="./images/multiparent.png" alt="A tab with a stone background." height="200px">
 
 > A tab with a stone background
 
