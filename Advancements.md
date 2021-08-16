@@ -35,7 +35,7 @@ The background texture is used to determine what image should be placed as backg
 
 > A tab with a stone background
 
-#### BaseAdvancement
+### BaseAdvancement
 `BaseAdvancement` is the other class that directly extends `Advancement`. It represents an advancement with a parent advancement. Every advancement other than the root must be a `BaseAdvancement` (or one of its subclasses), since the root is the only advancement without a parent.
 
 
