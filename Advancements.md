@@ -90,4 +90,4 @@ public class MainClass extends JavaPlugin {
 ```
 
 **Result:**  
-<img src="../images/mineStone.png" alt="The result.">
+![The result.](./images/mineStone.png)
