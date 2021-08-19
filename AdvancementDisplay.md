@@ -36,7 +36,7 @@ A toast is a notification that comes out at the top-right of the player screen w
 
 ![A toast message.](./images/toast.png)
 
-Through the API it's also possible to send custom toast using [`UltimateAdvancementAPI#displayCustomToast()`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#displayCustomToast-org.bukkit.entity.Player-com.fren_gor.ultimateAdvancementAPI.advancement.display.AdvancementDisplay-).
+> Through the API it's also possible to send custom toast using [`UltimateAdvancementAPI#displayCustomToast()`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#displayCustomToast-org.bukkit.entity.Player-com.fren_gor.ultimateAdvancementAPI.advancement.display.AdvancementDisplay-).
 
 ### Announce Message
 The announce message is sent to all online players on the server when someone completes an advancement. It is handled in the `Advancement` class by the method [`Advancement#getAnnounceMessage()`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#getAnnounceMessage-org.bukkit.entity.Player-).
