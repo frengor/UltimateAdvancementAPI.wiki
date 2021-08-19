@@ -1,10 +1,5 @@
 The `AdvancementDisplay` class stores information about the advancement graphic aspect. It stores:
 
-
-## Components
-The display groups all the graphic components into one object.
-The display consists of:
-
 |Name              |           Description
 |:----------------:|:---:|
 |icon              | The itemstack that will be shown on the advancement GUI
