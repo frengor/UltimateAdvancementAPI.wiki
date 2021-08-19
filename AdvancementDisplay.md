@@ -41,9 +41,11 @@ Through the API it's also possible to send custom toast using [`UltimateAdvancem
 ### AnnounceChat
 The announce message is sent to all online players on the server when someone completes an advancement.
 There is a default message which is like the vanilla one:
+
 ![Message](./images/announce.png)
 
 When it gets hovered the name, title and description of the advancement will be displayed:
+
 ![Message Hover](./images/hover.png)
 
 The message can be customized by either:
