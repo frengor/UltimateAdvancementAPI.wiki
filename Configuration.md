@@ -11,7 +11,8 @@
 ***
 ## Disable vanilla advancements
 Whether to disable every vanilla advancement.
-> N.B.: This will make players lose their progress on vanilla advancements (because their are being disabled). Also, a bunch of lines will print on the console every time a player joins. Just ignore them.  
+> N.B.: This will make players lose their progress on vanilla advancements (because their are being disabled). Also, a bunch of lines will print on the console every time a player joins. Just ignore them.
+
 Values:
 * `true`
 * `false`
@@ -23,6 +24,7 @@ disable-vanilla-advancements: false
 ***
 ## Database type
 Set the storage used by the API.  
+
 Values:  
 * `SQLite`
 * `MySQL`
@@ -44,6 +46,7 @@ sqlite:
 ***
 ## MySQL settings
 Used when storage-type is `MySQL`.
+
 Settings:
 * `username` - the username to be used
 * `password` - the password to be used
@@ -62,8 +65,9 @@ mysql:
 ```
 ***
 ## MySQL Advanced settings
-Used when storage-type is `MySQL`.
+Used when storage-type is `MySQL`.  
 **This are advanced settings, don't touch if you don't know what you're doing**
+
 Settings:
 * `poolSize` - the maximum size of the connection pool. For more information see <https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing>
 * `connectionTimeout` - the maximum number of milliseconds without response from the database before the connection gets closed
