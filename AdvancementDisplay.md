@@ -6,8 +6,8 @@ The `AdvancementDisplay` class stores information about the advancement graphic 
 |Title             | The title of the advancement, shown when a player hovers the advancement in the advancement GUI
 |Description       | The description of the advancement, shown when a player hovers the advancement in the advancement GUI
 |Frame Type        | The shape of advancement in the advancement GUI
-|x                 | The x coordinate of the advancement in the advancement GUI
-|y                 | The y coordinate of the advancement in the advancement GUI
+|x                 | The [x coordinate](./AdvancementDisplay#advancement-coordinates) of the advancement in the advancement GUI
+|y                 | The [y coordinate](./AdvancementDisplay#advancement-coordinates) of the advancement in the advancement GUI
 |Show Toast        | Whether to show the [toast](./AdvancementDisplay#toast) when a player grants the advancement
 |Announce Chat     | Whether to show the [announce message](./AdvancementDisplay#announcechat) on the chat when a player grants the advancement
 
