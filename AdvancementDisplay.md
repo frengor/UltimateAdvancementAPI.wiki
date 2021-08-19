@@ -13,43 +13,49 @@ The `AdvancementDisplay` class stores information about the advancement graphic 
 
 Let's see them in detail.
 
-***
-
-## Advancement Coordinates
+### Advancement Coordinates
 Advancements are displayed inside the advancement GUI based on two coordinates: `x` and `y`.  
 The advancement GUI can be thought as a positive Cartesian Plane (so `x > 0` and `y > 0`), where the origin is fixed in the upper-left corner of the advancement GUI.  
 
 ![Advancement GUI Coordinate System](https://i.ibb.co/C1xJq3t/con-sfondo.png)
 
-***
+> Note that the y-axis is going downwards
 
-## Frame Types
+### Frame Types
 
-### Task
-[[/images/task.png|png]]
+There are three possible frame types, enumerated in `AdvancementFrameType`:
 
-### Goal
-[[/images/goal.png|png]]
+| Frame Type | Result |
+| :--------: | :----: |
+| Task | ![Task](./images/task.png) |
+| Goal | ![Goal](./images/goal.png) |
+| Challange | ![Challange](./images/challenge.png) |
 
-### Challange
-[[/images/challenge.png|png]]
+### Toast
+A toast is a notification that comes out at the top-right of the player screen when they completes an advancement:  
 
-## Toast
-The toast is the notification that comes out at the top right when you complete an advancement.  
-An example:  
-[[/images/toast.png|png]]
+![A toast message.](./images/toast.png)
 
-Through the API it is also possible to send custom toast. Use the method UltimateAdvancementAPI#displayCustomToast()
+Through the API it's also possible to send custom toast using [`UltimateAdvancementAPI#displayCustomToast()`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#displayCustomToast-org.bukkit.entity.Player-com.fren_gor.ultimateAdvancementAPI.advancement.display.AdvancementDisplay-).
 
-***
+### AnnounceChat
+The announce message is sent to all online players on the server when someone completes an advancement.
+There is a default message which is like the vanilla one:
+[Message](./images/announce.png)
 
-## AnnounceChat
-This message is sent to all online players on the server when someone completes an advancement.
-There is a default message which is similar to the vanilla one:
-[[/images/announce.png|png]]
+When it gets hovered the name, title and description of the advancement will be displayed:
+[Message Hover](./images/hover.png)
 
-If you go over the name of the advancement, the title and description of the advancement will be displayed:
-[[/images/hover.png|png]]
+The message can be customized by either:
+* Overriding `Advancement#getAnnounceMessage()` when creating an advancement. Useful when only one advancement will have a custom message.
+* Extending `AdvancementDisplay`. Useful when multiple advancements will have the same custom message.
 
+## AdvancementDisplay vs FancyAdvancementDisplay
 
-To customize the hover message  override Advancement#getAnnounceMessage() method and return a BaseComponent[]
+In addition to `AdvancementDisplay`, UltimateAdvancementAPI contains also the `FancyAdvancementDisplay` class, which should provide a fancier advancement.  
+The main differeces are:
+
+| Feature | AdvancementDisplay | FancyAdvancementDisplay | Description |
+| :---: | :----------------: | :---------------------: |
+| Description default color (if not provided) | [Depends on the frame type](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementFrameType.html#getColor--) | Light gray (`§7`) | In vanilla, the advancement description color is lime (`§a`) for tasks and goals, while purple (`§5`) for challenges. `FancyAdvancementDisplay` sets it to light gray, while `AdvancementDisplay` follows vanilla. Default color doesn't obviously matter if every line starts with a color code. |
+| Empty line between title and description | No empty line is added | An empty line is added if there isn't one already | Title and description can be separated by an empty line. It is automatically added by `FancyAdvancementDisplay`, while `AdvancementDisplay` never adds it. |
