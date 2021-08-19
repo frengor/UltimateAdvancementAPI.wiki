@@ -8,8 +8,8 @@ The `AdvancementDisplay` class stores information about the advancement graphic 
 |Frame Type        | The shape of advancement in the advancement GUI
 |x                 | The [x coordinate](./AdvancementDisplay#advancement-coordinates) of the advancement in the advancement GUI
 |y                 | The [y coordinate](./AdvancementDisplay#advancement-coordinates) of the advancement in the advancement GUI
-|Show Toast        | Whether to show the [toast](./AdvancementDisplay#toast) when a player grants the advancement
-|Announce Chat     | Whether to show the [announce message](./AdvancementDisplay#announcechat) on the chat when a player grants the advancement
+|Show Toast        | Whether to show the [toast](./AdvancementDisplay#toast-notification) when a player grants the advancement
+|Announce Chat     | Whether to show the [announce message](./AdvancementDisplay#announce-message) on the chat when a player grants the advancement
 
 Let's see them in detail.
 
@@ -31,26 +31,24 @@ There are three possible frame types, enumerated in `AdvancementFrameType`:
 | Goal | ![Goal](./images/goal.png) |
 | Challange | ![Challange](./images/challenge.png) |
 
-### Toast
+### Toast Notification
 A toast is a notification that comes out at the top-right of the player screen when they completes an advancement:  
 
 ![A toast message.](./images/toast.png)
 
 Through the API it's also possible to send custom toast using [`UltimateAdvancementAPI#displayCustomToast()`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#displayCustomToast-org.bukkit.entity.Player-com.fren_gor.ultimateAdvancementAPI.advancement.display.AdvancementDisplay-).
 
-### AnnounceChat
-The announce message is sent to all online players on the server when someone completes an advancement.
-There is a default message which is like the vanilla one:
+### Announce Message
+The announce message is sent to all online players on the server when someone completes an advancement. It is handled in the `Advancement` class by the method [`Advancement#getAnnounceMessage()`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#getAnnounceMessage-org.bukkit.entity.Player-).
+It prints a message which is like the vanilla one:
 
 ![Message](./images/announce.png)
 
-When it gets hovered the name, title and description of the advancement will be displayed:
+When it gets hovered the title and description of the advancement will be displayed:
 
 ![Message Hover](./images/hover.png)
 
-The message can be customized by either:
-* Overriding `Advancement#getAnnounceMessage()` when creating an advancement. Useful when only one advancement will have a custom message.
-* Extending `AdvancementDisplay`. Useful when multiple advancements will have the same custom message.
+> `Advancement#getAnnounceMessage()` uses [`AdvancementDisplay#getChatTitle()`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementDisplay.html#getChatTitle--) to get the title and [`AdvancementDisplay#getChatDescription()`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementDisplay.html#getChatDescription--) to get the description to be displayed.
 
 ## AdvancementDisplay vs FancyAdvancementDisplay
 
