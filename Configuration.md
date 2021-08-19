@@ -1,12 +1,10 @@
-
-# UltimateAdvancementAPI config - config.yml
+# config.yml
 
 * [Disable vanilla advancements](./Configuration#disable-vanilla-advancements)
 * [Database type](./Configuration#database-type)
 * [SQLite database file](./Configuration#sqlite-database-file)
 * [MySQL settings](./Configuration#mysql-settings)
 * [MySQL Advanced settings](./Configuration#mysql-advanced-settings)
-
 
 ***
 ## Disable vanilla advancements
@@ -17,7 +15,7 @@ Values:
 * `true`
 * `false`
 
-example:
+Example:
 ```yaml
 disable-vanilla-advancements: false
 ```
@@ -29,7 +27,7 @@ Values:
 * `SQLite`
 * `MySQL`
 
-example:  
+Example:  
 ```yaml
 storage-type: SQLite
 ```
@@ -38,7 +36,7 @@ storage-type: SQLite
 Used when storage-type is `SQLite`.  
 The name of the file in which the database is stored.
 
-example:
+Example:
 ```yaml
 sqlite:
     file: "database.db"
@@ -54,7 +52,7 @@ Settings:
 * `host` - the host to be used for the database
 * `port` - the port to be used with the host 
 
-example:
+Example:
 ```yaml
 mysql:
   username: "root"
@@ -72,7 +70,7 @@ Settings:
 * `poolSize` - the maximum size of the connection pool. For more information see <https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing>
 * `connectionTimeout` - the maximum number of milliseconds without response from the database before the connection gets closed
 
-example:
+Example:
 ```yaml
 mysql:
   advanced-settings:
