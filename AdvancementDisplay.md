@@ -1,23 +1,25 @@
-The `AdvancementDisplay` class stores information about the advancement graphic aspect. It stores:
+The `AdvancementDisplay` class stores information about the advancement graphic aspects. It stores:
 
-|Name              |           Description
+|Value             | Description
 |:----------------:|:---:|
-|icon              | The itemstack that will be shown on the advancement GUI
-|title             | The title of the advancement, shown when a player hovers the advancement in the advancement GUI
-|description       | The description of the advancement, shown when a player hovers the advancement in the advancement GUI
-|frame             | The shape of advancement in the advancement GUI
+|Icon              | The itemstack that will be shown on the advancement GUI
+|Title             | The title of the advancement, shown when a player hovers the advancement in the advancement GUI
+|Description       | The description of the advancement, shown when a player hovers the advancement in the advancement GUI
+|Frame Type        | The shape of advancement in the advancement GUI
 |x                 | The x coordinate of the advancement in the advancement GUI
 |y                 | The y coordinate of the advancement in the advancement GUI
-|showToast         | Whether to show the [toast](./AdvancementDisplay#toast) when a player grants the advancement
-|announceChat      | Whether to show the [announce message](./AdvancementDisplay#announcechat) on the chat when a player grants the advancement
+|Show Toast        | Whether to show the [toast](./AdvancementDisplay#toast) when a player grants the advancement
+|Announce Chat     | Whether to show the [announce message](./AdvancementDisplay#announcechat) on the chat when a player grants the advancement
+
+Let's see them in detail.
 
 ***
 
-## How to work with the Advancement plan
-Advancement plan work as a Cartesian plane with both positive axes. The y-axis point down. 
-If there are few advancements, they are centered.
+## Advancement Coordinates
+Advancements are displayed inside the advancement GUI based on two coordinates: `x` and `y`.  
+The advancement GUI can be thought as a positive Cartesian Plane (so `x > 0` and `y > 0`), where the origin is fixed in the upper-left corner of the advancement GUI.  
 
-![plan](https://i.ibb.co/C1xJq3t/con-sfondo.png)
+![Advancement GUI Coordinate System](https://i.ibb.co/C1xJq3t/con-sfondo.png)
 
 ***
 
