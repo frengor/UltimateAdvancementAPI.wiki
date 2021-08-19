@@ -1,17 +1,20 @@
+The `AdvancementDisplay` class stores information about the advancement graphic aspect. It stores:
+
+
 ## Components
 The display groups all the graphic components into one object.
 The display consists of:
 
-|Name              |           Description                                                              |       Values                                      |  
-|:---:|:---:|:---:|                                                                                                                                         
-|icon              |      the itemstack that will be shown                                              | ItemStack/Material                                |     
-|title             |      the title of the advancement                                                  |   string                                          | 
-|frame             |        the shape of advancement                                                    |  TASK, GOAL, CHALLENGE   |   
-|showToast         |       when the advancement is done show the toast message                          |    boolean                                        |   
-|announceChat      |     when the advancement is done show the text message in chat to online players   |     boolean                                       |      
-|x                 |         x coordinate                                                               |       positive int                                |           
-|y                 |          y coordinate                                                              |         positive int                              |       
-|description       |        all text lines that describes the advancement                               |       list of string                              |  
+|Name              |           Description
+|:----------------:|:---:|
+|icon              | The itemstack that will be shown on the advancement GUI
+|title             | The title of the advancement, shown when a player hovers the advancement in the advancement GUI
+|description       | The description of the advancement, shown when a player hovers the advancement in the advancement GUI
+|frame             | The shape of advancement in the advancement GUI
+|x                 | The x coordinate of the advancement in the advancement GUI
+|y                 | The y coordinate of the advancement in the advancement GUI
+|showToast         | Whether to show the [toast](./AdvancementDisplay#toast) when a player grants the advancement
+|announceChat      | Whether to show the [announce message](./AdvancementDisplay#announcechat) on the chat when a player grants the advancement
 
 ***
 
