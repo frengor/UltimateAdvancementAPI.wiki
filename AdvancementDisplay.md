@@ -15,7 +15,7 @@ Let's see them in detail.
 
 ### Advancement Coordinates
 Advancements are displayed inside the advancement GUI based on two coordinates: `x` and `y`.  
-The advancement GUI can be thought as a positive Cartesian Plane (so `x > 0` and `y > 0`), where the origin is fixed in the upper-left corner of the advancement GUI.  
+The advancement GUI can be thought as a positive Cartesian Plane (so `x >= 0` and `y >= 0`), where the origin is fixed in the upper-left corner of the advancement GUI.  
 
 ![Advancement GUI Coordinate System](https://i.ibb.co/C1xJq3t/con-sfondo.png)
 
