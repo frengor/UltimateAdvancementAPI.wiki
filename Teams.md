@@ -94,7 +94,8 @@ Player playerOne = Bukkit.getPlayer("fren_gor");
 
 api.movePlayerInNewTeam(playerOne, result -> {
     if (result.isSucceeded()) {
-        playerOne.sendMessage("You're now alone!");
+        TeamProgression progression = result.getResult();
+        playerOne.sendMessage("You're now alone! (Team id is " + progression.getTeamId() + ")");
     } else {
         // An error occurred
         playerOne.sendMessage("Sorry, an error occurred. Stay in your team!");
