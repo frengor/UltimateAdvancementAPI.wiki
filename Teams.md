@@ -15,6 +15,8 @@ Also, every team is identified by an integer id.
 The method [`UltimateAdvancementAPI#getProgression(Player player)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#getProgression-org.bukkit.entity.Player-) is used to get the `TeamProgression` of a player team. However, if that player is not online, a `UserNotLoadedException` will be thrown.  
 To avoid this, the player information have to be loaded from the database. This is done through [`UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#loadOfflinePlayer-java.util.UUID-). This will load the player from the database and will keep they loaded even if the player logs off. So, after having done with the `TeamProgression`, always remember to unload they using [`UltimateAdvancementAPI#unloadOfflinePlayer(UUID uuid)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#unloadOfflinePlayer-java.util.UUID-).
 
+> Note that, due to how the caching system is implemented, only one `TeamProgression` instance is made per team, so calling `UltimateAdvancementAPI#getProgression(...)` on two different players of the same team will return the same object.
+
 This operation can be automated prividing a [`CacheFreeingOption`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/database/CacheFreeingOption.html):  
 [`UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid, CacheFreeingOption option, Consumer<ObjectResult<TeamProgression>> action)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#loadOfflinePlayer-java.util.UUID-com.fren_gor.ultimateAdvancementAPI.database.CacheFreeingOption-java.util.function.Consumer-)).  
 It is used to choose what will be done with the loaded player. It can be:
@@ -46,6 +48,8 @@ api.loadOfflinePlayer(uuid, CacheFreeingOption.DONT_CACHE(), result -> {
 });
 ```
 
+TODO: example about adding players to teams
+
 ### Team events
 There are some events related to teams, listed here down below:
 * [`TeamLoadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamLoadEvent.html)
@@ -53,6 +57,14 @@ There are some events related to teams, listed here down below:
 * [`TeamUpdateEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUpdateEvent.html)
 
 ## TeamProgression Best Practices
-Due to the fact `TeamProgression` is used by the caching system, there are some limitations on its usage:
-* TODO
-* TODO
+Due to the fact `TeamProgression` is used by the caching system, there are some limitations on its usage. For example, imagine that a couple of players, which are part of the same team, are online and a plugin takes a reference to the `TeamProgression` of that team. Suppose now that they all go offline.
+
+> Remember that a `TeamProgression` is present in the cache until every player of that team logs off.
+
+Thus, when one of them comes back online, the API creates a new instance of `TeamProgression` and reload team data from the database. Thus, the plugin form before (that kept a reference to the old `TeamProgression`) now may have incorrect (and not up-to-date) information about the team!
+
+So, it is **always** important to follow this set of rules when working with `TeamProgression`s:
+* It is prefereable to get a fresh reference to the `TeamProgression` of a team using `UltimateAdvancementAPI#getProgression(...)` everytime rather than storing that in a variable. If a variable is needed, it should store the team's id, which remains always valid. However, if storing a `TeamProgression` instance is very necessary, it is suggested to listen to the `TeamUnloadEvent` and remove the reference when it gets called.
+* Always make sure a player is loaded in the API before calling any update on an advancement, since that will eventually call the `getProgression(...)` method, which will result in a `UserNotLoadedException`.
+* Always make sure to unload a "manually" loaded player, not doing this may cause a memory leak!
+* If a long operation should be done on a team, make sure to load "manually" at least one player of that team. This way, the team will never be unloaded during the operation (and keeping the `TeamProgression` in cache).
