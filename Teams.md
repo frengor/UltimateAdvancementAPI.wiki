@@ -29,7 +29,7 @@ Let's see it in detail.
 2. Loaded and automatically unloaded after a certain amount of ticks (`CacheFreeingOption#AUTOMATIC(Plugin requester, long ticks)`)
 3. Loaded and kept in cache until a manual unload happens (`CacheFreeingOption#MANUAL(Plugin requester)`)
 
-> Note that the third option is the one used by the simpler version of the method (`UltimateAdvancementAPI#unloadOfflinePlayer(UUID uuid)`).
+> Note that the third option is the one used by the simpler version of the method seen before (`UltimateAdvancementAPI#unloadOfflinePlayer(UUID uuid)`).
 
 > Note that for the first and second options no manual unload have to be done.
 
