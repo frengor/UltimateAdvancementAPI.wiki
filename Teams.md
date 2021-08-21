@@ -12,7 +12,7 @@ Also, every team is identified by an integer id.
 `TeamProgression` objects stores information about a team. Furthermore, `TeamProgression` is used by the API to cache team information from the database. Thus, it can be used, for example, to get the components of a team.  
 `TeamProgression` has plenty of useful methods, which this page cannot cover all. Check them out on its [Javadoc page](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/database/TeamProgression.html).
 
-#### Getting a `TeamProgression` instance
+### Getting a TeamProgression instance
 The method [`UltimateAdvancementAPI#getProgression(Player player)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#getProgression-org.bukkit.entity.Player-) is used to get the `TeamProgression` of a player team. However, if that player is not online, a `UserNotLoadedException` will be thrown.
 
 To avoid this, the player information have to be loaded from the database. This is done through [`UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#loadOfflinePlayer-java.util.UUID-). This will load the player from the database and will keep they loaded even if the player logs on and then quits. Therefore, after having done with the `TeamProgression`, always remember to unload they using [`UltimateAdvancementAPI#unloadOfflinePlayer(UUID uuid)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#unloadOfflinePlayer-java.util.UUID-) to avoid memory leaks.
@@ -55,7 +55,7 @@ api.loadOfflinePlayer(uuid, CacheFreeingOption.DONT_CACHE(), result -> {
 });
 ```
 
-#### Adding a player to a team
+### Adding a player to a team
 In order to add a player to a team, the player (which is, by default, in their own one) have to be moved in the final team.  
 This can be done by the method [`UltimateAdvancementAPI#updatePlayerTeam(Player playerToMove, Player aDestTeamPlayer)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#updatePlayerTeam-org.bukkit.entity.Player-org.bukkit.entity.Player-).  
 The first player is the one to move, whereas the second is a player of the destination team.
@@ -81,7 +81,7 @@ api.updatePlayerTeam(playerOne, playerTwo, result -> {
 });
 ```
 
-#### Removing a player from a team
+### Removing a player from a team
 To remove a player from a team, the player have to be moved in a new team.  
 This can be done using the method [`UltimateAdvancementAPI#movePlayerInNewTeam(Player playerToMove)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#movePlayerInNewTeam-org.bukkit.entity.Player-).  
 
