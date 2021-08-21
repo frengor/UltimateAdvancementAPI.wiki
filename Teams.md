@@ -13,19 +13,24 @@ Also, every team is identified by an integer id.
 `TeamProgression` has plenty of useful methods, which this page cannot cover all. Check them out on its [Javadoc page](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/database/TeamProgression.html).
 
 The method [`UltimateAdvancementAPI#getProgression(Player player)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#getProgression-org.bukkit.entity.Player-) is used to get the `TeamProgression` of a player team. However, if that player is not online, a `UserNotLoadedException` will be thrown.  
-To avoid this, the player information have to be loaded from the database. This is done through [`UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#loadOfflinePlayer-java.util.UUID-). This will load the player from the database and will keep they loaded even if the player logs off. So, after having done with the `TeamProgression`, always remember to unload they using [`UltimateAdvancementAPI#unloadOfflinePlayer(UUID uuid)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#unloadOfflinePlayer-java.util.UUID-).
+To avoid this, the player information have to be loaded from the database. This is done through [`UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#loadOfflinePlayer-java.util.UUID-). This will load the player from the database and will keep they loaded even if the player logs on and then quits.  
+Therefore, after having done with the `TeamProgression`, always remember to unload they using [`UltimateAdvancementAPI#unloadOfflinePlayer(UUID uuid)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#unloadOfflinePlayer-java.util.UUID-) to avoid memory leaks.
 
 > Note that, due to how the caching system is implemented, only one `TeamProgression` instance is made per team, so calling `UltimateAdvancementAPI#getProgression(...)` on two different players of the same team will return the same object.
 
-This operation can be automated prividing a [`CacheFreeingOption`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/database/CacheFreeingOption.html):  
+There is also a more complex version of the loading method, which make customizable what to do with the loaded `TeamProgression`:  
 [`UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid, CacheFreeingOption option, Consumer<ObjectResult<TeamProgression>> action)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#loadOfflinePlayer-java.util.UUID-com.fren_gor.ultimateAdvancementAPI.database.CacheFreeingOption-java.util.function.Consumer-)).  
-It is used to choose what will be done with the loaded player. It can be:
+
+Let's see it in detail.
+`CacheFreeingOption` is used to choose what will be done with the loaded team. It can be:
 
 1. Loaded but not cached (`CacheFreeingOption#DONT_CACHE()`)
 2. Loaded and automatically unloaded after a certain amount of ticks (`CacheFreeingOption#AUTOMATIC(Plugin requester, long ticks)`)
 3. Loaded and kept in cache until a manual unload happens (`CacheFreeingOption#MANUAL(Plugin requester)`)
 
 > Note that the third option is the one used by the simpler version of the method (`UltimateAdvancementAPI#unloadOfflinePlayer(UUID uuid)`).
+
+> Note that for the first and second options no manual unload have to be done.
 
 The last parameter to pass is a `Consumer<ObjectResult<TeamProgression>>`, which provides the code that will be run when the loading will be completed (it can be put to `null` if no particular code is ment to be pass here). This is useful with the `CacheFreeingOption#DONT_CACHE()` option to retirve the `TeamProgression` object.  
 To go a bit deeper, the `ObjectResult<TeamProgression>` object holds the result of the request to the database, so whether it failed and the `TeamProgression` in case of success.  
@@ -52,9 +57,9 @@ TODO: example about adding players to teams
 
 ### Team events
 There are some events related to teams, listed here down below:
-* [`TeamLoadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamLoadEvent.html)
-* [`TeamUnloadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUnloadEvent.html)
-* [`TeamUpdateEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUpdateEvent.html)
+* [`TeamLoadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamLoadEvent.html) - Called when a new `TeamProgression` is made and stored into the caching system (so when the first player of a team is loaded or joins the server)
+* [`TeamUnloadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUnloadEvent.html) - Called when a `TeamProgression` is removed from caching system (so when every player of a team is unloaded or logs off)
+* [`TeamUpdateEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUpdateEvent.html) - Called when a player joins or leaves a team
 
 ## TeamProgression Best Practices
 Due to the fact `TeamProgression` is used by the caching system, there are some limitations on its usage. For example, imagine that a couple of players, which are part of the same team, are online and a plugin takes a reference to the `TeamProgression` of that team. Suppose now that they all go offline.
