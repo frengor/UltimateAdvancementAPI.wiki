@@ -81,9 +81,29 @@ api.updatePlayerTeam(playerOne, playerTwo, result -> {
 ```
 
 #### Removing a player from a team
+To remove a player from a team, the player have to be moved in a new team.  
+This can be done using the method [`UltimateAdvancementAPI#movePlayerInNewTeam(Player playerToMove)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#movePlayerInNewTeam-org.bukkit.entity.Player-).  
 
+A version with a `Consumer<ObjectResult<TeamProgression>>` parameter is also present.
 
-### Team events
+**Example usage**:
+```java
+// This removes a player from its current team
+
+Player playerOne = Bukkit.getPlayer("fren_gor");
+
+api.movePlayerInNewTeam(playerOne, result -> {
+    if (result.isSucceeded()) {
+        playerOne.sendMessage("You're now alone!");
+    } else {
+        // An error occurred
+        playerOne.sendMessage("Sorry, an error occurred. Stay in your team!");
+        result.getOccurredException().printStackTrace();
+    }
+});
+```
+
+## Team events
 There are some events related to teams, listed here down below:
 * [`TeamLoadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamLoadEvent.html) - Called when a new `TeamProgression` is made and stored into the caching system (so when the first player of a team is loaded or joins the server)
 * [`TeamUnloadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUnloadEvent.html) - Called when a `TeamProgression` is removed from caching system (so when every player of a team is unloaded or logs off)
