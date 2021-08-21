@@ -107,7 +107,7 @@ api.movePlayerInNewTeam(playerOne, result -> {
 
 ## Team events
 There are some events related to teams, listed here down below:
-* [`TeamLoadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamLoadEvent.html) - Called when a new `TeamProgression` is made and stored into the caching system (so when the first player of a team is loaded or joins the server)
+* [`TeamLoadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamLoadEvent.html) - Called when a new `TeamProgression` is created and stored into the caching system (so when the first player of a team is loaded or joins the server)
 * [`TeamUnloadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUnloadEvent.html) - Called when a `TeamProgression` is removed from caching system (so when every player of a team is unloaded or logs off)
 * [`TeamUpdateEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUpdateEvent.html) - Called when a player joins or leaves a team
 
