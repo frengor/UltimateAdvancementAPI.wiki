@@ -43,13 +43,14 @@ To go a bit deeper, the `ObjectResult<TeamProgression>` object holds the result 
 // uuid of a random player (suppose they to be offline)
 UUID uuid = UUID.fromString("831e3f14-b54d-47fe-bd4e-06d9e6ce681b");
 api.loadOfflinePlayer(uuid, CacheFreeingOption.DONT_CACHE(), result -> {
-    if (result.isExceptionOccurred()) {
-        result.getOccurredException().printStackTrace();
-    } else {
+    if (result.isSucceeded()) {
         TeamProgression progression = result.getResult();
         progression.forEachMember(memberUUID -> {
             System.out.println(memberUUID);
         });
+    } else {
+        // An error occurred
+        result.getOccurredException().printStackTrace();
     }
 });
 ```
