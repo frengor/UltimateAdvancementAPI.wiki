@@ -56,9 +56,11 @@ api.loadOfflinePlayer(uuid, CacheFreeingOption.DONT_CACHE(), result -> {
 
 #### Adding a player to a team
 In order to add a player to a team, the player (which is, by default, in their own one) have to be moved in the final team.  
-This can be done by the method [`UltimateAdvancementAPI#updatePlayerTeam(Player playerToMove, Player aDestTeamPlayer)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#updatePlayerTeam-org.bukkit.entity.Player-org.bukkit.entity.Player-). The first player is the one to move, whereas the second is a player of the destination team.  
-If a result about the moving is needed, use [`UltimateAdvancementAPI#updatePlayerTeam(Player playerToMove, Player aDestTeamPlayer, Consumer<Result> action)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#updatePlayerTeam-org.bukkit.entity.Player-org.bukkit.entity.Player-java.util.function.Consumer-) instead.
-The code to execute is provided by `Consumer<Result>`. `Result` is very similar to the `ObjectResult` from before, except it doesn't provide an object as result (in the example from the above section, it was the `TeamProgression`). It only provides whether the request succeded and an exception if failed.
+This can be done by the method [`UltimateAdvancementAPI#updatePlayerTeam(Player playerToMove, Player aDestTeamPlayer)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#updatePlayerTeam-org.bukkit.entity.Player-org.bukkit.entity.Player-).  
+The first player is the one to move, whereas the second is a player of the destination team.
+
+If a result about the moving is needed, use [`UltimateAdvancementAPI#updatePlayerTeam(Player playerToMove, Player aDestTeamPlayer, Consumer<Result> action)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#updatePlayerTeam-org.bukkit.entity.Player-org.bukkit.entity.Player-java.util.function.Consumer-) instead.  
+The code to execute is provided by `Consumer<Result>`. `Result` is very similar to the `ObjectResult` from before, except it doesn't provide an object as result (in the example from the above section, it was the `TeamProgression`). It only provides whether the request succeded and an exception if it failed.
 
 **Example usage**:
 ```java
