@@ -38,7 +38,7 @@ To go a bit deeper, the `ObjectResult<TeamProgression>` object holds the result 
 
 **Example usage**:
 ```java
-// This prints on console the uuid of every team component
+// This prints to console the uuid of every team component
 
 // uuid of a random player (suppose they to be offline)
 UUID uuid = UUID.fromString("831e3f14-b54d-47fe-bd4e-06d9e6ce681b");
