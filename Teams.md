@@ -20,7 +20,7 @@ To avoid this, the player information have to be loaded from the database. This 
 > Note that, due to how the caching system is implemented, only one `TeamProgression` instance is made per team, so calling `UltimateAdvancementAPI#getProgression(...)` on two different players of the same team will return the same object.
 
 There is also a more complex version of the loading method, which makes customizable what to do with the loaded `TeamProgression`:  
-[`UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid, CacheFreeingOption option, Consumer<ObjectResult<TeamProgression>> action)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#loadOfflinePlayer-java.util.UUID-com.fren_gor.ultimateAdvancementAPI.database.CacheFreeingOption-java.util.function.Consumer-)).  
+[`UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid, CacheFreeingOption option, Consumer<ObjectResult<TeamProgression>> action)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#loadOfflinePlayer-java.util.UUID-com.fren_gor.ultimateAdvancementAPI.database.CacheFreeingOption-java.util.function.Consumer-).  
 
 Let's see it in detail.
 `CacheFreeingOption` is used to choose what will be done with the loaded team. It can be:
