@@ -48,10 +48,11 @@ api.loadOfflinePlayer(uuid, CacheFreeingOption.DONT_CACHE(), result -> {
 
 ### Team events
 There are some events related to teams, listed here down below:
-* [`TeamLoadEvent`]()
-* [`TeamLoadEvent`]()
+* [`TeamLoadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamLoadEvent.html)
+* [`TeamUnloadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUnloadEvent.html)
+* [`TeamUpdateEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUpdateEvent.html)
 
-### TeamProgression Best Practices
+## TeamProgression Best Practices
 Due to the fact `TeamProgression` is used by the caching system, there are some limitations on its usage:
-* 
-* 
+* TODO
+* TODO
