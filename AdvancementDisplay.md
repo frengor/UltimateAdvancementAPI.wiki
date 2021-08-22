@@ -1,8 +1,8 @@
 * [AdvancementDisplay](./AdvancementDisplay#advancementdisplay)
-* [Advancement Coordinates](./AdvancementDisplay#advancement-coordinates)
-* [Frame Types](./AdvancementDisplay#frame-types)
-* [Toast Notification](./AdvancementDisplay#toast-notification)
-* [Announce Message](./AdvancementDisplay#announce-message)
+  * [Advancement Coordinates](./AdvancementDisplay#advancement-coordinates)
+  * [Frame Types](./AdvancementDisplay#frame-types)
+  * [Toast Notification](./AdvancementDisplay#toast-notification)
+  * [Announce Message](./AdvancementDisplay#announce-message)
 * [AdvancementDisplay vs FancyAdvancementDisplay](./AdvancementDisplay#advancementdisplay-vs-fancyadvancementdisplay)
 ***
 
