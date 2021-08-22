@@ -25,9 +25,9 @@ There is also a more complex version of the loading method, which makes customiz
 Let's see it in detail.
 `CacheFreeingOption` is used to choose what will be done with the loaded team. It can be:
 
-1. Loaded but not cached (`CacheFreeingOption#DONT_CACHE()`)
-2. Loaded and automatically unloaded after a certain amount of ticks (`CacheFreeingOption#AUTOMATIC(Plugin requester, long ticks)`)
-3. Loaded and kept in cache until a manual unload happens (`CacheFreeingOption#MANUAL(Plugin requester)`)
+1. Loaded but not cached (`CacheFreeingOption#DONT_CACHE()`);
+2. Loaded and automatically unloaded after a certain amount of ticks (`CacheFreeingOption#AUTOMATIC(Plugin requester, long ticks)`);
+3. Loaded and kept in cache until a manual unload happens (`CacheFreeingOption#MANUAL(Plugin requester)`).
 
 > Note that the third option is the one used by the simpler version of the method seen before (`UltimateAdvancementAPI#unloadOfflinePlayer(UUID uuid)`).
 
@@ -107,9 +107,9 @@ api.movePlayerInNewTeam(playerOne, result -> {
 
 ## Team events
 There are some events related to teams, listed here down below:
-* [`TeamLoadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamLoadEvent.html) - Called when a new `TeamProgression` is created and stored into the caching system (so when the first player of a team is loaded or joins the server)
-* [`TeamUnloadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUnloadEvent.html) - Called when a `TeamProgression` is removed from caching system (so when every player of a team is unloaded or logs off)
-* [`TeamUpdateEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUpdateEvent.html) - Called when a player joins or leaves a team
+* [`TeamLoadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamLoadEvent.html) - Called when a new `TeamProgression` is created and stored into the caching system (so when the first player of a team is loaded or joins the server);
+* [`TeamUnloadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUnloadEvent.html) - Called when a `TeamProgression` is removed from caching system (so when every player of a team is unloaded or logs off);
+* [`TeamUpdateEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUpdateEvent.html) - Called when a player joins or leaves a team.
 
 ## TeamProgression Best Practices
 Due to the fact `TeamProgression` is used by the caching system, there are some limitations on its usage. For example, imagine that a couple of players, which are part of the same team, are online and a plugin takes a reference to the `TeamProgression` of that team. Suppose now that they all go offline.
@@ -119,7 +119,7 @@ Due to the fact `TeamProgression` is used by the caching system, there are some 
 Thus, when one of them comes back online, the API creates a new instance of `TeamProgression` and reload team data from the database. Thus, the plugin form before (that kept a reference to the old `TeamProgression`) now may have incorrect (and not up-to-date) information about the team!
 
 So, it is **always** important to follow this set of rules when working with `TeamProgression`s:
-* It is prefereable to get a fresh reference to the `TeamProgression` of a team using `UltimateAdvancementAPI#getProgression(...)` everytime rather than storing that in a variable. If a variable is needed, it should store the team's id, which remains always valid. However, if storing a `TeamProgression` instance is very necessary, it is suggested to listen to the `TeamUnloadEvent` and remove the reference when it gets called.
-* Always make sure a player is loaded in the API before calling any update on an advancement, since that will eventually call the `getProgression(...)` method, which will result in a `UserNotLoadedException`.
+* It is prefereable to get a fresh reference to the `TeamProgression` of a team using `UltimateAdvancementAPI#getProgression(...)` everytime rather than storing that in a variable. If a variable is needed, it should store the team's id, which remains always valid. However, if storing a `TeamProgression` instance is very necessary, it is suggested to listen to the `TeamUnloadEvent` and remove the reference when it gets called;
+* Always make sure a player is loaded in the API before calling any update on an advancement, since that will eventually call the `getProgression(...)` method, which will result in a `UserNotLoadedException`;
 * Always make sure to unload a "manually" loaded player, not doing this may cause a memory leak!
 * If a long operation should be done on a team, make sure to load "manually" at least one player of that team. This way, the team will never be unloaded during the operation (and keeping the `TeamProgression` in cache).
