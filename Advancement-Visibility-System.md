@@ -1,3 +1,9 @@
+* [Introduction](./Advancement-Visibility-System#introduction)
+* [The IVisibility Interface](./Advancement-Visibility-System#the-ivisibility-interface)
+* [Built-in Visibilities](./Advancement-Visibility-System#built-in-visibilities)
+***
+
+### Introduction
 As stated in [Advancements page](https://github.com/frengor/UltimateAdvancementAPI/wiki/Advancements#advancement), advancement visibility is handled through the method
 
 [`public boolean isVisible(TeamProgression progression)`](https://www.frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#isVisible-com.fren_gor.ultimateAdvancementAPI.database.TeamProgression-),
