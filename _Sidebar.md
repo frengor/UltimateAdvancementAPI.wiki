@@ -20,6 +20,7 @@
   * [**BaseAdvancement**](./Advancements#baseadvancement)
 * [**AdvancementDisplay**](./AdvancementDisplay)
 * [**Teams**](./Teams)
+* [**Advancement Visibility System**](./Advancement-Visibility-System)
 * [**Unredeemed Advancements**](./Unredeemed-Advancements)
 * **Advanced Advancements**
   * [**Multi Parents**](./Multi-Parents)
