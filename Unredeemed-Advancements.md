@@ -18,7 +18,7 @@ Here, unredeemed advancements comes into play.
 If no team members are online, when a granting occours the `onGrant(...)` method is not called. Instead, the advancement is set unredeemed.  
 This way, the advancement for that team will result granted (the current criteria is equal to the maximum criteria), but the `onGrant(...)` method has not been called yet. It will be called when a player of that team joins the server.
 
-This way advancement progressions can be safely updated even if players are offline (remember to load them via `UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid)` before doing the update).
+This way advancement progressions can be safely updated even if players are offline (remember to load them via `UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid)` if they are offline).
 
 > Note that an unredeemed advancement is automatically unset unredeemed when a player of the team joins.
 
