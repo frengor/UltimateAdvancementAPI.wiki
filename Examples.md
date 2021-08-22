@@ -33,7 +33,7 @@ create a root:
 
 ![root](https://i.imgur.com/OuWHeUS.png)
 
-step 2 root con reward e notifiche
+step 2 root with reward and notifications
 
 in the main class:
 

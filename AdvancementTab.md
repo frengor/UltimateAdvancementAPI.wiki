@@ -1,8 +1,17 @@
+* [AdvancementTab](./AdvancementTab#advancementtab)
+  * [Example Usage](./AdvancementTab#example-usage)
+  * [Getting a registered AdvancementTab](./AdvancementTab#getting-a-registered-advancementtab)
+  * [Unregistering an AdvancementTab](./AdvancementTab#unregistering-an-advancementtab)
+* [EventManager](./AdvancementTab#eventmanager)
+  * [Why EventManager](./AdvancementTab#why-eventmanager)
+***
+
+### AdvancementTab
 AdvancementTab objects represent a tab in the minecraft advancement GUI. They are used to register advancements in order to be sent to the players.  
 An instance can be obtained using:
 ```java
 UltimateAdvancementAPI api = UltimateAdvancementAPI.getInstance(plugin);
-AdvancementTab tab = api.createAdvancementTab("tabnamespace")`.
+AdvancementTab tab = api.createAdvancementTab("tabnamespace");
 ```
 > Every tab must have a different namespace (it can be thought as an identifier, so it must be unique).  
 

@@ -1,10 +1,10 @@
 ![image](https://i.imgur.com/vzZX3GF.png)
-Welcome to the UltimateAdvancementAPI wiki!
 
-UltimateAdvancementAPI is a powerful and light API to manage advancements on your Minecraft server.
+### Welcome to the UltimateAdvancementAPI official wiki!
 
-On the wiki you'll find every information to get UltimateAdvancementAPI up and running. To get started visit the [installation page](https://github.com/frengor/UltimateAdvancementAPI/wiki/Installation) or the [configuration page](https://github.com/frengor/UltimateAdvancementAPI/wiki/Configuration).
+In the wiki you'll find every information about UltimateAdvancementAPI. 
 
-To report a bug visit the [issues page](https://github.com/frengor/UltimateAdvancementAPI/issues). For help write us on Discord.
+**If you are a server owner**, check out the [installation page](./Installation) and the [configuration page](.Configuration).  
+**If you are a developer**, visit the [Start Guide](https://github.com/frengor/UltimateAdvancementAPI/wiki/Start-Guide) to get started with the API.
 
-If you are a developer you may be interested in visiting the [Start Guide](https://github.com/frengor/UltimateAdvancementAPI/wiki/Start-Guide).
+To report a bug visit the the [issues page](../issues). For help write to us on [Discord](https://discord.gg/KRS7dSU6tR).
