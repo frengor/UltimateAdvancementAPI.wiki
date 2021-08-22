@@ -52,8 +52,7 @@ dependencies {
 
 #### Manually
 
-Download the lastest API jar from [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/).
-Add it to the build path of your project.
+Download the lastest API jar from the [downlaod page](https://frengor.com/UltimateAdvancementAPI/) or [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/) and add it to the build path of your project.
 
 #### Shadeable Version
 
@@ -63,7 +62,7 @@ Shadeable version installation process can be found on [this page](./Shadeable-V
 
 ### Getting an instance of the API
 
-To get an instance of the API use the getInstance method of UltimateAdvancementAPI class:
+To get an instance of the API use the `UltimateAdvancementAPI#getInstance(Plugin plugin)` method:
 
 ```java
 UltimateAdvancementAPI api = UltimateAdvancementAPI.getInstance(yourPluginInstance);
@@ -113,5 +112,3 @@ public class MainClass extends JavaPlugin implements Listener {
 
 **Result:**  
 ![result](https://i.imgur.com/OuWHeUS.png)
-
-More on how to create an Advancement on [Your First Advancement](./Examples) page.
