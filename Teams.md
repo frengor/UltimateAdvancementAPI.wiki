@@ -1,3 +1,12 @@
+* [How teams work](./Teams#how-teams-work)
+* [TeamProgression](./Teams#teamprogression)
+  * [Getting a TeamProgression instance](./Teams#getting-a-teamprogression-instance)
+  * [Adding a player to a team](./Teams#adding-a-player-to-a-team)
+  * [Removing a player from a team](./Teams#removing-a-player-from-a-team)
+* [Team events](./Teams#team-events)
+* [TeamProgression Best Practices](./Teams#teamprogression-best-practices)
+***
+
 Teams are one of the core features of UltimateAdvancementAPI. Teams are used everywhere, for example, advancement progressions are saved per-team.  
 Until now teams were not mentioned in the wiki to keep things simple, but to achieve the full potential of the API they are needed.
 
