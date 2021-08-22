@@ -22,6 +22,6 @@
 * [**Teams**](./Teams)
 * [**Advancement Visibility System**](./Advancement-Visibility-System)
 * [**Unredeemed Advancements**](./Unredeemed-Advancements)
-* **Advanced Advancements**
+* [**Advanced Advancements**](./Advanced-Advancements)
   * [**Multi Parents**](./Multi-Parents)
   * [**Multi Tasks**](./Multi-Tasks)
