@@ -11,7 +11,7 @@ AdvancementTab objects represent a tab in the minecraft advancement GUI. They ar
 An instance can be obtained using:
 ```java
 UltimateAdvancementAPI api = UltimateAdvancementAPI.getInstance(plugin);
-AdvancementTab tab = api.createAdvancementTab("tabnamespace")`.
+AdvancementTab tab = api.createAdvancementTab("tabnamespace");
 ```
 > Every tab must have a different namespace (it can be thought as an identifier, so it must be unique).  
 
