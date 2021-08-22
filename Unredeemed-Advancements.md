@@ -1,3 +1,9 @@
+* [What is an unredeemed advancement?](./Unredeemed-Advancements#what-is-an-unredeemed-advancement)
+* [A bit of background](./Unredeemed-Advancements#a-bit-of-background)
+* [How unredeemed advancement works](./Unredeemed-Advancements#how-unredeemed-advancement-works)
+* [Unredeemed advancements API](./Unredeemed-Advancements#unredeemed-advancements-api)
+***
+
 ### What is an unredeemed advancement?
 When an advancement is granted to a team while no one of that team is online, it becomes unreedemed.  
 
