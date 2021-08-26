@@ -22,7 +22,7 @@ Firstly, you'll need to add the following artifact as dependency instead of the 
 <dependency>
     <groupId>com.frengor</groupId>
     <artifactId>ultimateadvancementapi-shadeable</artifactId>
-    <version>1.15.2-1.0.0</version>
+    <version>1.15.2-1.0.1</version>
     <scope>compile</scope>
 </dependency>
 ```
