@@ -91,7 +91,7 @@ public class MainClass extends JavaPlugin implements Listener {
 
         advancementTab = api.createAdvancementTab("your_tab_name");
 
-        AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS, "Example root", AdvancementFrameType.TASK, true, true, 0, 0, "description");
+        AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS_BLOCK, "Example root", AdvancementFrameType.TASK, true, true, 0, 0, "description");
 
         root = new RootAdvancement(advancementTab, "root", rootDisplay, "textures/block/stone.png");
 
