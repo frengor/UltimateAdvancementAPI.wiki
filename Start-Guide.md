@@ -10,7 +10,7 @@
 ### Adding UltimateAdvancementAPI to your project
 
 The API is published on [maven](https://nexus.frengor.com/#browse/search=keyword%3Dultimateadvancementapi).  
-**JavaDocs** can be found at <https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/>.  
+**Javadocs** can be found at <https://frengor.com/javadocs/UltimateAdvancementAPI/latest/>.  
 **Builds** can be found on Jenkins: <https://jenkins.frengor.com/job/UltimateAdvancementAPI/>.  
 
 #### Maven
