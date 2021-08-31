@@ -19,17 +19,17 @@ Also, every team is identified by an integer id.
 
 ## TeamProgression
 `TeamProgression` objects stores information about a team. Furthermore, `TeamProgression` is used by the API to cache team information from the database. Thus, it can be used, for example, to get the components of a team.  
-`TeamProgression` has plenty of useful methods, which this page cannot cover all. Check them out on its [Javadoc page](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/database/TeamProgression.html).
+`TeamProgression` has plenty of useful methods, which this page cannot cover all. Check them out on its [Javadoc page](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/database/TeamProgression.html).
 
 ### Getting a TeamProgression instance
-The method [`UltimateAdvancementAPI#getProgression(Player player)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#getProgression-org.bukkit.entity.Player-) is used to get the `TeamProgression` of a player team. However, if that player is not online, a `UserNotLoadedException` will be thrown.
+The method [`UltimateAdvancementAPI#getProgression(Player player)`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#getProgression-org.bukkit.entity.Player-) is used to get the `TeamProgression` of a player team. However, if that player is not online, a `UserNotLoadedException` will be thrown.
 
-To avoid this, the player information have to be loaded from the database. This is done through [`UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#loadOfflinePlayer-java.util.UUID-). This will load the player from the database and will keep they loaded even if the player logs on and then quits. Therefore, after having done with the `TeamProgression`, always remember to unload they using [`UltimateAdvancementAPI#unloadOfflinePlayer(UUID uuid)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#unloadOfflinePlayer-java.util.UUID-) to avoid memory leaks.
+To avoid this, the player information have to be loaded from the database. This is done through [`UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid)`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#loadOfflinePlayer-java.util.UUID-). This will load the player from the database and will keep they loaded even if the player logs on and then quits. Therefore, after having done with the `TeamProgression`, always remember to unload they using [`UltimateAdvancementAPI#unloadOfflinePlayer(UUID uuid)`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#unloadOfflinePlayer-java.util.UUID-) to avoid memory leaks.
 
 > Note that, due to how the caching system is implemented, only one `TeamProgression` instance is made per team, so calling `UltimateAdvancementAPI#getProgression(...)` on two different players of the same team will return the same object.
 
 There is also a more complex version of the loading method, which makes customizable what to do with the loaded `TeamProgression`:  
-[`UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid, CacheFreeingOption option, Consumer<ObjectResult<TeamProgression>> action)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#loadOfflinePlayer-java.util.UUID-com.fren_gor.ultimateAdvancementAPI.database.CacheFreeingOption-java.util.function.Consumer-).  
+[`UltimateAdvancementAPI#loadOfflinePlayer(UUID uuid, CacheFreeingOption option, Consumer<ObjectResult<TeamProgression>> action)`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#loadOfflinePlayer-java.util.UUID-com.fren_gor.ultimateAdvancementAPI.database.CacheFreeingOption-java.util.function.Consumer-).  
 
 Let's see it in detail.
 `CacheFreeingOption` is used to choose what will be done with the loaded team. It can be:
@@ -66,10 +66,10 @@ api.loadOfflinePlayer(uuid, CacheFreeingOption.DONT_CACHE(), result -> {
 
 ### Adding a player to a team
 In order to add a player to a team, the player (which is, by default, in their own one) have to be moved in the final team.  
-This can be done by the method [`UltimateAdvancementAPI#updatePlayerTeam(Player playerToMove, Player aDestTeamPlayer)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#updatePlayerTeam-org.bukkit.entity.Player-org.bukkit.entity.Player-).  
+This can be done by the method [`UltimateAdvancementAPI#updatePlayerTeam(Player playerToMove, Player aDestTeamPlayer)`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#updatePlayerTeam-org.bukkit.entity.Player-org.bukkit.entity.Player-).  
 The first player is the one to move, whereas the second is a player of the destination team.
 
-If a result about the moving is needed, use [`UltimateAdvancementAPI#updatePlayerTeam(Player playerToMove, Player aDestTeamPlayer, Consumer<Result> action)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#updatePlayerTeam-org.bukkit.entity.Player-org.bukkit.entity.Player-java.util.function.Consumer-) instead.  
+If a result about the moving is needed, use [`UltimateAdvancementAPI#updatePlayerTeam(Player playerToMove, Player aDestTeamPlayer, Consumer<Result> action)`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#updatePlayerTeam-org.bukkit.entity.Player-org.bukkit.entity.Player-java.util.function.Consumer-) instead.  
 The code to execute is provided by `Consumer<Result>`. `Result` is very similar to the `ObjectResult` from before, except it doesn't provide an object as result (in the example from the above section, it was the `TeamProgression`). It only provides whether the request succeded and an exception if it failed.
 
 **Example usage**:
@@ -92,7 +92,7 @@ api.updatePlayerTeam(playerOne, playerTwo, result -> {
 
 ### Removing a player from a team
 To remove a player from a team, the player have to be moved in a new team.  
-This can be done using the method [`UltimateAdvancementAPI#movePlayerInNewTeam(Player playerToMove)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#movePlayerInNewTeam-org.bukkit.entity.Player-).  
+This can be done using the method [`UltimateAdvancementAPI#movePlayerInNewTeam(Player playerToMove)`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#movePlayerInNewTeam-org.bukkit.entity.Player-).  
 
 A version with a `Consumer<ObjectResult<TeamProgression>>` parameter is also present.
 
@@ -116,9 +116,9 @@ api.movePlayerInNewTeam(playerOne, result -> {
 
 ## Team events
 There are some events related to teams, listed here down below:
-* [`TeamLoadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamLoadEvent.html) - Called when a new `TeamProgression` is created and stored into the caching system (so when the first player of a team is loaded or joins the server);
-* [`TeamUnloadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUnloadEvent.html) - Called when a `TeamProgression` is removed from caching system (so when every player of a team is unloaded or logs off);
-* [`TeamUpdateEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUpdateEvent.html) - Called when a player joins or leaves a team.
+* [`TeamLoadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/events/team/TeamLoadEvent.html) - Called when a new `TeamProgression` is created and stored into the caching system (so when the first player of a team is loaded or joins the server);
+* [`TeamUnloadEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUnloadEvent.html) - Called when a `TeamProgression` is removed from caching system (so when every player of a team is unloaded or logs off);
+* [`TeamUpdateEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/events/team/TeamUpdateEvent.html) - Called when a player joins or leaves a team.
 
 ## TeamProgression Best Practices
 Due to the fact `TeamProgression` is used by the caching system, there are some limitations on its usage. For example, imagine that a couple of players, which are part of the same team, are online and a plugin takes a reference to the `TeamProgression` of that team. Suppose now that they all go offline.
