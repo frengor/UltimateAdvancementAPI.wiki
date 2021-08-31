@@ -68,7 +68,7 @@ To get an instance of the API use the `UltimateAdvancementAPI#getInstance(Plugin
 UltimateAdvancementAPI api = UltimateAdvancementAPI.getInstance(yourPluginInstance);
 ```
 
-If UltimateAdvancementAPI is not enabled it will throw a [APINotInstantiatedException](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/exceptions/APINotInstantiatedException.html).  
+If UltimateAdvancementAPI is not enabled it will throw a [APINotInstantiatedException](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/exceptions/APINotInstantiatedException.html).  
 
 > Remember to add `depend: [UltimateAdvancementAPI]` or `softdepend: [UltimateAdvancementAPI]` to your **plugin.yml**.
 
