@@ -45,10 +45,10 @@ A toast is a notification that comes out at the top-right of the player screen w
 
 ![A toast message.](./images/toast.png)
 
-> Through the API it's also possible to send custom toast using [`UltimateAdvancementAPI#displayCustomToast(...)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#displayCustomToast-org.bukkit.entity.Player-com.fren_gor.ultimateAdvancementAPI.advancement.display.AdvancementDisplay-).
+> Through the API it's also possible to send custom toast using [`UltimateAdvancementAPI#displayCustomToast(...)`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#displayCustomToast-org.bukkit.entity.Player-com.fren_gor.ultimateAdvancementAPI.advancement.display.AdvancementDisplay-).
 
 ### Announce Message
-The announce message is sent to all online players on the server when someone completes an advancement. It is handled in the `Advancement` class by the method [`Advancement#getAnnounceMessage(Player player)`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#getAnnounceMessage-org.bukkit.entity.Player-).
+The announce message is sent to all online players on the server when someone completes an advancement. It is handled in the `Advancement` class by the method [`Advancement#getAnnounceMessage(Player player)`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#getAnnounceMessage-org.bukkit.entity.Player-).
 It prints a message which is like the vanilla one:
 
 ![Message](./images/announce.png)
@@ -57,7 +57,7 @@ When it gets hovered the title and description of the advancement will be displa
 
 ![Message Hover](./images/hover.png)
 
-> `Advancement#getAnnounceMessage(Player player)` uses [`AdvancementDisplay#getChatTitle()`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementDisplay.html#getChatTitle--) and [`AdvancementDisplay#getChatDescription()`](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementDisplay.html#getChatDescription--) to get the title and description to be displayed.
+> `Advancement#getAnnounceMessage(Player player)` uses [`AdvancementDisplay#getChatTitle()`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementDisplay.html#getChatTitle--) and [`AdvancementDisplay#getChatDescription()`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementDisplay.html#getChatDescription--) to get the title and description to be displayed.
 
 ## AdvancementDisplay vs FancyAdvancementDisplay
 
@@ -66,6 +66,6 @@ The main differeces are:
 
 | Feature | AdvancementDisplay | FancyAdvancementDisplay | Description |
 | :-----: | :----------------: | :---------------------: | :---------: |
-| Title default color | [Depends on the frame type](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementFrameType.html#getColor--) | White (`§f`) | In vanilla, the advancement title color is lime (`§a`) for tasks and goals, purple (`§5`) for challenges. `FancyAdvancementDisplay` sets it to white, while `AdvancementDisplay` follows vanilla. Default color doesn't obviously matter if the title line starts with a color code. |
-| Description default color | [Depends on the frame type](https://frengor.com/javadocs/UltimateAdvancementAPI/build-server/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementFrameType.html#getColor--) | Light gray (`§7`) | In vanilla, the advancement description color is lime (`§a`) for tasks and goals, purple (`§5`) for challenges. `FancyAdvancementDisplay` sets it to light gray, while `AdvancementDisplay` follows vanilla. Default color doesn't obviously matter if every description line starts with a color code. |
+| Title default color | [Depends on the frame type](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementFrameType.html#getColor--) | White (`§f`) | In vanilla, the advancement title color is lime (`§a`) for tasks and goals, purple (`§5`) for challenges. `FancyAdvancementDisplay` sets it to white, while `AdvancementDisplay` follows vanilla. Default color doesn't obviously matter if the title line starts with a color code. |
+| Description default color | [Depends on the frame type](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementFrameType.html#getColor--) | Light gray (`§7`) | In vanilla, the advancement description color is lime (`§a`) for tasks and goals, purple (`§5`) for challenges. `FancyAdvancementDisplay` sets it to light gray, while `AdvancementDisplay` follows vanilla. Default color doesn't obviously matter if every description line starts with a color code. |
 | Empty line between title and description | No empty line is added | An empty line is added if there isn't one already | Title and description can be separated by an empty line. That is automatically added by `FancyAdvancementDisplay`, while `AdvancementDisplay` never adds it. |
