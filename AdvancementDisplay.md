@@ -41,7 +41,7 @@ There are three possible frame types, enumerated in `AdvancementFrameType`:
 | Challange | ![Challange](./images/challenge.png) |
 
 ### Toast Notification
-A toast is a notification that comes out at the top-right of the player screen when they completes an advancement:  
+A toast is a notification that comes out at the top-right of the player screen when they complete an advancement:  
 
 ![A toast message.](./images/toast.png)
 
