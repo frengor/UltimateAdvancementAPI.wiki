@@ -46,7 +46,7 @@ tab.registerAdvancements(root, adv);
 Every AdvancementTab is hidden to any player by default (meaning that players doesn't see any advancement by default). An AdvancementTab can be shown to a player by calling `AdvancementTab#showTab(Player player)`.  
 It is always prefereable to show every tab to every player as soon as possible, that is when the API has finished loading their information from the database.
 The API provides two events to handle that: `PlayerLoadingCompletedEvent` and `PlayerLoadingFailedEvent`:
-* The first runs when a player has been successfully loaded and they is ready to receive advancements (some other libraries suggest to wait for some ticks before sending the advancements, this event already considers this minecraft problem and you shouldn't wait those ticks).  
+* The first runs when a player has been successfully loaded and they are ready to receive advancements (some other libraries suggest to wait for some ticks before sending the advancements, this event already considers this minecraft problem and you shouldn't wait those ticks).  
 * The second is executed in case the loading was unsuccessful, and it is useful to handle this occasion (no advancement can be sent to they).  
 
 ### Getting a registered AdvancementTab
