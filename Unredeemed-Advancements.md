@@ -16,7 +16,7 @@ Here, unredeemed advancements comes into play.
 
 #### How unredeemed advancement works
 If no team members are online, when a granting occours the `onGrant(...)` method is not called. Instead, the advancement is set unredeemed.  
-This way, the advancement for that team will result granted (the current criteria is equal to the maximum criteria), but the `onGrant(...)` method has not been called yet. It will be called when a player of that team joins the server.
+This way, the advancement for that team will result granted (the current progression is equal to the maximum progression), but the `onGrant(...)` method has not been called yet. It will be called when a player of that team joins the server.
 
 > Note that an unredeemed advancement is automatically unset unredeemed when a player of the team joins.
 
