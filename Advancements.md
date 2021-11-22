@@ -32,8 +32,8 @@ Also, `Advancement` class provides some useful methods:
 ### RootAdvancement
 `RootAdvancement` is one of the two classes that directly extends `Advancement`. It represents the first advancement of a tab, so it's called "root". Therefore, there must be only one `RootAdvancement` per tab and it has no parent advancement.
 
-Also, `RootAdvancement` must be always visible and it contains the background texture path (i.e. "textures/block/stone.png" is the stone texture, to know more about how to search a texture see [this](./RootAdvancement-background-texture)).
-The background texture is used to determine what image should be placed as background in the advancement GUI:
+Also, `RootAdvancement` must be always visible and contains the background texture path (i.e. "textures/block/stone.png" is the stone texture, for more information about how to find the correct path see [this page](./RootAdvancement-background-texture)).
+The background texture is used to determine which image should be placed as background in the advancement GUI:
 
 <img src="./images/multiparent.png" alt="A tab with a stone background." height="200px">
 
@@ -45,7 +45,7 @@ The background texture is used to determine what image should be placed as backg
 ## Example
 The following code creates an advancement tab with two advancements:
 * An always-granted `RootAdvancement`;
-* An advancement which requires to mine 10 blocks of stone and gives a stone brick as the reward.
+* An advancement which requires to mine 10 blocks of stone and gives a stone brick as reward.
 
 ```java
 public class MainClass extends JavaPlugin {
