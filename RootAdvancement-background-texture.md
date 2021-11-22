@@ -8,8 +8,7 @@ To see the list of available textures, access the game version in the minecraft 
 * Open the version jar with your default software for compressed archives.
 * "assets" folder -> "minecraft" folder -> "textures" folder.
 * Now you can browse the game texture files and search for the texture you were looking for.
-  
-  
+
 Examples:
 * "textures/block/oak_planks.png"
 * "textures/block/black_concrete.png"
