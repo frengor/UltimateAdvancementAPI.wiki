@@ -32,14 +32,12 @@ Also, `Advancement` class provides some useful methods:
 ### RootAdvancement
 `RootAdvancement` is one of the two classes that directly extends `Advancement`. It represents the first advancement of a tab, so it's called "root". Therefore, there must be only one `RootAdvancement` per tab and it has no parent advancement.
 
-Also, `RootAdvancement` must be always visible and it contains the background texture path (i.e. "textures/block/stone.png" is the stone texture).
+Also, `RootAdvancement` must be always visible and it contains the background texture path (i.e. "textures/block/stone.png" is the stone texture, to know more about how to search a texture see [this](./RootAdvancement-background-texture)).
 The background texture is used to determine what image should be placed as background in the advancement GUI:
 
 <img src="./images/multiparent.png" alt="A tab with a stone background." height="200px">
 
 > A tab with a stone background
-
-To know more about how to search a texture see [this](./RootAdvancement-background-texture).
 
 ### BaseAdvancement
 `BaseAdvancement` is the other class that directly extends `Advancement`. It represents an advancement with a parent advancement. Every advancement other than the root must be a `BaseAdvancement` (or one of its subclasses), since the root is the only advancement without a parent.
