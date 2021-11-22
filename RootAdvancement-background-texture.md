@@ -1,6 +1,6 @@
 ### RootAdvancement background-texture
 
-You can change the background-texture of a [RootAdvancement](./Advancements#rootadvancement) passing the path of the texture you want to use. The path may differ depending on the version.  
+You can change the `background-texture` of a [RootAdvancement](./Advancements#rootadvancement) passing the `path` of the texture you want to use. The `path` may differ depending on the version.  
 To see the list of available textures, access the game version in the minecraft files and search for the desired texture:
 * Access game files in %appdata% folder.
 * ".minecraft" folder -> "versions" folder.
