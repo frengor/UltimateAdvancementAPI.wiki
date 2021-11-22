@@ -6,7 +6,7 @@
 ### Introduction
 As stated in [Advancements page](https://github.com/frengor/UltimateAdvancementAPI/wiki/Advancements#advancement), advancement visibility is handled through the method
 
-[`public boolean isVisible(TeamProgression progression)`](https://www.frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#isVisible-com.fren_gor.ultimateAdvancementAPI.database.TeamProgression-),
+[`public boolean isVisible(TeamProgression progression)`](https://frengor.com/javadocs/UltimateAdvancementAPI/2.0.0/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#isVisible(com.fren_gor.ultimateAdvancementAPI.database.TeamProgression)),
 
 which returns `true` if and only if the advancement is visible to the team passed as parameter.  
 
@@ -22,7 +22,7 @@ In Java 8, default methods in interfaces were introduced, meaning that interface
 
 It founds on the [`IVisibility`](https://www.frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/visibilities/IVisibility.html) interface, which provides the method
 
-[`boolean isVisible(Advancement advancement, TeamProgression progression)`](https://www.frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/visibilities/IVisibility.html#isVisible-com.fren_gor.ultimateAdvancementAPI.advancement.Advancement-com.fren_gor.ultimateAdvancementAPI.database.TeamProgression-).
+[`boolean isVisible(Advancement advancement, TeamProgression progression)`](https://frengor.com/javadocs/UltimateAdvancementAPI/2.0.0/com/fren_gor/ultimateAdvancementAPI/visibilities/IVisibility.html#isVisible(com.fren_gor.ultimateAdvancementAPI.advancement.Advancement,com.fren_gor.ultimateAdvancementAPI.database.TeamProgression)).
 
 It works exactly like the `Advancement` class' one: it should returns `true` if and only if the advancement passed as parameter is visible to the team passed as second parameter.  
 
