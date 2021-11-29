@@ -10,7 +10,7 @@
 ### Adding UltimateAdvancementAPI to your project
 
 The API is published on [maven](https://nexus.frengor.com/#browse/search=keyword%3Dultimateadvancementapi).  
-**Javadocs** can be found at <https://frengor.com/javadocs/UltimateAdvancementAPI/latest/>.  
+**Javadoc** can be found at <https://frengor.com/javadocs/UltimateAdvancementAPI/latest/>.  
 **Builds** can be found on Jenkins: <https://jenkins.frengor.com/job/UltimateAdvancementAPI/>.  
 
 #### Maven
@@ -29,7 +29,7 @@ If you're using Maven, import UltimateAdvancementAPI adding these lines to your 
 <dependency>
     <groupId>com.frengor</groupId>
     <artifactId>ultimateadvancementapi</artifactId>
-    <version>1.15.2-1.0.2</version>
+    <version>2.0.1</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -45,7 +45,7 @@ repositories {
 ```
 ```gradle
 dependencies {
-    compileOnly 'com.frengor:ultimateadvancementapi:1.15.2-1.0.2'
+    compileOnly 'com.frengor:ultimateadvancementapi:2.0.1'
 }
 ```
 > Note: I don't use Gradle, if there are errors please open an issue or make a pull request.
@@ -56,7 +56,7 @@ Download the lastest API jar from the [downlaod page](https://frengor.com/Ultima
 
 #### Shadeable Version
 
-Shadeable version installation process can be found on [this page](./Shadeable-Version).
+Shadeable version installation process can be found at [this page](./Shadeable-Version).
 
 ***
 
