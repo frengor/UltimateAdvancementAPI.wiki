@@ -45,7 +45,7 @@ repositories {
 ```
 ```gradle
 dependencies {
-    compileOnly 'com.frengor:ultimateadvancementapi:2.0.2'
+    compileOnly 'com.frengor:ultimateadvancementapi:2.0.3'
 }
 ```
 > Note: I don't use Gradle, if there are errors please open an issue or make a pull request.
