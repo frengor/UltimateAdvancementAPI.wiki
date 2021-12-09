@@ -29,7 +29,7 @@ If you're using Maven, import UltimateAdvancementAPI adding these lines to your 
 <dependency>
     <groupId>com.frengor</groupId>
     <artifactId>ultimateadvancementapi</artifactId>
-    <version>2.0.2</version>
+    <version>2.0.3</version>
     <scope>provided</scope>
 </dependency>
 ```
