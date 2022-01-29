@@ -26,6 +26,8 @@ Let's see them in detail.
 Advancements are displayed inside the advancement GUI based on two coordinates: `x` and `y`.  
 The advancement GUI can be thought as a positive Cartesian Plane (so `x >= 0` and `y >= 0`), where the origin is fixed in the upper-left corner of the advancement GUI.  
 
+UltimateAdvancementAPI supports negative coordinates **since `2.1.0`** through the [CoordAdapter class](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/util/CoordAdapter.html).
+
 ![Advancement GUI Coordinate System](https://i.ibb.co/C1xJq3t/con-sfondo.png)
 
 > Note that the y-axis is going downwards
