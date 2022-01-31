@@ -22,7 +22,7 @@ Firstly, you'll need to add the following artifact as dependency instead of the 
 <dependency>
     <groupId>com.frengor</groupId>
     <artifactId>ultimateadvancementapi-shadeable</artifactId>
-    <version>2.0.5</version>
+    <version>2.1.0</version>
     <scope>compile</scope>
 </dependency>
 ```
@@ -34,7 +34,6 @@ Then you'll need to use the maven-shade-plugin to shade the API correctly. You'l
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-shade-plugin</artifactId>
-    <version>3.2.4</version>
     <configuration>
         <createDependencyReducedPom>false</createDependencyReducedPom>
         <minimizeJar>false</minimizeJar>
