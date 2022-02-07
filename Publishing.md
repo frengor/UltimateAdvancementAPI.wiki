@@ -27,7 +27,25 @@
 3. Run `publish-files add <the-plugin-file>` and copy the semi-link from the returned URL (`https://frengor.com/files/SEMI-LINK-HERE`)
 4. Open site folder and go inside `SITE-MAIN-FOLDER/UltimateAdvancementAPI/`
 5. Edit `versions` file and put here the semi-link from before (with the new version)
-6. Edit the `changelogs` file
+6. Edit the `changelogs` file  
+   Template:
+```json
+    "vX.X.X": [
+        "Changelog here",
+        "Changelog here (by User)",
+
+
+        "Next line is an empty line",
+        "",
+
+
+        "This is a sub-list",
+        [ "Sublist title:",
+            "Changelog here",
+            "Changelog here (by User)",
+        ],
+    ],
+```
 
 ### Javadoc
 1. Open site folder and go to `SITE-MAIN-FOLDER/javadocs/UltimateAdvancementAPI/`
@@ -44,7 +62,8 @@
 
 ### SpigotMC
 1. Update the version in the maven snippet in the main page
-2. Update the resource   
+2. Update the remaining part of the main page
+3. Update the resource  
    BB-Code changelog template:
 ```
 [COLOR=#808080][B]Release X.X.X:[/B][/COLOR]
