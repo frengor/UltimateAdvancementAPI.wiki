@@ -1,0 +1,68 @@
+# Checklist for publishing a new version of the API
+**Note:** this page is intended to be used by maintainers.
+
+0. Make sure to be working on the `dev` branch!
+1. Update every `<version>` tag in `pom.xml` files
+2. Update the property `apiVersion` inside the main pom
+3. Update `Versions#API_VERSION`
+4. Update the version in the `README` file
+5. Open terminal in main folder and try to compile with `mvn clean package`
+6. Push to GitHub (commit named `Update version to X.X.X`)
+7. Wait for Jenkins to finish building
+8. Open pull request from `dev` to `main` (with `Update to X.X.X` as title and the changelog as comment)
+9. Merge pull request
+10. Wait for Jenkins to finish building
+11. On GitHub desktop:
+    1. Checkout the `main` branch
+    2. Pull
+    3. Open the `History` tab
+    4. Right-click the last commit and press `Create Tag...`
+    5. The tag called as the version to publish (i.e. `X.X.X`)
+    6. Push
+12. Open terminal in main folder and deploy to maven repo using: `mvn clean deploy`
+
+### Files and Site
+1. Download the plugin build from Jenkins (make sure to be downloading from the `main` branch)
+2. Upload it to any directory
+3. Run `publish-files add <the-plugin-file>` and copy the semi-link from the returned URL (`https://frengor.com/files/SEMI-LINK-HERE`)
+4. Open site folder and go inside `SITE-MAIN-FOLDER/UltimateAdvancementAPI/`
+5. Edit `versions` file and put here the semi-link from before (with the new version)
+6. Edit the `changelogs` file
+
+### Javadoc
+1. Open site folder and go to `SITE-MAIN-FOLDER/javadocs/UltimateAdvancementAPI/`
+2. Create a folder called as the version to publish (i.e. `X.X.X`)
+3. Do `cp -r ./build-server/main/* X.X.X/`
+
+### Wiki
+1. Open <https://github.com/frengor/UltimateAdvancementAPI/wiki>
+2. Update the old version in every maven snippet  
+   Known pages where the update is to be done:
+   * [Start Guide](https://github.com/frengor/UltimateAdvancementAPI/wiki/Start-Guide)
+   * [Shadeable Version](https://github.com/frengor/UltimateAdvancementAPI/wiki/Shadeable-Version)
+3. If configuration changed, then the [Configuration](https://github.com/frengor/UltimateAdvancementAPI/wiki/Configuration) page should be adjusted
+
+### SpigotMC
+1. Update the version in the maven snippet in the main page
+2. Update the resource   
+   BB-Code changelog template:
+```
+[COLOR=#808080][B]Release X.X.X:[/B][/COLOR]
+[LIST]
+[*]Changelog here
+[*]Changelog here (by @User)
+[/LIST]
+```
+
+### Discord
+1. Post a message in the `announcements` channel   
+   Message template:
+```
+**X.X.X Update**
+Download it: https://www.spigotmc.org/resources/95585/
+
+> **Changelog:**
+>   Changelog here
+>   Changelog here (by @User)
+||@UltimateAdvancementAPI||
+```
