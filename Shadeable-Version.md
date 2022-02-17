@@ -1,5 +1,5 @@
 UltimateAdvancementAPI comes with a shadeable version. The shadeable version is a special version of the API that can be included in your project jar (usually this is done using a build tool like maven). Thus, you can package it alongside your project classes in a single jar and not install it as a separate plugin. However, this is not always the best solution. **You may use the shadeable version when**:  
-* _You know which server version your plugin will be run on._ UltimateAdvancementAPI uses NMS code, so it is preferable to use the plugin version when dealing with multiple versions.
+* ~_You know which server version your plugin will be run on._ UltimateAdvancementAPI uses NMS code, so it is preferable to use the plugin version when dealing with multiple versions.~ From `2.0.0` multi-version support has been added, so now your plugin will run on every supported version. Supported versions can be seen at the [download page](https://frengor.com/UltimateAdvancementAPI/).
 * _You don't need the commands present in the plugin version._ Commands are not bounded in the shadeable version.
 * _Other plugins don't need to use UltimateAdvancementAPI as well._ It is preferable to use the plugin version if multiple plugins will need the API. It is useless to have the same code repeated over and over.
 * _Dependencies of your plugin won't need to use the shaded API._ Since the API will be shaded, the packages will become unclear due to relocation and someone could use the not-relocated ones instead. So it is prefereable to use the plugin version in this cases for cleareness.
@@ -22,7 +22,7 @@ Firstly, you'll need to add the following artifact as dependency instead of the 
 <dependency>
     <groupId>com.frengor</groupId>
     <artifactId>ultimateadvancementapi-shadeable</artifactId>
-    <version>2.1.0</version>
+    <version>2.1.1</version>
     <scope>compile</scope>
 </dependency>
 ```
