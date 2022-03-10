@@ -64,6 +64,7 @@
 1. Update the version in the maven snippet in the main page
 2. Update the remaining part of the main page
 3. Update the resource  
+   Link template: `https://frengor.com/UltimateAdvancementAPI/?api=vX.X.X`  
    BB-Code changelog template:
 ```
 [COLOR=#808080][B]Release X.X.X:[/B][/COLOR]
