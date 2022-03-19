@@ -19,6 +19,9 @@
     4. Right-click the last commit and press `Create Tag...`
     5. The tag called as the version to publish (i.e. `X.X.X`)
     6. Push
+    7. Checkout the `dev` branch
+    8. Merge the `main` branch into `dev` USING THE GUI
+    9. Push
 12. Open terminal in main folder and deploy to maven repo using: `mvn clean deploy`
 
 ### Files and Site
