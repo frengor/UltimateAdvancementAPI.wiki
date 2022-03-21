@@ -30,7 +30,7 @@ AdvancementTab tab = api.createAdvancementTab("mynamespace")`.
 
 // Create two advancement to be registered in the tab
 RootAdvancement root = new RootAdvancement(tab, "root", new AdvancementDisplay(/*display settings*/), "backgroundTexture");
-BaseAdvancement adv = new BaseAdvancement(tab, "an-adv", new AdvancementDisplay(/*display settings*/), root);
+BaseAdvancement adv = new BaseAdvancement("an-adv", new AdvancementDisplay(/*display settings*/), root);
 
 // Initialise the tab with two advancements
 tab.registerAdvancements(root, adv);
