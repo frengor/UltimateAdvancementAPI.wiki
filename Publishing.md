@@ -17,7 +17,7 @@
     2. Pull
     3. Open the `History` tab
     4. Right-click the last commit and press `Create Tag...`
-    5. The tag called as the version to publish (i.e. `X.X.X`)
+    5. Call the tag as the version to publish (i.e. `X.X.X`)
     6. Push
     7. Checkout the `dev` branch
     8. Merge the `main` branch into `dev` USING THE GUI
