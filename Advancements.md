@@ -42,6 +42,20 @@ The background texture is used to determine which image should be placed as back
 ### BaseAdvancement
 `BaseAdvancement` is the other class that directly extends `Advancement`. It represents an advancement with a parent advancement. Every advancement other than the root must be a `BaseAdvancement` (or one of its subclasses), since the root is the only advancement without a parent.
 
+#### Advancement Best Practice
+
+Having to manage so many advancements, we advise you to create a class for each one. So it will be easier to manage them individually, adding the necessary events and adding a static field with the `AdvancementKey`.
+
+```java
+public class FirstAddv extends BaseAdvancement {
+	
+	public static final AdvancementKey KEY = new AdvancementKey(Plugin.FIRSTTAB.getnamespace(), "firstadv")
+
+	...
+
+}
+```
+
 ## Example
 The following code creates an advancement tab with two advancements:
 * An always-granted `RootAdvancement`;
