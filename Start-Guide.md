@@ -5,6 +5,7 @@
   * [Shadeable Version](./Start-Guide#shadeable-version)
 * [Getting an instance of the API](./Start-Guide#getting-an-instance-of-the-api)
 * [Example Usage](./Start-Guide#example-usage)
+* [Where to start](./Start-Guide#where-to-start)
 ***
 
 ### Adding UltimateAdvancementAPI to your project
@@ -112,3 +113,9 @@ public class MainClass extends JavaPlugin implements Listener {
 
 **Result:**  
 ![result](https://i.imgur.com/OuWHeUS.png)
+
+### Where to start
+
+To continue learning about the API we recommend that you read [AdvancementTab](https://github.com/frengor/UltimateAdvancementAPI/wiki/AdvancementTab) and [Advancement](https://github.com/frengor/UltimateAdvancementAPI/wiki/Advancements) pages.
+
+If you're ready to get started, read our guide on how to use [UltimateAdvancementGenerator](https://github.com/frengor/UltimateAdvancementAPI/wiki/UltimateAdvancementGenerator)! It will make the creation of advancements more immediate.
