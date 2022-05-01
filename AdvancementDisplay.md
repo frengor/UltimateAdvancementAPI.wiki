@@ -3,6 +3,7 @@
   * [Frame Types](./AdvancementDisplay#frame-types)
   * [Toast Notification](./AdvancementDisplay#toast-notification)
   * [Announce Message](./AdvancementDisplay#announce-message)
+* [AdvancementDisplay Builder](./AdvancementDisplay#advancementDisplay-builder)
 * [AdvancementDisplay vs FancyAdvancementDisplay](./AdvancementDisplay#advancementdisplay-vs-fancyadvancementdisplay)
 ***
 
@@ -60,6 +61,27 @@ When it gets hovered the title and description of the advancement will be displa
 ![Message Hover](./images/hover.png)
 
 > `Advancement#getAnnounceMessage(Player player)` uses [`AdvancementDisplay#getChatTitle()`](https://frengor.com/javadocs/UltimateAdvancementAPI/2.0.0/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementDisplay.html#getChatTitle()) and [`AdvancementDisplay#getChatDescription()`](https://frengor.com/javadocs/UltimateAdvancementAPI/2.0.0/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementDisplay.html#getChatDescription()) to get the title and description to be displayed.
+
+## AdvancementDisplay Builder
+
+You can also create a new `AdvancementDisplay` from its `Builder`. Here are some examples:
+
+```java
+AdvancementDisplay d1 = new AdvancementDisplay.Builder(Material.SPRUCE_WOOD, "Display 1").challengeFrame().announceChat().showToast().coords(0, 2).description("line1", "line2").build();
+
+AdvancementDisplay d2 = new AdvancementDisplay.Builder(Material.DIAMOND_AXE, "Display 2").taskFrame().announceChat().x(10).build();
+```
+
+| Feature | Required | Default Value |
+| :--------: | :----: | :----: |
+| Icon | Yes | - |
+| Title | Yes | - |
+| Description | No | Empty list |
+| AdvancementFrameType | No | `AdvancementFrameType.TASK` |
+| ShowToast | No | `false` |
+| AnnounceChat | No | `false` |
+| x | No | `0` |
+| y | No | `0` |
 
 ## AdvancementDisplay vs FancyAdvancementDisplay
 
