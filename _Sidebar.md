@@ -25,4 +25,5 @@
 * [**Advanced Advancements**](./Advanced-Advancements)
   * [**Multi Parents**](./Multi-Parents)
   * [**Multi Tasks**](./Multi-Tasks)
+  * [**FakeAdvancement**](./FakeAdvancement)
 * [**UltimateAdvancementGenerator**](./UltimateAdvancementGenerator)

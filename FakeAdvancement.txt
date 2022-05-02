@@ -1,0 +1,11 @@
+## FakeAdvancement  
+
+FakeAdvancements are advancements that are created and used only to recreate visible lines and connect multiple advancements. They are used in the API for [`MultiParentAdvancement`](https://github.com/frengor/UltimateAdvancementAPI/wiki/Multi-Parents) management. These are not saved to the database and they are sent to the player but are hidden and therefore not directly visible.
+
+Demonstration images:
+
+[[/images/fakeadvancement1.png|png]]
+The semi transparent black lines will not be visible, they only serve to explain where the `FakeAdvancement` has been placed.
+
+[[/images/fakeadvancement2.png|png]]
+Either the red or the green line is inserted later thanks to the use of a `FakeAdvancement` 
