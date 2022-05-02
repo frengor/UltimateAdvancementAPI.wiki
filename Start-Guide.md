@@ -5,7 +5,6 @@
   * [Shadeable Version](./Start-Guide#shadeable-version)
 * [Getting an instance of the API](./Start-Guide#getting-an-instance-of-the-api)
 * [Example Usage](./Start-Guide#example-usage)
-* [Where to start](./Start-Guide#where-to-start)
 ***
 
 ### Adding UltimateAdvancementAPI to your project
@@ -88,18 +87,25 @@ public class MainClass extends JavaPlugin implements Listener {
 
     @Override
     public void onEnable() {
+		
+		//get the UltimateAdvancementAPI plugin instance
         api = UltimateAdvancementAPI.getInstance(this);
 
+		//make a new tab
         advancementTab = api.createAdvancementTab("your_tab_name");
 
+		//make a new AdvancementDisplay for the root of the AdvancementTab
         AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS_BLOCK, "Example root", AdvancementFrameType.TASK, true, true, 0, 0, "description");
 
+		//make a new RootAdvancement
         root = new RootAdvancement(advancementTab, "root", rootDisplay, "textures/block/stone.png");
 
+		//register in the AdvancementTab all the advancements, in this case only the RootAdvancement
         advancementTab.registerAdvancements(root);
 
         Bukkit.getPluginManager().registerEvents(this, this);
     }
+
 
     @EventHandler
     public void onJoin(PlayerLoadingCompletedEvent e) {
@@ -114,8 +120,83 @@ public class MainClass extends JavaPlugin implements Listener {
 **Result:**  
 ![result](https://i.imgur.com/OuWHeUS.png)
 
-### Where to start
+Other ways to register events are:
+* If you want the tab will show to the players when join the server, just use the method inside `AdvancementTab#autoShow()`
+* Use the `Event Manager` inside the `AdvancementTab`. The manager is disposed when the tab is hidden.
+```java
+tab.registerEvent(PlayerLoadingCompletedEvent.class, e -> {
+/*  code for the event   */
+});
+```
 
-To continue learning about the API we recommend that you read [AdvancementTab](https://github.com/frengor/UltimateAdvancementAPI/wiki/AdvancementTab) and [Advancement](https://github.com/frengor/UltimateAdvancementAPI/wiki/Advancements) pages.
+Let's add a new `Advancement` linked to the root. It will be completed breaking 10 block of logs.
+Create a new class that extends `BaseAdvancement`
 
-If you're ready to get started, read our guide on how to use [UltimateAdvancementGenerator](https://github.com/frengor/UltimateAdvancementAPI/wiki/UltimateAdvancementGenerator)! It will make the creation of advancements more immediate.
+```java
+public class WoodBreaker extends BaseAdvancement {
+    public WoodBreaker(Advancement parent) {
+		//set up the information of the advancement
+        super("woodbreaker", new AdvancementDisplay(Material.ACACIA_LOG, "Break 10 block of logs", AdvancementFrameType.TASK, true, true, 1f, 0f, "Reward: a Diamond Axe!"), parent, 10);
+		
+		//register the BlockBreakEvent via Event Manager
+		registerEvent(BlockBreakEvent.class, (e) -> {
+				Player p = e.getPlayer();
+				Material m = e.getBlock().getType();
+
+				//check if the advancement is visible to the player and if the broken block is a log
+				if (isVisible(p) && (m == Material.ACACIA_LOG || m == Material.OAK_LOG)) {
+					//increment the progression of the player by one, if the advancement was completed the event will trigger giveReward() method.
+					incrementProgression(p);
+				}
+
+			});
+        
+    }
+
+    @Override
+    public void giveReward(@NotNull Player player) {
+        super.giveReward(player);
+		//give the reward to the player and send him a message
+        player.getInventory().addItem(new ItemStack(Material.DIAMOND_AXE));
+        player.sendMessage("§aYou won a Diamond Axe!");
+
+    }
+}
+```
+
+Now we can go back to the initial code and load the new advancement.
+
+```java
+public class MainClass extends JavaPlugin {
+
+    private AdvancementTab advancementTab;
+    private RootAdvancement root;
+    private UltimateAdvancementAPI api;
+
+    @Override
+    public void onEnable() {
+		
+		//get the UltimateAdvancementAPI plugin instance
+        api = UltimateAdvancementAPI.getInstance(this);
+
+		//make a new tab
+        advancementTab = api.createAdvancementTab("your_tab_name");
+
+		//make a new AdvancementDisplay for the root of the AdvancementTab
+        AdvancementDisplay rootDisplay = new AdvancementDisplay(Material.GRASS_BLOCK, "Example root", AdvancementFrameType.TASK, true, true, 0, 0, "description");
+
+		//make a new RootAdvancement
+        root = new RootAdvancement(advancementTab, "root", rootDisplay, "textures/block/stone.png");
+
+		//create the WoodBreaker advancement
+		WoodBreaker adv = new WoodBreaker(root);
+
+		//register in the AdvancementTab all the advancements
+        advancementTab.registerAdvancements(root, adv);
+		
+		//the tab will be visible when the player is online
+		advancementTab.autoShow();
+
+    }
+}
+```
