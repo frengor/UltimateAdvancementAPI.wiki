@@ -121,7 +121,7 @@ public class MainClass extends JavaPlugin implements Listener {
 ![result](https://i.imgur.com/OuWHeUS.png)
 
 Other ways to register events are:
-* If you want the tab will show to the players when join the server, just use the method inside `AdvancementTab#autoShow()`
+* If you want the tab will show to the players when join the server, just use the method inside `AdvancementTab#automaticallyShowToPlayers()`
 * Use the `Event Manager` inside the `AdvancementTab`. The manager is disposed when the tab is hidden.
 ```java
 tab.registerEvent(PlayerLoadingCompletedEvent.class, e -> {
@@ -195,7 +195,7 @@ public class MainClass extends JavaPlugin {
         advancementTab.registerAdvancements(root, adv);
 		
 		//the tab will be visible when the player is online
-		advancementTab.autoShow();
+		advancementTab.automaticallyShowToPlayers();
 
     }
 }
