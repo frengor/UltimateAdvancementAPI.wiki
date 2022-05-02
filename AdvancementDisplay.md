@@ -5,6 +5,7 @@
   * [Announce Message](./AdvancementDisplay#announce-message)
 * [AdvancementDisplay Builder](./AdvancementDisplay#advancementDisplay-builder)
 * [AdvancementDisplay vs FancyAdvancementDisplay](./AdvancementDisplay#advancementdisplay-vs-fancyadvancementdisplay)
+* [CoordAdapter](./AdvancementDisplay#CoordAdapter)
 ***
 
 ### AdvancementDisplay
@@ -93,3 +94,29 @@ The main differeces are:
 | Title default color | [Depends on the frame type](https://frengor.com/javadocs/UltimateAdvancementAPI/2.0.0/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementFrameType.html#getColor()) | White (`§f`) | In vanilla, the advancement title color is lime (`§a`) for tasks and goals, purple (`§5`) for challenges. `FancyAdvancementDisplay` sets it to white, while `AdvancementDisplay` follows vanilla. Default color doesn't obviously matter if the title line starts with a color code. |
 | Description default color | [Depends on the frame type](https://frengor.com/javadocs/UltimateAdvancementAPI/2.0.0/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementFrameType.html#getColor()) | Light gray (`§7`) | In vanilla, the advancement description color is lime (`§a`) for tasks and goals, purple (`§5`) for challenges. `FancyAdvancementDisplay` sets it to light gray, while `AdvancementDisplay` follows vanilla. Default color doesn't obviously matter if every description line starts with a color code. |
 | Empty line between title and description | No empty line is added | An empty line is added if there isn't one already | Title and description can be separated by an empty line. That is automatically added by `FancyAdvancementDisplay`, while `AdvancementDisplay` never adds it. |
+
+## CoordAdapter
+
+The CoordAdapter was added to support the negative coordinates.
+
+Steps to add it in your code:
+* Create the `AdvancementKey` for every advancement of the `AdvancementTab`.
+* Create a new `CoordAdapter` for the tab via builder.
+* When you create the advancements you have to pass them the coords calling the `CoordAdapter` of the tab.
+
+Code example:
+
+```java
+tab0 = api.createAdvancementTab("tab0");
+
+AdvancementKey oak_sapling0Key = new AdvancementKey(tab0.getNamespace(), "oak_sapling0");
+AdvancementKey oak_sapling1Key = new AdvancementKey(tab0.getNamespace(), "oak_sapling1");
+
+CoordAdapter adaptertab0 = CoordAdapter.builder().add(oak_sapling0Key, -1f, 0f).add(oak_sapling1Key, -2f, 0f).build();
+
+RootAdvancement oak_sapling0 = new RootAdvancement(tab0, "oak_sapling0", new AdvancementDisplay(Material.OAK_SAPLING, "oak_sapling0", AdvancementFrameType.TASK, true, true, adaptertab0.getX(oak_sapling0Key), adaptertab0.getY(oak_sapling0Key)),"textures/block/red_terracotta.png",1);
+
+Oak_sapling1 oak_sapling1 = new Oak_sapling1(oak_sapling0,adaptertab0.getX(oak_sapling1Key), adaptertab0.getY(oak_sapling1Key));
+
+tab0.registerAdvancements(oak_sapling0 ,oak_sapling1 );
+```
