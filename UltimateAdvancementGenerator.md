@@ -44,12 +44,19 @@ Below put the package of your Java project.
 ### Step 2 | Configure the Java project
 
 * Create a new project on you IDE and make a new package.
-* Make you own main class of the plugin.
-* Set the package below the `UltimateAdvancementAPI` page and click `Download Java Code`.
+* Make your own main class of the plugin.
+* Set the package below the `UltimateAdvancementAPI` page (the package can be the same of your own main class) and click `Download Java Code`.
 
 The downloaded ZIP file will contains:
-* The `advs` package. In it there are all the classes of the generated advancements.
-* A file called `initTabs.java`.
+* The `advs` folder. Inside there are:
+	* Sub-package of every `AdvancementTab` with all the classes of the generated advancements.
+	* AdvancementTabNamespaces class that contains a namespace of every `AdvancementTab`.
+* A file called `initTabs.java`. This isn't a class, it contains:
+	* UltimateAdvancementAPI intance.
+	* `AdvancementTab` instances.
+	* `#initializeTabs()` method that initialize every tab.
+	
+Miss the event that will show the `AdvancementTab`s.
 
 * Open your project folder and go to the right package and drag in it the `advs` folder.
 * In your main class copy and paste the content of `initTabs.java`.
