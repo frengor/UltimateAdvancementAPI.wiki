@@ -22,7 +22,8 @@
     7. Checkout the `dev` branch
     8. Merge the `main` branch into `dev` USING THE GUI
     9. Push
-12. Open terminal in main folder and deploy to maven repo using: `mvn clean deploy`
+12. Checkout the `main` branch
+13. Open terminal in main folder and deploy to maven repo using: `mvn clean deploy`
 
 ### Files and Site
 1. Download the plugin build from Jenkins (make sure to be downloading from the `main` branch)
