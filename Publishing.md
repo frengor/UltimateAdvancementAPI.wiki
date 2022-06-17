@@ -88,7 +88,7 @@ Download it: https://www.spigotmc.org/resources/95585/
 > **Changelog:**
 >   Changelog here
 >   Changelog here (by @User)
->   List:
+>   Sublist title:
 >     - Changelog here
 >     - Changelog here (by @User)
 ||@UltimateAdvancementAPI||
