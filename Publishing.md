@@ -67,7 +67,7 @@
 
 ### SpigotMC
 1. Update the version in the maven snippet in the main page
-2. Update the remaining part of the main page, even the title
+2. Update the remaining part of the main page (remember the title)
 3. Update the resource  
    Link template: `https://frengor.com/UltimateAdvancementAPI/?api=vX.X.X`  
    BB-Code changelog template:
