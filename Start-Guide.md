@@ -48,7 +48,7 @@ dependencies {
     compileOnly 'com.frengor:ultimateadvancementapi:2.2.0'
 }
 ```
-> Note: I don't use Gradle, if there are errors please open an issue or make a pull request.
+> Note: I don't use Gradle, if there are any errors please open an issue or make a pull request.
 
 #### Manually
 
