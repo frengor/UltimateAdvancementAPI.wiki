@@ -1,1 +1,1 @@
-Just download the latest UltimateAdvancementAPI.jar file at <https://frengor.com/UltimateAdvancementAPI> and place it in your server's plugins folder!
+Just download the latest UltimateAdvancementAPI jar file at <https://frengor.com/UltimateAdvancementAPI> and place it in your server's plugins folder!
