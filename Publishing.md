@@ -51,6 +51,7 @@
         ],
     ],
 ```
+7. Check the changelog and **try to download** the file: <https://frengor.com/UltimateAdvancementAPI>
 
 ### Javadoc
 1. Open site folder and go to `SITE-MAIN-FOLDER/javadocs/UltimateAdvancementAPI/`
