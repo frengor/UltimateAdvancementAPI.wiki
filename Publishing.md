@@ -6,7 +6,7 @@
 2. Update the property `apiVersion` inside the main pom
 3. Update `Versions#API_VERSION`
 4. Update the version in the `README` file
-5. Open terminal in main folder and try to compile with `mvn clean package`. At the end of compilation, make sure that every module's version has been updated to the new one.
+5. Open terminal in main folder and try to compile with `mvn clean package -U`. At the end of compilation, make sure that every module's version has been updated to the new one.
 6. Push to GitHub (commit named `Update version to X.X.X`)
 7. Wait for Jenkins to finish building
 8. Open pull request from `dev` to `main` (with `Update to X.X.X` as title and the changelog as comment)
@@ -23,7 +23,7 @@
     8. Merge the `main` branch into `dev` USING THE GUI
     9. Push
 12. Checkout the `main` branch
-13. Open terminal in main folder and deploy to maven repo using: `mvn clean deploy`
+13. Open terminal in main folder and deploy to maven repo using: `mvn clean deploy -U`
 14. Checkout the `dev` branch. This avoids making further changes on the `main` branch by mistake!
 
 ### Files and Site
