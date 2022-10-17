@@ -45,7 +45,7 @@ Below put the package of your Java project.
 
 * Create a new project on you IDE and make a new package.
 * Make your own main class of the plugin.
-* Set the package below the `UltimateAdvancementAPI` page (the package can be the same of your own main class) and click `Download Java Code`.
+* Set the package below the `UltimateAdvancementGenerator` page (the package can be the same of your own main class) and click `Download Java Code`.
 
 The downloaded ZIP file will contains:
 * The `advs` folder. Inside there are:
