@@ -1,17 +1,18 @@
 # Frequently Asked Questions
 
 * [I'm having some troubles, where can I ask for help?](#im-having-some-troubles-where-can-i-ask-for-help)
-* [What's the best way to use UltimateAdvancementAPI?](#Domanda)
-* [A new Minecraft version just come out, when will UltimateAdvancementAPI be ready for the new version?](#Domanda)
-* [Why does I get a `APINotInstantiatedException`?](#Domanda)
-* [Why can't I see my advancements?](#Domanda)
-* [Can I customize or translate the announce message of an advancement?](#Domanda)
-* [How much can I customize toast messages? Can I remove the "Advancement Made!" message?](#Domanda)
+* [What's the best way to use UltimateAdvancementAPI?](#whats-the-best-way-to-use-ultimateadvancementapi)
+* [A new Minecraft version just come out, when will UltimateAdvancementAPI be ready for the new version?](#a-new-minecraft-version-just-come-out-when-will-ultimateadvancementapi-be-ready-for-the-new-version)
+* [Why does I get a `APINotInstantiatedException`?](#why-does-i-get-a-apinotinstantiatedexception)
+* [Why can't I see my advancements?](#why-cant-i-see-my-advancements)
+* [Can I customize or translate the announce message of an advancement?](#can-i-customize-or-translate-the-announce-message-of-an-advancement)
+* [How much can I customize toast messages? Can I remove the "Advancement Made!" message?](#how-much-can-i-customize-toast-messages-can-i-remove-the-advancement-made-message)
 * [Is Adventure compatible with UltimateAdvancementAPI?](#is-adventure-compatible-with-ultimateadvancementapi)
-* [Can I open the advancement GUI to the players?](#Domanda)
-* [Can I remove the vanilla advancements?](#Domanda)
-* [How can I hide a root advancement?](#Domanda)
-* [Can I choose the order in which advancement tabs are displayed?](#Domanda)
+* [Can I open the advancement GUI to the players?](#can-i-open-the-advancement-gui-to-the-players)
+* [Can I remove the vanilla advancements?](#can-i-remove-the-vanilla-advancements)
+* [How can I hide a root advancement?](#how-can-i-hide-a-root-advancement)
+* [How can I customize advancement tab titles or icons?](#how-can-i-customize-advancement-tab-titles-or-icons)
+* [Can I choose the order in which advancement tabs are displayed?](#can-i-choose-the-order-in-which-advancement-tabs-are-displayed)
 ***
 
 ## I'm having some troubles, where can I ask for help?
