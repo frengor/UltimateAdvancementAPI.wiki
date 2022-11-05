@@ -34,16 +34,51 @@ Events should be registered using the [`Advancement#registerEvent`](https://fren
 <br>
 
 ## A new Minecraft version just come out, when will UltimateAdvancementAPI be ready for the new version?
+We try to publish the update as soon as possible, however it could happen that a release gets delayed a bit. We are currently attending university and we're working at the API in our free time.  
+<br>
 
 ## Why does I get a `APINotInstantiatedException`?
+This happens when you're trying to access the API before it gets enabled.  
+Check to have `depend: [UltimateAdvancementAPI]` or `softdepend: [UltimateAdvancementAPI]` in your `plugin.yml`.  
+<br>
 
 ## Why can't I see my advancements?
+This problem had happened mainly in two cases:
+  * The advancement tabs are showed on `PlayerJoinEvent` instead of `PlayerLoadingCompletedEvent`. **Always** use the latter to show tabs, since the player might not be loaded yet.
+  * You're using a fork of Spigot or Paper (like Purpur). The only supported server softwares are Spigot and Paper. Other server softwares have not been tested, so the API *may* work, but it's not guaranteed.
 
 ## Can I customize or translate the announce message of an advancement?
+Yes, overriding the method [`getAnnounceMessage`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#getAnnounceMessage(org.bukkit.entity.Player)) in your advancement class:
+```java
+@Override
+public BaseComponent[] getAnnounceMessage(@NotNull Player player) {
+    Preconditions.checkNotNull(player, "Player is null.");
+    ChatColor color = display.getFrame().getColor();
+    return new ComponentBuilder(player.getName() + " ha completato l'obiettivo ")
+            .color(ChatColor.WHITE)
+            .append(new ComponentBuilder("[")
+                            .color(color)
+                            .event(new HoverEvent(Action.SHOW_TEXT, display.getChatDescription()))
+                            .create()
+                    , FormatRetention.NONE)
+            .append(display.getChatTitle(), FormatRetention.EVENTS)
+            .append(new ComponentBuilder("]")
+                            .color(color)
+                            .create()
+                    , FormatRetention.EVENTS)
+            .create();
+}
+```
+<br>
 
 ## How much can I customize toast messages? Can I remove the "Advancement Made!" message?
+Toast are, sadly, not very customizable. This is a client-side limitation, so we can do nothing about that! The only customizable things are the title, the icon and the frame. The "Advancement Made!", "Goal Reached!" and "Challenge Complete!" messages are NOT removable/editable since they are hardcoded into the client. They are only customizable using a texture pack or mod, which are out of the scope of UltimateAdvancementAPI.  
+<br>
 
 ## Is [Adventure](https://github.com/KyoriPowered/adventure) compatible with UltimateAdvancementAPI?
+UltimateAdvancementAPI uses the [Chat Component API](https://www.spigotmc.org/wiki/the-chat-component-api/) (where implemented) to let developers be able to make messages colorable, clickable and hoverable.
+Methods which supports the Chat Component API either takes or returns a `BaseComponent[]`.  
+Since [Adventure](https://github.com/KyoriPowered/adventure) messages [are serializable](https://docs.adventure.kyori.net/platform/bungeecord.html#component-serializers) into a `BaseComponent[]` using the [`BungeeComponentSerializer#serialize`](https://jd.adventure.kyori.net/platform/text-serializer-bungeecord/latest/net/kyori/adventure/text/serializer/bungeecord/BungeeComponentSerializer.html#serialize(net.kyori.adventure.text.Component)) method, they are supported everywhere the Chat Component API is supported.
 
 ## Can I open the advancement tab to the players?
 
