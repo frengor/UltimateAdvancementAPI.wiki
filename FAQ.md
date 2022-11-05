@@ -90,7 +90,7 @@ Yes, you can do it by setting `disable-vanilla-advancements: false` in the `conf
 <br>
 
 ## How can I hide a root advancement?
-Root advancements CANNOT be hidden. The reason is that if they get hidden, then the entire tab is hidden in the advancement GUI and you won't be able to see it at all.  
+Root advancements **cannot** be hidden. The reason is that if they get hidden, then the entire tab is hidden in the advancement GUI and you won't be able to see it at all.  
 <br>
 
 ## How can I customize advancement tab titles or icons?
