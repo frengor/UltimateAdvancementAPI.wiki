@@ -8,11 +8,10 @@
 * [Can I customize or translate the announce message of an advancement?](#Domanda)
 * [How much can I customize toast messages? Can I remove the "Advancement Made!" message?](#Domanda)
 * [Is Adventure compatible with UltimateAdvancementAPI?](#is-adventure-compatible-with-ultimateadvancementapi)
-* [Can I open the advancement tab to the players?](#Domanda)
-* [Can I remove vanilla advancements?](#Domanda)
+* [Can I open the advancement GUI to the players?](#Domanda)
+* [Can I remove the vanilla advancements?](#Domanda)
 * [How can I hide a root advancement?](#Domanda)
 * [Can I choose the order in which advancement tabs are displayed?](#Domanda)
-* [What is the `.libs` folder?](#Domanda)
 ***
 
 ## I'm having some troubles, where can I ask for help?
@@ -45,7 +44,8 @@ Check to have `depend: [UltimateAdvancementAPI]` or `softdepend: [UltimateAdvanc
 ## Why can't I see my advancements?
 This problem had happened mainly in two cases:
   * The advancement tabs are showed on `PlayerJoinEvent` instead of `PlayerLoadingCompletedEvent`. **Always** use the latter to show tabs, since the player might not be loaded yet.
-  * You're using a fork of Spigot or Paper (like Purpur). The only supported server softwares are Spigot and Paper. Other server softwares have not been tested, so the API *may* work, but it's not guaranteed.
+  * You're using a fork of Spigot or Paper (like Purpur). The only supported server softwares are Spigot and Paper. Other server softwares have not been tested, so the API *may* work, but it's not guaranteed.  
+<br>
 
 ## Can I customize or translate the announce message of an advancement?
 Yes, overriding the method [`getAnnounceMessage`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/advancement/Advancement.html#getAnnounceMessage(org.bukkit.entity.Player)) in your advancement class:
@@ -72,22 +72,31 @@ public BaseComponent[] getAnnounceMessage(@NotNull Player player) {
 <br>
 
 ## How much can I customize toast messages? Can I remove the "Advancement Made!" message?
-Toast are, sadly, not very customizable. This is a client-side limitation, so we can do nothing about that! The only customizable things are the title, the icon and the frame. The "Advancement Made!", "Goal Reached!" and "Challenge Complete!" messages are NOT removable/editable since they are hardcoded into the client. They are only customizable using a texture pack or mod, which are out of the scope of UltimateAdvancementAPI.  
+Toast are, sadly, not very customizable. This is a client-side limitation, so we can do nothing about that! The only customizable things are the title, the icon and the frame. The "Advancement Made!", "Goal Reached!" and "Challenge Complete!" messages are NOT removable/editable since they are hardcoded into the client. They are only customizable using a resource pack, which is out of the scope of UltimateAdvancementAPI.  
 <br>
 
 ## Is [Adventure](https://github.com/KyoriPowered/adventure) compatible with UltimateAdvancementAPI?
 UltimateAdvancementAPI uses the [Chat Component API](https://www.spigotmc.org/wiki/the-chat-component-api/) (where implemented) to let developers be able to make messages colorable, clickable and hoverable.
 Methods which supports the Chat Component API either takes or returns a `BaseComponent[]`.  
-Since [Adventure](https://github.com/KyoriPowered/adventure) messages [are serializable](https://docs.adventure.kyori.net/platform/bungeecord.html#component-serializers) into a `BaseComponent[]` using the [`BungeeComponentSerializer#serialize`](https://jd.adventure.kyori.net/platform/text-serializer-bungeecord/latest/net/kyori/adventure/text/serializer/bungeecord/BungeeComponentSerializer.html#serialize(net.kyori.adventure.text.Component)) method, they are supported everywhere the Chat Component API is supported.
+Since [Adventure](https://github.com/KyoriPowered/adventure) messages [are serializable](https://docs.adventure.kyori.net/platform/bungeecord.html#component-serializers) into a `BaseComponent[]` using the [`BungeeComponentSerializer#serialize`](https://jd.adventure.kyori.net/platform/text-serializer-bungeecord/latest/net/kyori/adventure/text/serializer/bungeecord/BungeeComponentSerializer.html#serialize(net.kyori.adventure.text.Component)) method, they are supported everywhere the Chat Component API is supported.  
+<br>
 
-## Can I open the advancement tab to the players?
+## Can I open the advancement GUI to the players?
+No, this is not possible.  
+<br>
 
-## Can I remove vanilla advancements?
+## Can I remove the vanilla advancements?
+Yes, you can do it by setting `disable-vanilla-advancements: false` in the `config.yml` or using [`UltimateAdvancementAPI#disableVanillaAdvancements`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/UltimateAdvancementAPI.html#disableVanillaAdvancements()) in your plugin.  
+<br>
 
 ## How can I hide a root advancement?
+Root advancements CANNOT be hidden. The reason is that if they get hidden, then the entire tab is hidden in the advancement GUI and you won't be able to see it at all.  
+<br>
+
+## How can I customize advancement tab titles or icons?
+The title and icon of the advancement tabs are the same as the ones of the tab's root advancement, so in order to change them you need to modify the root's display.  
+<br>
 
 ## Can I choose the order in which advancement tabs are displayed?
-
-## What is the `.libs` folder?
-
-
+Currently there is no way to control the order of the tabs.  
+<br>
