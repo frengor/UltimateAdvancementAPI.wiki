@@ -29,7 +29,7 @@ If you're using Maven, import UltimateAdvancementAPI adding these lines to your 
 <dependency>
     <groupId>com.frengor</groupId>
     <artifactId>ultimateadvancementapi</artifactId>
-    <version>2.2.3</version>
+    <version>2.2.4</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -45,7 +45,7 @@ repositories {
 ```
 ```gradle
 dependencies {
-    compileOnly 'com.frengor:ultimateadvancementapi:2.2.3'
+    compileOnly 'com.frengor:ultimateadvancementapi:2.2.4'
 }
 ```
 > Note: I don't use Gradle, if there are any errors please open an issue or make a pull request.
