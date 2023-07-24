@@ -13,6 +13,8 @@
 * [How can I hide a root advancement?](#how-can-i-hide-a-root-advancement)
 * [How can I customize advancement tab titles or icons?](#how-can-i-customize-advancement-tab-titles-or-icons)
 * [Can I choose the order in which advancement tabs are displayed?](#can-i-choose-the-order-in-which-advancement-tabs-are-displayed)
+* [Why does I get a `UserNotLoadedException`?](#why-does-i-get-a-usernotloadedexception)
+* [Why does I get a `PacketTooLargeException`?](#why-does-i-get-a-packettoolargeexception)
 ***
 
 ## I'm having some troubles, where can I ask for help?
@@ -100,4 +102,14 @@ The title and icon of the advancement tabs are the same as the ones of the tab's
 
 ## Can I choose the order in which advancement tabs are displayed?
 Currently there is no way to control the order of the tabs.  
+<br>
+
+## Why does I get a `UserNotLoadedException`?
+This happens when the API tries to do operations on a player that has not been loaded yet.  
+It usually happens after doing `/reload`. We advise against using that command and to stop and restart the server each time instead. (Read more at https://madelinemiller.dev/blog/problem-with-reload/)  
+<br>
+
+## Why does I get a `PacketTooLargeException`?
+This happens when a very large packet is sent. The size of a packet depends on many factors, for example the number of advancements to be sent, their titles, descriptions, progressions, etc. Currently, the API tries to reduce the packet size by sending a different packet per tab.  
+Check that you haven't used a very big maxProgression and, if possible, decrease it or create more tabs with fewer advancements.  
 <br>
