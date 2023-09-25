@@ -36,7 +36,9 @@ Events should be registered using the [`Advancement#registerEvent`](https://fren
 <br>
 
 ## A new Minecraft version just come out, when will UltimateAdvancementAPI be ready for the new version?
-We try to publish the update as soon as possible, however it could happen that a release gets delayed a bit. We are currently attending university and we're working at the API in our free time.  
+We try to publish the update as soon as possible, however it could happen that a release gets delayed a bit. We are currently attending university and we're working on the API in our free time.
+
+Also, UltimateAdvancementAPI can't be updated until all of its dependency are updated too (mainly [CommandAPI](https://github.com/JorelAli/CommandAPI), they are usually quick with the updates though).
 <br>
 
 ## Why does I get a `APINotInstantiatedException`?
