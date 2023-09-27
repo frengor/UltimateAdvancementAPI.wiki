@@ -98,7 +98,9 @@
    Message template:
 ```
 **X.X.X Update**
-Download it: https://www.spigotmc.org/resources/95585/
+Download it:
+*Spigot:* https://www.spigotmc.org/resources/95585/
+*Modrinth:* https://modrinth.com/plugin/ultimateadvancementapi/version/X.X.X
 
 > **Changelog:**
 >   Changelog here
