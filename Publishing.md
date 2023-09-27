@@ -68,7 +68,7 @@
 
 ### SpigotMC
 1. Update the version in the maven snippet in the main page
-2. Update the remaining part of the main page (remember the title)
+2. Update the remaining parts of the main page (remember the title)
 3. Update the resource  
    Link template: `https://frengor.com/UltimateAdvancementAPI/?api=vX.X.X`  
    BB-Code changelog template:
@@ -78,6 +78,17 @@
 [*]Changelog here
 [*]Changelog here (by @User)
 [/LIST]
+```
+
+### Modrinth
+1. Update the version in the maven snippet in the main page
+2. Update the remaining parts of the main page
+3. Update the resource  
+   **Remember to use the file downloaded from <https://frengor.com/UltimateAdvancementAPI>**  
+   Markdown template:
+```
+* Changelog here
+* Changelog here (by [User](https://github.com/user))
 ```
 
 ### Discord
