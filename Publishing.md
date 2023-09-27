@@ -85,6 +85,8 @@
 2. Update the remaining parts of the main page
 3. Update the resource  
    **Remember to use the file downloaded from <https://frengor.com/UltimateAdvancementAPI>**  
+   Select the loaders: Bukkit, Spigot, Paper  
+   Select all the supported versions  
    Markdown template:
 ```
 * Changelog here
