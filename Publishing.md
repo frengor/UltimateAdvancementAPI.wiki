@@ -18,7 +18,7 @@
 * Changelog
 * Changelog by @user
 ```
-9. Merge pull request
+9. Merge pull request (remember to keep the changelog as comment)
 10. Wait for Jenkins to finish building
 11. On GitHub desktop:
     1. Checkout the `main` branch
