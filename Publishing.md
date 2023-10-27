@@ -9,7 +9,15 @@
 5. Open terminal in main folder and try to compile with `mvn clean package -U`. At the end of compilation, make sure that every module's version has been updated to the new one.
 6. Push to GitHub (commit named `Update version to X.X.X`)
 7. Wait for Jenkins to finish building
-8. Open pull request from `dev` to `main` (with `Update to X.X.X` as title and the changelog as comment)
+8. Open pull request from `dev` to `main` (with `Update to X.X.X` as title and the changelog as comment)  
+   Template:
+```text
+* Update version to X.X.X
+* Update to Minecraft 1.X.X
+* Update CommandAPI to X.X.X
+* Changelog
+* Changelog by @user
+```
 9. Merge pull request
 10. Wait for Jenkins to finish building
 11. On GitHub desktop:
