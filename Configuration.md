@@ -26,6 +26,7 @@ Set the storage used by the API.
 Values:  
 * `SQLite`
 * `MySQL`
+* `InMemory` (the database is created "in-memory", so no data is saved and the application starts every time with an empty database)
 
 Example:  
 ```yaml
