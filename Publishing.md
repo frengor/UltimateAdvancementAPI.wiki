@@ -111,10 +111,10 @@ Download it:
 *Modrinth:* https://modrinth.com/plugin/ultimateadvancementapi/version/X.X.X
 
 > **Changelog:**
->   Changelog here
->   Changelog here (by @User)
->   Sublist title:
->     - Changelog here
->     - Changelog here (by @User)
+> * Changelog here
+> * Changelog here (by @User)
+> * Sublist title:
+>   * Changelog here
+>   * Changelog here (by @User)
 ||@UltimateAdvancementAPI||
 ```
