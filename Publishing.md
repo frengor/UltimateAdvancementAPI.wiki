@@ -54,7 +54,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 2. Update the remaining parts of the main page (remember the title)
 3. Update the resource  
    **Remember to use the file downloaded from [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/)**  
-   BB-Code changelog template:
+   BB-Code changelog template (use `[icode]` for inline code):
 ```
 [COLOR=#808080][B]Release X.X.X:[/B][/COLOR]
 [LIST]
@@ -62,7 +62,6 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 [*]Updated CommandAPI to X.X.X
 [*]Changelog here
 [*]Changelog here (by @User)
-[*][icode]inline code here[/icode]
 [/LIST]
 ```
 
