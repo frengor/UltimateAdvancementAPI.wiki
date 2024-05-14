@@ -58,6 +58,8 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 ```
 [COLOR=#808080][B]Release X.X.X:[/B][/COLOR]
 [LIST]
+[*]Added support for Minecraft 1.X.X
+[*]Updated CommandAPI to X.X.X
 [*]Changelog here
 [*]Changelog here (by @User)
 [/LIST]
