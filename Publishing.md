@@ -62,6 +62,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 [*]Updated CommandAPI to X.X.X
 [*]Changelog here
 [*]Changelog here (by @User)
+[*][icode]inline code here[/icode]
 [/LIST]
 ```
 
