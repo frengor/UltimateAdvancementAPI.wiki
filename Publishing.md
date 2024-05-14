@@ -80,7 +80,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 1. Update the version in the maven snippet in the main page
 2. Update the remaining parts of the main page (remember the title)
 3. Update the resource  
-   Link template: `https://frengor.com/UltimateAdvancementAPI/?api=vX.X.X`  
+   **Remember to use the file downloaded from <https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/>**  
    BB-Code changelog template:
 ```
 [COLOR=#808080][B]Release X.X.X:[/B][/COLOR]
@@ -94,7 +94,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 1. Update the version in the maven snippet in the main page
 2. Update the remaining parts of the main page
 3. Update the resource  
-   **Remember to use the file downloaded from <https://frengor.com/UltimateAdvancementAPI>**  
+   **Remember to use the file downloaded from <https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/>**  
    Select the loaders: *Bukkit, Spigot, Paper*  
    Select all the supported versions  
    Markdown template:
