@@ -29,7 +29,7 @@ If you're using Maven, import UltimateAdvancementAPI adding these lines to your 
 <dependency>
     <groupId>com.frengor</groupId>
     <artifactId>ultimateadvancementapi</artifactId>
-    <version>2.2.8</version>
+    <version>2.3.0</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -45,13 +45,13 @@ repositories {
 ```
 ```gradle
 dependencies {
-    compileOnly 'com.frengor:ultimateadvancementapi:2.2.8'
+    compileOnly 'com.frengor:ultimateadvancementapi:2.3.0'
 }
 ```
 
 #### Manually
 
-Download the lastest API jar from the [downlaod page](https://frengor.com/UltimateAdvancementAPI/) or [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/) and add it to the build path of your project.
+Download the lastest API jar from the [downlaod page](https://modrinth.com/plugin/ultimateadvancementapi/versions) or [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/) and add it to the build path of your project.
 
 #### Shadeable Version
 
