@@ -36,33 +36,6 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 14. Open terminal in main folder and deploy to maven repo using: `mvn clean deploy -U`
 15. Checkout the `dev` branch. This avoids making further changes on the `main` branch by mistake!
 
-### Files and Site
-1. Download the plugin build from Jenkins (make sure to be downloading from the `main` branch)
-2. Upload it to any directory
-3. Run `publish-files add <the-plugin-file>` and copy the semi-link from the returned URL (`https://frengor.com/files/SEMI-LINK-HERE`)
-4. Open site folder and go inside `SITE-MAIN-FOLDER/UltimateAdvancementAPI/`
-5. Edit `versions` file and put here the semi-link from before (with the new version)
-6. Edit the `changelogs` file  
-   Template:
-```json
-    "vX.X.X": [
-        "Changelog here",
-        "Changelog here (by User)",
-
-
-        "Next line is an empty line",
-        "",
-
-
-        "This is a sub-list",
-        [ "Sublist title:",
-            "Changelog here",
-            "Changelog here (by User)",
-        ],
-    ],
-```
-7. Check the changelog and **try to download** the file: <https://frengor.com/UltimateAdvancementAPI>
-
 ### Javadoc
 1. Open site folder and go to `SITE-MAIN-FOLDER/javadocs/UltimateAdvancementAPI/`
 2. Create a folder called as the version to publish (i.e. `X.X.X`)
@@ -80,7 +53,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 1. Update the version in the maven snippet in the main page
 2. Update the remaining parts of the main page (remember the title)
 3. Update the resource  
-   **Remember to use the file downloaded from <https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/>**  
+   **Remember to use the file downloaded from [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/)**  
    BB-Code changelog template:
 ```
 [COLOR=#808080][B]Release X.X.X:[/B][/COLOR]
@@ -94,7 +67,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 1. Update the version in the maven snippet in the main page
 2. Update the remaining parts of the main page
 3. Update the resource  
-   **Remember to use the file downloaded from <https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/>**  
+   **Remember to use the file downloaded from [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/)**  
    Select the loaders: *Bukkit, Spigot, Paper*  
    Select all the supported versions  
    Markdown template:
