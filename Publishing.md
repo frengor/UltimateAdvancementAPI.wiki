@@ -14,9 +14,9 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 9. Open pull request from `dev` to `main` (with `Update to X.X.X` as title and the changelog as comment)  
    Template:
 ```text
-* Update version to X.X.X
-* Update to Minecraft 1.X.X
-* Update CommandAPI to X.X.X
+* Updated version to X.X.X
+* Updated to Minecraft 1.X.X
+* Updated CommandAPI to X.X.X
 * Changelog
 * Changelog by @user
 ```
