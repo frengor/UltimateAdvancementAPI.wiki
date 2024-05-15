@@ -13,6 +13,9 @@ The API is published on [maven](https://nexus.frengor.com/#browse/search=keyword
 **Javadoc** can be found at <https://frengor.com/javadocs/UltimateAdvancementAPI/latest/>.  
 **Builds** can be found on Jenkins: <https://jenkins.frengor.com/job/UltimateAdvancementAPI/>.  
 
+> [!WARNING]  
+> If you have **JitPack** declared in your repositories, make sure to declare the UltimateAdvancementAPI Maven repository *before* it! JitPack provides an empty jar instead of the correct one and this has already caused many issues in the past.
+
 #### Maven
 
 If you're using Maven, import UltimateAdvancementAPI adding these lines to your POM file.
