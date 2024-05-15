@@ -80,6 +80,21 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 * Changelog here (by [User](https://github.com/user))
 ```
 
+### Hangar
+1. Update the version in the maven snippet in the main page
+2. Update the remaining parts of the main page
+3. Update the resource  
+   **Remember to use the file downloaded from [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/)**  
+   Select the loader: *Paper*  
+   Select all the supported versions  
+   Markdown template (or just copy it from Modrinth):
+```
+* Added support for Minecraft 1.X.X
+* Updated CommandAPI to X.X.X
+* Changelog here
+* Changelog here (by [User](https://github.com/user))
+```
+
 ### Discord
 1. Post a message in the `announcements` channel   
    Message template:
