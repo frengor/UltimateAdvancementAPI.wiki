@@ -69,6 +69,7 @@ UltimateAdvancementAPI api = UltimateAdvancementAPI.getInstance(yourPluginInstan
 
 If UltimateAdvancementAPI is not enabled it will throw a [APINotInstantiatedException](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/exceptions/APINotInstantiatedException.html).  
 
+> [!IMPORTANT]  
 > Remember to add `depend: [UltimateAdvancementAPI]` or `softdepend: [UltimateAdvancementAPI]` to your **plugin.yml**.
 
 ***
