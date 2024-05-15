@@ -28,6 +28,7 @@ Firstly, you need to add the following artifact as dependency instead of the sta
 </dependency>
 ```
 
+> [!IMPORTANT]  
 > If you're using a Mojang mapped server (like Paper), you'll need to shade the Mojang mapped version of UltimateAdvancementAPI instead, which can be done simply adding the `mojang-mapped` classifier:
 > ```xml
 > <dependency>
@@ -69,9 +70,10 @@ Then, you need to use the maven-shade-plugin to relocate the `com.fren_gor.ultim
     </executions>
 </plugin>
 ```
-> **Note:** This automatically adds to your jar the folder `META-INF/.libs` with the licenses of UltimateAdvancementAPI's dependencies, so you don't need to worry about them.
-
-> Remember to include the files `LICENSE`, `LGPL`, and `NOTICE` from UltimateAdvancementAPI in your final jar to follow the [LGPL license terms](https://www.gnu.org/licenses/lgpl-3.0.html). UltimateAdvancementAPI is licensed under LGPL. This means that you can use whatever license you want for your project, but you must include a copy of the LGPL, GPL, and NOTICE files in your final jar.  
+> [!NOTE]  
+> This automatically adds to your jar the folder `META-INF/.libs` with the licenses of UltimateAdvancementAPI's dependencies, so you don't need to worry about them.
+>
+> Also, remember to include the files `LICENSE`, `LGPL`, and `NOTICE` from UltimateAdvancementAPI in your final jar to follow the [LGPL license terms](https://www.gnu.org/licenses/lgpl-3.0.html). UltimateAdvancementAPI is licensed under LGPL. This means that you can use whatever license you want for your project, but you must include a copy of the LGPL, GPL, and NOTICE files in your final jar.  
 > A tip is to add those files into the `META-INF` directory, so they don't get mixed with the real license of your project.
 
 <br>
