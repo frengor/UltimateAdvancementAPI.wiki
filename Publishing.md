@@ -49,7 +49,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
    * [Shadeable Version](https://github.com/frengor/UltimateAdvancementAPI/wiki/Shadeable-Version)
 3. If configuration changed, then the [Configuration](https://github.com/frengor/UltimateAdvancementAPI/wiki/Configuration) page should be adjusted
 
-### SpigotMC
+### [SpigotMC](https://www.spigotmc.org/resources/95585/)
 1. Update the version in the maven snippet in the main page
 2. Update the remaining parts of the main page (remember the title)
 3. Update the resource  
@@ -65,7 +65,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 [/LIST]
 ```
 
-### Modrinth
+### [Modrinth](https://modrinth.com/plugin/ultimateadvancementapi/versions)
 1. Update the version in the maven snippet in the main page
 2. Update the remaining parts of the main page
 3. Update the resource  
@@ -80,7 +80,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 * Changelog here (by [User](https://github.com/user))
 ```
 
-### Hangar
+### [Hangar](https://hangar.papermc.io/DevHeim/UltimateAdvancementAPI/versions)
 1. Update the version in the maven snippet in the main page
 2. Update the remaining parts of the main page
 3. Update the resource  
