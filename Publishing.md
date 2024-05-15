@@ -74,6 +74,8 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
    Select all the supported versions  
    Markdown template:
 ```
+* Added support for Minecraft 1.X.X
+* Updated CommandAPI to X.X.X
 * Changelog here
 * Changelog here (by [User](https://github.com/user))
 ```
