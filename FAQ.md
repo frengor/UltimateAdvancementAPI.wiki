@@ -39,12 +39,16 @@ Events should be registered using the [`Advancement#registerEvent`](https://fren
 ## A new Minecraft version just come out, when will UltimateAdvancementAPI be ready for the new version?
 We try to publish the update as soon as possible, however it could happen that a release gets delayed a bit. We are currently attending university and we're working on the API in our free time.
 
-Also, UltimateAdvancementAPI can't be updated until all of its dependency are updated too (mainly [CommandAPI](https://github.com/JorelAli/CommandAPI), they are usually quick with the updates though).
+Also, UltimateAdvancementAPI can't be updated until all of its dependency are updated too (mainly [CommandAPI](https://github.com/JorelAli/CommandAPI), they are usually quick with the updates though).  
 <br>
 
 ## Why does I get a `APINotInstantiatedException`?
-This happens when you're trying to access the API before it gets enabled.  
-Check to have `depend: [UltimateAdvancementAPI]` or `softdepend: [UltimateAdvancementAPI]` in your `plugin.yml`.  
+This happens when you're trying to access the API before it gets enabled.
+
+Please check the following 3 things:
+* You have `depend: [UltimateAdvancementAPI]` or `softdepend: [UltimateAdvancementAPI]` in your `plugin.yml`.
+* If you have JitPack declared in your repositories, make sure to declare the `https://nexus.frengor.com/repository/public/` repository before it!
+* Make sure you've followed every step present in the [Installation](https://github.com/frengor/UltimateAdvancementAPI/wiki/Installation) and [Start-Guide](https://github.com/frengor/UltimateAdvancementAPI/wiki/Start-Guide) if you're using the plugin version of the API; [Shadeable-Version](https://github.com/frengor/UltimateAdvancementAPI/wiki/Shadeable-Version) if you're shading.
 <br>
 
 ## Why can't I see my advancements?
