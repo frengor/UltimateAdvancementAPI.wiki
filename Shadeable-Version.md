@@ -10,7 +10,11 @@ UltimateAdvancementAPI comes with a shadeable version. The shadeable version is 
 
 To shade UltimateAdvancementAPI you need Maven or Gradle. This guide will use Maven, but the same can be done using Gradle.
 
-Firstly, you need to add the following artifact as dependency instead of the standard `ultimateadvancementapi`. Remember to add the public repository.
+Firstly, you need to add the following artifact as dependency instead of the standard `ultimateadvancementapi`. Remember to add the official maven repository.
+
+> [!WARNING]  
+> If you have **JitPack** declared in your repositories, make sure to declare the UltimateAdvancementAPI Maven repository *before* it! JitPack provides an empty jar instead of the correct one and this has already caused many issues in the past.
+
 ```xml
 <repositories>
     <repository>
