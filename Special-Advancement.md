@@ -60,8 +60,8 @@ public class DirtTask extends TaskAdvancement {
 
         registerEvent(BlockBreakEvent.class, e -> {
             Player p = e.getPlayer();
-            if (isVisible(p) && !isGranted(p) && e.getBlock().getType() == Material.DIRT) {
-                incrementTeamCriteria(p);
+            if (!isGranted(p) && e.getBlock().getType() == Material.DIRT) {
+                incrementProgression(p);
             }
         });
     }
@@ -89,8 +89,8 @@ public class StoneTask extends TaskAdvancement {
 
         registerEvent(BlockBreakEvent.class, e -> {
             Player p = e.getPlayer();
-            if (isVisible(p) && !isGranted(p) && e.getBlock().getType() == Material.STONE) {
-                incrementTeamCriteria(p);
+            if (!isGranted(p) && e.getBlock().getType() == Material.STONE) {
+                incrementProgression(p);
             }
         });
     }
