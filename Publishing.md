@@ -72,7 +72,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
    **Remember to use the file downloaded from [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/)**  
    Select the loaders: *Bukkit, Spigot, Paper*  
    Select all the supported versions  
-   Upload the `mojang-mapped` artifact as additional file
+   Upload the `mojang-mapped` artifact as additional file  
    Markdown template:
 ```
 * Added support for Minecraft 1.X.X
