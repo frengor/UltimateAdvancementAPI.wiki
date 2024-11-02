@@ -32,7 +32,7 @@ If you're using Maven, import UltimateAdvancementAPI adding these lines to your 
 <dependency>
     <groupId>com.frengor</groupId>
     <artifactId>ultimateadvancementapi</artifactId>
-    <version>2.4.1</version>
+    <version>2.4.2</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -48,7 +48,7 @@ repositories {
 ```
 ```gradle
 dependencies {
-    compileOnly 'com.frengor:ultimateadvancementapi:2.4.1'
+    compileOnly 'com.frengor:ultimateadvancementapi:2.4.2'
 }
 ```
 
