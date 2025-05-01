@@ -100,9 +100,10 @@ public class MainClass extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        // Enable UltimateAdvancementAPI using file based database (SQLite)
-        // You can use other enable<DatabaseMode>() methods, like enableMySQL(), instead of the next line.
-        main.enableSQLite(new File(getDataFolder(), "database.db"));
+        // Enable UltimateAdvancementAPI using a file based database (SQLite)
+        // You can use other databases classes — like MySQL, InMemory or a custom one — instead of the next line
+        // DBs with built-in support can be found in the com.fren_gor.ultimateAdvancementAPI.database.impl package
+        main.enable(() -> new SQLite(main, new File(getDataFolder(), "database.db")));
 
         // After the initialisation of AdvancementMain you can get an instance of the UltimateAdvancementAPI class
         api = UltimateAdvancementAPI.getInstance(this);
