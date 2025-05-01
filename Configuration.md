@@ -10,7 +10,7 @@
 ## Disable vanilla advancements
 Whether to disable every vanilla advancement.
 > [!CAUTION]  
-> This will make players lose their progress on vanilla advancements (because their are being disabled). Also, a bunch of lines will be print on the console every time a player joins. Just ignore them.
+> This will make players lose their vanilla advancement progresses (since they are disabled). In addition, some lines may be printed on the console every time a player joins. You can ignore them.
 
 Values:
 * `true`
