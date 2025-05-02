@@ -102,9 +102,9 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 ```
 **X.X.X Update**
 Download it from:
-*Modrinth:* https://modrinth.com/plugin/ultimateadvancementapi/version/X.X.X
-*Spigot:* https://www.spigotmc.org/resources/95585/
-*Hangar:* https://hangar.papermc.io/DevHeim/UltimateAdvancementAPI/versions/X.X.X
+*Modrinth:* <https://modrinth.com/plugin/ultimateadvancementapi/version/X.X.X>
+*Spigot:* <https://www.spigotmc.org/resources/95585/>
+*Hangar:* <https://hangar.papermc.io/DevHeim/UltimateAdvancementAPI/versions/X.X.X>
 
 > **Changelog:**
 > * Added support for Minecraft 1.X.X
