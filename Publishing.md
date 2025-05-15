@@ -10,7 +10,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 5. Update the version in the `README` file
 6. Open terminal in main folder and try to compile with `mvn clean package -U`. At the end of compilation, make sure that every module's version has been updated to the new one.
 7. Push to GitHub (commit named `Update version to X.X.X`)
-8. Wait for Jenkins to finish building
+8. Wait for [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/dev/) to finish building
 9. Open pull request from `dev` to `main` (with `Update to X.X.X` as title and the changelog as comment)  
    Template:
 ```text
