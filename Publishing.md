@@ -21,7 +21,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 * Changelog by @user
 ```
 10. Merge pull request (remember to keep the changelog as comment)
-11. Wait for Jenkins to finish building
+11. Wait for [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/) to finish building
 12. On GitHub desktop:
     1. Checkout the `main` branch
     2. Pull
