@@ -1,6 +1,7 @@
 # config.yml
 
 * [Disable vanilla advancements](./Configuration#disable-vanilla-advancements)
+* [Disable vanilla recipe advancements](./Configuration#disable-vanilla-recipe-advancements)
 * [Database type](./Configuration#database-type)
 * [SQLite database file](./Configuration#sqlite-database-file)
 * [MySQL settings](./Configuration#mysql-settings)
@@ -19,6 +20,20 @@ Values:
 Example:
 ```yaml
 disable-vanilla-advancements: false
+```
+***
+## Disable vanilla recipe advancements
+Whether to disable every vanilla recipe advancement (i.e. the advancements which unlock recipes).
+> [!CAUTION]  
+> This will make players lose their vanilla recipe advancement progresses (since they are disabled). In addition, some lines may be printed on the console every time a player joins. You can ignore them.
+
+Values:
+* `true`
+* `false`
+
+Example:
+```yaml
+disable-vanilla-recipe-advancements: false
 ```
 ***
 ## Database type
