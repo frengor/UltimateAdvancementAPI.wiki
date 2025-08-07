@@ -11,7 +11,7 @@ Teams are one of the core features of UltimateAdvancementAPI. Teams are used eve
 Until now teams were not mentioned in the wiki to keep things simple, but to achieve the full potential of the API they are needed.
 
 ### How teams work
-By default, every player is in their own team, containing only they. When a new player joins, a new team is created and the player gets added to it.
+By default, every player is in their own team, containing only them. When a new player joins, a new team is created and the player gets added to it.
 
 Every player progression, as said before, is saved per-team. Thus, by default, every player has "their own advancement progression". If two players must have the same progression, one can be moved in the other's team, since players in the same team have the same progression.
 
