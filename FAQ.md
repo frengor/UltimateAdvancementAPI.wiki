@@ -43,6 +43,8 @@ We try to publish the update as soon as possible, however it could happen that a
 Also, UltimateAdvancementAPI can't be updated until:
 * Spigot and Paper release.
 * All of our dependencies are updated too (mainly [CommandAPI](https://github.com/JorelAli/CommandAPI), they are usually quick with the updates though).  
+
+We may additionally wait a bit to update to see if Mojang releases an hotfix version, since it is happening so much lately.  
 <br>
 
 ## Why does I get a `APINotInstantiatedException`?
