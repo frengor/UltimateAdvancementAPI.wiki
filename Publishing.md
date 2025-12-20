@@ -65,7 +65,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 [/LIST]
 ```
 
-### [Modrinth](https://modrinth.com/plugin/ultimateadvancementapi/versions)
+### [Modrinth](https://modrinth.com/plugin/ultimateadvancementapi/settings)
 1. Update the version in the maven snippet in the main page
 2. Update the remaining parts of the main page
 3. Update the resource  
