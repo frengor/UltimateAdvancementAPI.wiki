@@ -63,6 +63,10 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 [*]Changelog here
 [*]Changelog here (by @User)
 [/LIST]
+Internal changes:
+[LIST]
+[*]Changelog here
+[/LIST]
 ```
 
 ### [Modrinth](https://modrinth.com/plugin/ultimateadvancementapi/settings)
@@ -79,6 +83,8 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 * Updated CommandAPI to X.X.X
 * Changelog here
 * Changelog here (by [User](https://github.com/user))
+#### Internal changes:
+* Changelog here
 ```
 
 ### [Hangar](https://hangar.papermc.io/DevHeim/UltimateAdvancementAPI/versions)
