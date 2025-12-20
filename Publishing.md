@@ -100,6 +100,8 @@ Internal changes:
 * Updated CommandAPI to X.X.X
 * Changelog here
 * Changelog here (by [User](https://github.com/user))
+#### Internal changes:
+* Changelog here
 ```
 
 ### Discord
@@ -120,5 +122,8 @@ Download it from:
 > * Sublist title:
 >   * Changelog here
 >   * Changelog here (by @User)
+> 
+> Internal changes:
+> * Changelog here
 ||@UltimateAdvancementAPI||
 ```
