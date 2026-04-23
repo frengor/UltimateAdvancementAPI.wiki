@@ -52,7 +52,7 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
 
 ### [SpigotMC](https://www.spigotmc.org/resources/95585/)
 1. Update the version in the maven snippet in the main page
-2. Update the remaining parts of the main page (<ins>**remember the title**<ins>)
+2. Update the remaining parts of the main page (<ins>**remember the title and 3.0.0-beta javadoc links**<ins>)
 3. Update the resource  
    **Remember to use the file downloaded from [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/)**  
    BB-Code changelog template (use `[icode]` for inline code):
@@ -72,7 +72,7 @@ Internal changes:
 
 ### [Modrinth](https://modrinth.com/plugin/ultimateadvancementapi/settings)
 1. Update the version in the maven snippet in the main page
-2. Update the remaining parts of the main page
+2. Update the remaining parts of the main page (<ins>**remember the 3.0.0-beta javadoc links**<ins>)
 3. Update the resource  
    **Remember to use the file downloaded from [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/)**  
    Select the loaders: *Bukkit, Spigot, Paper*  
@@ -90,7 +90,7 @@ Internal changes:
 
 ### [Hangar](https://hangar.papermc.io/DevHeim/UltimateAdvancementAPI/versions)
 1. Update the version in the maven snippet in the main page
-2. Update the remaining parts of the main page
+2. Update the remaining parts of the main page (<ins>**remember the 3.0.0-beta javadoc links**<ins>)
 3. Update the resource  
    **Remember to use the file downloaded from [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/)**  
    Select the loader: *Paper*  
