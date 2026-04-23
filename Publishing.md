@@ -109,6 +109,30 @@ Internal changes:
 1. Post a message in the `announcements` channel   
    Message template:
 ```
+**X.X.X and 3.0.0-beta-X Update**
+Download it from:
+*Modrinth:* [X.X.X](https://modrinth.com/plugin/ultimateadvancementapi/version/X.X.X) / [3.0.0-beta-X](https://modrinth.com/plugin/ultimateadvancementapi/version/3.0.0-beta-X)
+*Hangar:* [X.X.X](https://hangar.papermc.io/DevHeim/UltimateAdvancementAPI/versions/X.X.X) / [3.0.0-beta-X](https://hangar.papermc.io/DevHeim/UltimateAdvancementAPI/versions/3.0.0-beta-X)
+*Spigot:* <https://www.spigotmc.org/resources/95585/>
+
+> **Changelog:**
+> * Added support for Minecraft 1.X.X
+> * Updated CommandAPI to X.X.X
+> * Changelog here
+> * Changelog here (by @User)
+> * Sublist title:
+>   * Changelog here
+>   * Changelog here (by @User)
+> 
+> Internal changes:
+> * Changelog here
+||@UltimateAdvancementAPI||
+```
+
+<details>
+<summary>Old message</summary>
+
+```
 **X.X.X Update**
 Download it from:
 *Modrinth:* <https://modrinth.com/plugin/ultimateadvancementapi/version/X.X.X>
@@ -128,3 +152,4 @@ Download it from:
 > * Changelog here
 ||@UltimateAdvancementAPI||
 ```
+</details>
