@@ -115,7 +115,10 @@ Root advancements **cannot** be hidden. The reason is that if they get hidden, t
 <br>
 
 ## How can I customize advancement tab titles or icons?
-The title and icon of the advancement tabs are the same as the ones of the tab's root advancement, so in order to change them you need to modify the root's display.  
+> [!NOTE]
+> Changing the title and icon of advancement tabs (independently from the root advancement) is supported in the 3.0.0 version (currently in beta). See the [`main-3.0.0` branch](https://github.com/frengor/UltimateAdvancementAPI/tree/main-3.0.0) for more information.
+
+The title and icon of advancement tabs are the same as the ones of the tab's root advancement, so in order to change them you need to modify the root's display.  
 <br>
 
 ## Can I choose the order in which advancement tabs are displayed?
