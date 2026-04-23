@@ -27,19 +27,21 @@ Firstly, you need to add the following artifact as dependency instead of the sta
 <dependency>
     <groupId>com.frengor</groupId>
     <artifactId>ultimateadvancementapi-shadeable</artifactId>
-    <version>2.7.2</version>
+    <version>2.8.0</version>
     <scope>compile</scope>
 </dependency>
 ```
 
 > [!IMPORTANT]  
-> If you're using a Mojang mapped server (like Paper), you'll need to shade the Mojang mapped version of UltimateAdvancementAPI instead, which can be done simply adding the `mojang-mapped` classifier:
+> *Starting from Minecraft 26.1, every server platform is Mojang mapped, so there is no difference between the normal UltimateAdvancementAPI artifact and the Mojang mapped one. Continue to read only if you're targeting an earlier Minecraft version.*
+>
+> If you're using a Mojang mapped server (like Paper 1.20.6-1.21.11), you'll need to shade the Mojang mapped version of UltimateAdvancementAPI instead, which can be done by adding the `mojang-mapped-legacy` classifier:
 > ```xml
 > <dependency>
 >     <groupId>com.frengor</groupId>
 >     <artifactId>ultimateadvancementapi-shadeable</artifactId>
->     <version>2.7.2</version>
->     <classifier>mojang-mapped</classifier>
+>     <version>2.8.0</version>
+>     <classifier>mojang-mapped-legacy</classifier>
 >     <scope>compile</scope>
 > </dependency>
 > ```
