@@ -7,7 +7,7 @@
 mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=false -DprocessAllModules=true -DnewVersion=X.X.X
 ```
 4. Update `Versions#API_VERSION` in `NMS/Common` module
-5. Update the version and the **badge** in the `README`
+5. Update the version and the **3.0.0 javadoc link** in the `README`
 6. Open terminal in main folder and try to compile with `mvn clean package -U`. At the end of compilation, make sure that every module's version has been updated to the new one.
 7. Push to GitHub (commit named `Update version to X.X.X`)
 8. Wait for [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/dev/) to finish building
