@@ -115,6 +115,8 @@ Download it from:
 *Hangar:* [X.X.X](https://hangar.papermc.io/DevHeim/UltimateAdvancementAPI/versions/X.X.X) / [3.0.0-beta-X](https://hangar.papermc.io/DevHeim/UltimateAdvancementAPI/versions/3.0.0-beta-X)
 *Spigot:* <https://www.spigotmc.org/resources/95585/>
 
+You can support the development of UltimateAdvancementAPI by contributions or by [sponsoring the project on Github](https://github.com/sponsors/frengor).
+
 > **Changelog:**
 > * Added support for Minecraft 1.X.X
 > * Updated CommandAPI to X.X.X
@@ -138,6 +140,8 @@ Download it from:
 *Modrinth:* <https://modrinth.com/plugin/ultimateadvancementapi/version/X.X.X>
 *Spigot:* <https://www.spigotmc.org/resources/95585/>
 *Hangar:* <https://hangar.papermc.io/DevHeim/UltimateAdvancementAPI/versions/X.X.X>
+
+You can support the development of UltimateAdvancementAPI by contributions or by [sponsoring the project on Github](https://github.com/sponsors/frengor).
 
 > **Changelog:**
 > * Added support for Minecraft 1.X.X
