@@ -80,6 +80,8 @@ Internal changes:
    Upload the `mojang-mapped` artifact as additional file  
    Markdown template:
 ```
+You can support the development of UltimateAdvancementAPI by contributions or by [sponsoring the project on Github](https://github.com/sponsors/frengor).
+
 * Added support for Minecraft 1.X.X
 * Updated CommandAPI to X.X.X
 * Changelog here
@@ -87,6 +89,16 @@ Internal changes:
 #### Internal changes:
 * Changelog here
 ```
+
+<details>
+<summary>Generator message</summary>
+
+```
+### UltimateAdvancementGenerator
+* Changelog here
+* The tool is still in **BETA**, please report bugs and wanted features on [GitHub](https://github.com/frengor/UltimateAdvancementAPI/issues)
+```
+</details>
 
 ### [Hangar](https://hangar.papermc.io/DevHeim/UltimateAdvancementAPI/versions)
 1. Update the version in the maven snippet in the main page
@@ -97,6 +109,9 @@ Internal changes:
    Select all the supported versions  
    Markdown template (or just copy it from Modrinth):
 ```
+You can support the development of UltimateAdvancementAPI by contributions or by [sponsoring the project on Github](https://github.com/sponsors/frengor).
+<br><br>
+
 * Added support for Minecraft 1.X.X
 * Updated CommandAPI to X.X.X
 * Changelog here
@@ -104,6 +119,16 @@ Internal changes:
 #### Internal changes:
 * Changelog here
 ```
+
+<details>
+<summary>Generator message</summary>
+
+```
+### UltimateAdvancementGenerator
+* Changelog here
+* The tool is still in **BETA**, please report bugs and wanted features on [GitHub](https://github.com/frengor/UltimateAdvancementAPI/issues)
+```
+</details>
 
 ### Discord
 1. Post a message in the `announcements` channel   
