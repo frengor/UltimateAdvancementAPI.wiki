@@ -79,7 +79,7 @@ Internal changes:
 [COLOR=rgb(128, 128, 128)][B]UltimateAdvancementGenerator:[/B][/COLOR]
 [LIST]
 [*]Changelog here
-[*]The tool is still in [COLOR=rgb(255, 0, 0)]BETA[/COLOR], please report bugs on [URL='https://github.com/frengor/UltimateAdvancementAPI/issues']GitHub[/URL]
+[*]The tool is still in [COLOR=rgb(255, 0, 0)]BETA[/COLOR], please report bugs and wanted features on [URL='https://github.com/frengor/UltimateAdvancementAPI/issues']GitHub[/URL]
 [/LIST]
 ```
 </details>
