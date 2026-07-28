@@ -57,6 +57,8 @@ mvn org.codehaus.mojo:versions-maven-plugin:2.16.1:set -DgenerateBackupPoms=fals
    **Remember to use the file downloaded from [Jenkins](https://jenkins.frengor.com/job/UltimateAdvancementAPI/job/main/)**  
    BB-Code changelog template (use `[icode]` for inline code):
 ```
+You can support the development of UltimateAdvancementAPI by contributions or by [URL='https://github.com/sponsors/frengor']sponsoring the project on Github[/URL].
+
 [COLOR=#808080][B]Release X.X.X:[/B][/COLOR]
 [LIST]
 [*]Added support for Minecraft 1.X.X
@@ -69,6 +71,18 @@ Internal changes:
 [*]Changelog here
 [/LIST]
 ```
+
+<details>
+<summary>Generator message</summary>
+
+```
+[COLOR=rgb(128, 128, 128)][B]UltimateAdvancementGenerator:[/B][/COLOR]
+[LIST]
+[*]Changelog here
+[*]The tool is still in [COLOR=rgb(255, 0, 0)]BETA[/COLOR], please report bugs on [URL='https://github.com/frengor/UltimateAdvancementAPI/issues']GitHub[/URL]
+[/LIST]
+```
+</details>
 
 ### [Modrinth](https://modrinth.com/plugin/ultimateadvancementapi/settings)
 1. Update the version in the maven snippet in the main page
