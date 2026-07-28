@@ -28,7 +28,7 @@ You can also open an issue here on GitHub.
 > [!NOTE]  
 > This answer reflects the creators personal opinion about using the API. This is NOT the only possible way to use it!
 
-The best way to start a new project should be using the [official generator](https://escanortargaryen.dev/UltimateAdvancementGenerator/) to create your advancement through a graphical GUI. This often helps choosing the graphical aspects (like the positioning) of the advancements and speeds up the process of creating the classes for the different advancements.  
+The best way to start a new project should be using the [official generator](https://generator.devheim.space/) to create your advancement through a graphical GUI. This often helps choosing the graphical aspects (like the positioning) of the advancements and speeds up the process of creating the classes for the different advancements.  
 If you don't want to use the generator, we recommend creating a different class *per* advancement. This usually helps keeping code more readable and clear.
 
 Always listen to **both** [`PlayerLoadingCompletedEvent`](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/events/PlayerLoadingCompletedEvent.html) and [**`PlayerLoadingFailedEvent`**](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/events/PlayerLoadingFailedEvent.html). Loading a player from the database can **always fail** (even though it's rare) and this situation should be handled correctly.  
