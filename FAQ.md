@@ -93,7 +93,12 @@ Custom model data is a resource pack feature that allows the creation of custom 
 <br>
 
 ## How much can I customize toast messages? Can I remove the "Advancement Made!" message?
-Toast are, sadly, not very customizable. This is a client-side limitation, so we can do nothing about that! The only customizable things are the title, the icon and the frame. The "Advancement Made!", "Goal Reached!" and "Challenge Complete!" messages are NOT removable/editable since they are hardcoded into the client. They are only customizable using a resource pack, which is out of the scope of UltimateAdvancementAPI.  
+Toast are, sadly, not very customizable. This is a client-side limitation, so we can do nothing about that! The only customizable things are the title, the icon and the frame. The "Advancement Made!", "Goal Reached!" and "Challenge Complete!" messages are NOT removable/editable since they are hardcoded into the client. They are only customizable using a resource pack, which is out of the scope of UltimateAdvancementAPI.
+
+> [!NOTE]  
+> Although it is possible to show a multiline message by adding a newline character (`\n`) in the title, the "Advancement Made!", "Goal Reached!" and "Challenge Complete!" messages will still show up:
+>
+> ![Multiline toast animation](./images/multiline_toast.gif)  
 <br>
 
 ## Is [Adventure](https://github.com/KyoriPowered/adventure) compatible with UltimateAdvancementAPI?
