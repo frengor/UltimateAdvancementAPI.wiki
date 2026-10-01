@@ -89,7 +89,7 @@ public BaseComponent[] getAnnounceMessage(@NotNull Player player) {
 ## Can I use custom textures for advancement icons?
 Yes, by providing an [ItemStack with custom model data](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/meta/ItemMeta.html#setCustomModelData(java.lang.Integer)) to the `AdvancementDisplay` [builder](https://frengor.com/javadocs/UltimateAdvancementAPI/latest/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementDisplay.Builder.html#%3Cinit%3E(org.bukkit.inventory.ItemStack,java.lang.String)) or [constructor](https://frengor.com/javadocs/UltimateAdvancementAPI/2.4.0/com/fren_gor/ultimateAdvancementAPI/advancement/display/AdvancementDisplay.html#%3Cinit%3E(org.bukkit.inventory.ItemStack,java.lang.String,com.fren_gor.ultimateAdvancementAPI.advancement.display.AdvancementFrameType,boolean,boolean,float,float,java.util.List)).
 
-Custom model data is a resource pack feature that allows the creation of custom models for items, for more information see [this guide](https://github.com/Simplexity-Development/Custom_Model_Data_Guide).
+Custom model data is a resource pack feature that allows the creation of custom models for items, for more information see [this guide](https://github.com/Simplexity-Development/Custom_Model_Data_Guide).  
 <br>
 
 ## How much can I customize toast messages? Can I remove the "Advancement Made!" message?
