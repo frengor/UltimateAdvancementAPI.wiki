@@ -27,7 +27,7 @@ Firstly, you need to add the following artifact as dependency instead of the sta
 <dependency>
     <groupId>com.frengor</groupId>
     <artifactId>ultimateadvancementapi-shadeable</artifactId>
-    <version>2.8.1</version>
+    <version>2.8.2</version>
     <scope>compile</scope>
 </dependency>
 ```
@@ -40,7 +40,7 @@ Firstly, you need to add the following artifact as dependency instead of the sta
 > <dependency>
 >     <groupId>com.frengor</groupId>
 >     <artifactId>ultimateadvancementapi-shadeable</artifactId>
->     <version>2.8.1</version>
+>     <version>2.8.2</version>
 >     <classifier>mojang-mapped-legacy</classifier>
 >     <scope>compile</scope>
 > </dependency>
